@@ -280,7 +280,7 @@ def sfx(kind: str) -> np.ndarray:
 
 def soundtrack(script: dict) -> np.ndarray:
     total = script["total"]
-    bed = music.make(total, script.get("seed", 3), script["end_at"]) * 0.55     # music under the dialogue
+    bed = music.make(total, script.get("seed", 3), script["end_at"], script.get("music") or music.pick_style(seed=script.get("seed", 3), prefer=["lofi", "marimba", "guitar", "santur"])) * 0.55     # music under the dialogue
     events = []
     for sc in script["scenes"]:
         if sc["start"] > 0:

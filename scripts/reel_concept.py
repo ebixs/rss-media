@@ -190,7 +190,9 @@ def build(sc: dict, out: pathlib.Path, stills: dict | None = None) -> pathlib.Pa
     with tempfile.TemporaryDirectory() as tmp:
         t = pathlib.Path(tmp)
         (t / "reel.html").write_text(page(sc), encoding="utf-8")
-        audio = music.make(total, sc.get("seed", 11), sc["end_at"]) * 0.8
+        style = sc.get("music") or music.pick_style(seed=sc.get("seed", 11), prefer=["marimba", "lofi", "guitar", "cinematic"])
+        audio = music.make(total, sc.get("seed", 11), sc["end_at"], style) * 0.8
+        music.log_style(out.parent.name, style, sc.get("seed", 11))
         music.save(str(t / "audio.wav"), audio)
         part = out.with_name(out.stem + ".part.mp4")
         enc = subprocess.Popen(

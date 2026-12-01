@@ -236,7 +236,8 @@ def knock() -> np.ndarray:
 
 
 def soundtrack(sc: dict, total: float, end_at: float) -> np.ndarray:
-    bed = music.make(total, sc.get("seed", 5), end_at) * .5
+    style = sc.get("music") or music.pick_style(seed=sc.get("seed", 5), prefer=["ambient", "santur", "cinematic", "guitar"])
+    bed = music.make(total, sc.get("seed", 5), end_at, style) * .5
     sr = music.SR
     rng = np.random.default_rng(9)
     wind = rng.normal(0, 1, len(bed))
