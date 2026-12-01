@@ -1,0 +1,202 @@
+"""«توضیح کامل» explainer reels (45-60 s): a Persian voice-over, one short
+subtitle per sentence, and flat vector scenes drawn in SVG that show exactly
+what the sentence says (real colours, real devices). Music sits under the
+voice and ducks while it speaks. Brand colours only on the end card.
+
+    python scripts/reel_explain.py posts/<folder>          # needs <folder>/vo/ from the tts workflow
+
+<folder>/explain.json:
+{
+  "seed": 21, "style": null,               # music style; null = pick one not used lately
+  "lead": 0.5, "gap": 0.35, "tail": 0.5, "end_secs": 3.2,
+  "lines": [{"text": "subtitle", "say": "optional spoken form", "scene": "overview"}, ...],
+  "end": {"tag": "پرستار در خانهٔ شما", "phone": "۰۹۱۹۰۴۲۳۴۰۰", "from_line": 14}
+}
+<folder>/scenes.py defines `html(T) -> str`, returning <section data-scene="id">…</section>
+blocks. T has: T["L"][i] = (start, end) of line i in seconds, T["scene"][id] = (start, end),
+T["total"], T["end_at"]. Scenes animate with plain CSS animations (absolute delays);
+every frame is rendered with all animations paused at an exact time.
+
+The tts workflow makes <folder>/voice.json -> <folder>/vo/NN.wav + vo/timings.json.
+`python scripts/reel_explain.py voice posts/<folder>` writes voice.json from explain.json.
+"""
+from __future__ import annotations
+
+import base64
+import importlib.util
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import wave
+
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import music  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+FONTS = ROOT / "assets" / "fonts"
+INK, NAVY = "#1B2430", "#0F2D4A"
+
+
+def read_wav(p: pathlib.Path) -> np.ndarray:
+    with wave.open(str(p)) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768
+        if w.getnchannels() == 2:
+            x = x.reshape(-1, 2).mean(1)
+        assert w.getframerate() == music.SR, "voice must be 44.1 kHz"
+    return x
+
+
+def timeline(sc: dict, folder: pathlib.Path) -> dict:
+    tim = json.loads((folder / "vo" / "timings.json").read_text())
+    assert len(tim) == len(sc["lines"]), "voice lines != explain lines"
+    t, L = sc.get("lead", 0.5), []
+    for i, row in enumerate(tim):
+        L.append((round(t, 3), round(t + row["sec"], 3)))
+        t += row["sec"] + sc.get("gap", 0.35) + sc["lines"][i].get("pause", 0)
+    end_line = sc["end"].get("from_line", len(L))
+    end_at = L[end_line][0] - 0.2 if end_line < len(L) else L[-1][1] + sc.get("tail", 0.5)
+    total = max(L[-1][1] + 0.8, end_at + sc.get("end_secs", 3.2))
+    scenes: dict[str, list[float]] = {}
+    for i, ln in enumerate(sc["lines"][:end_line]):
+        s = scenes.setdefault(ln["scene"], [L[i][0], L[i][1]])
+        s[1] = L[i][1]
+    ids = list(scenes)
+    for k, sid in enumerate(ids):           # each scene runs until the next one starts
+        scenes[sid][0] = 0.0 if k == 0 else scenes[sid][0] - 0.15
+        scenes[sid][1] = (scenes[ids[k + 1]][0] - 0.15) if k + 1 < len(ids) else end_at
+    return {"L": L, "scene": {k: tuple(v) for k, v in scenes.items()}, "total": round(total, 3),
+            "end_at": round(end_at, 3), "end_line": end_line}
+
+
+def page(sc: dict, T: dict, scenes_html: str) -> str:
+    subs = []
+    for i, ln in enumerate(sc["lines"][:T["end_line"]]):
+        s, e = T["L"][i]
+        e = min(e + sc.get("gap", 0.35) * 0.8, T["end_at"])
+        subs.append(f'<p class="sub{" hook" if ln.get("hook") else ""}" style="animation: sub {e - s:.3f}s linear {s:.3f}s both;"><span>{ln["text"]}</span></p>')
+    vis = []
+    for sid, (s, e) in T["scene"].items():
+        vis.append(f'section[data-scene="{sid}"] {{ animation: scene {e - s:.3f}s linear {s:.3f}s both; }}')
+    e = T["end_at"]
+    logo = "data:image/png;base64," + base64.b64encode((ROOT / "assets" / "logo.png").read_bytes()).decode()
+    end = sc["end"]
+    return f"""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face {{ font-family: V; font-weight: 500; src: url('{(FONTS / "Vazirmatn-Medium.ttf").as_uri()}'); }}
+@font-face {{ font-family: V; font-weight: 700; src: url('{(FONTS / "Vazirmatn-Bold.ttf").as_uri()}'); }}
+@font-face {{ font-family: V; font-weight: 900; src: url('{(FONTS / "Vazirmatn-Black.ttf").as_uri()}'); }}
+* {{ margin: 0; padding: 0; box-sizing: border-box; }}
+html, body {{ width: {W}px; height: {H}px; overflow: hidden; font-family: V, sans-serif; color: {INK};
+  background: linear-gradient(180deg, #F7F5F0 0%, #EEF1F3 100%); }}
+section {{ position: absolute; inset: 0; opacity: 0; }}
+section svg {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; overflow: visible; }}
+.lab {{ position: absolute; white-space: nowrap; background: #fff; color: {INK}; font-weight: 700; font-size: 40px; padding: 10px 28px;
+  border-radius: 40px; box-shadow: 0 6px 18px rgba(27,36,48,.12); }}
+.lab.dark {{ background: {INK}; color: #fff; }}
+.lab.ok {{ background: #E8F5EC; color: #166534; }}
+.lab.bad {{ background: #FDECEC; color: #B42318; }}
+.sub {{ position: absolute; left: 70px; right: 70px; top: 1470px; text-align: center; opacity: 0; }}
+.sub span {{ display: inline-block; background: rgba(255,255,255,.96); color: {INK}; font-weight: 700; font-size: 50px; line-height: 1.55;
+  padding: 22px 40px; border-radius: 34px; box-shadow: 0 10px 30px rgba(27,36,48,.14); text-wrap: balance; }}
+.sub.hook span {{ font-weight: 900; font-size: 62px; background: {INK}; color: #fff; }}
+.endc {{ position: absolute; inset: 0; background: {NAVY}; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  animation: endc {T["total"] - e + 1:.3f}s linear {e:.3f}s both; }}
+.endc img {{ width: 300px; height: 300px; border-radius: 50%; animation: pop .6s ease {e + .2:.2f}s both; }}
+.ename {{ margin-top: 60px; color: #fff; font-weight: 900; font-size: 86px; animation: up .6s ease {e + .5:.2f}s both; }}
+.etag {{ margin-top: 16px; color: #C9CCFF; font-weight: 500; font-size: 50px; animation: up .6s ease {e + .7:.2f}s both; }}
+.phone {{ margin-top: 70px; padding: 24px 70px; border-radius: 90px; background: #fff; color: {NAVY}; font-weight: 900; font-size: 80px; direction: ltr;
+  animation: pop .6s ease {e + 1:.2f}s both; }}
+@keyframes scene {{ 0% {{ opacity: 0; }} 1.5% {{ opacity: 1; }} 98.5% {{ opacity: 1; }} 100% {{ opacity: 0; }} }}
+@keyframes sub {{ 0% {{ opacity: 0; transform: translateY(14px); }} 6% {{ opacity: 1; transform: none; }} 94% {{ opacity: 1; }} 100% {{ opacity: 0; }} }}
+@keyframes endc {{ 0% {{ opacity: 0; }} 8% {{ opacity: 1; }} 100% {{ opacity: 1; }} }}
+@keyframes up {{ from {{ opacity: 0; transform: translateY(40px); }} to {{ opacity: 1; transform: none; }} }}
+@keyframes pop {{ 0% {{ opacity: 0; transform: scale(.8); }} 70% {{ opacity: 1; transform: scale(1.04); }} 100% {{ opacity: 1; transform: none; }} }}
+@keyframes fadein {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+@keyframes fadeout {{ from {{ opacity: 1; }} to {{ opacity: 0; }} }}
+{chr(10).join(vis)}
+</style></head><body>
+{scenes_html}
+{''.join(subs)}
+<div class="endc"><img src="{logo}" alt=""><p class="ename">رامان سلامت سهیل</p><p class="etag">{end["tag"]}</p><p class="phone">{end["phone"]}</p></div>
+</body></html>"""
+
+
+def soundtrack(sc: dict, T: dict, folder: pathlib.Path, style: str) -> np.ndarray:
+    n = int(T["total"] * music.SR)
+    vo = np.zeros(n)
+    for i in range(len(sc["lines"])):
+        x = read_wav(folder / "vo" / f"{i:02d}.wav")
+        s = int(T["L"][i][0] * music.SR)
+        m = min(len(x), n - s)
+        vo[s:s + m] += x[:m]
+    vo = vo / (np.abs(vo).max() + 1e-9) * 0.92
+    bed = music.make(T["total"], sc.get("seed", 21), T["end_at"], style)
+    bed = music.duck(bed, vo, 0.6) * 0.30
+    mix = bed + vo[:, None]
+    return mix / max(1.0, np.abs(mix).max() / 0.95)
+
+
+def build(folder: pathlib.Path, out: pathlib.Path) -> dict:
+    from playwright.sync_api import sync_playwright
+    sc = json.loads((folder / "explain.json").read_text(encoding="utf-8"))
+    T = timeline(sc, folder)
+    spec = importlib.util.spec_from_file_location("scenes", folder / "scenes.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    style = sc.get("style") or music.pick_style(seed=sc.get("seed", 21), prefer=sc.get("prefer"))
+    total = T["total"]
+    stills = {}
+    for sid, (s, e) in T["scene"].items():
+        stills[int((s + (e - s) * 0.6) * FPS)] = folder / f"frame-{sid}.jpg"
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        (t / "reel.html").write_text(page(sc, T, mod.html(T)), encoding="utf-8")
+        music.save(str(t / "audio.wav"), soundtrack(sc, T, folder, style))
+        part = out.with_name(out.stem + ".part.mp4")
+        enc = subprocess.Popen(
+            ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
+             "-i", str(t / "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
+             "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(FPS), "-b:v", "7M", "-maxrate", "9M", "-bufsize", "14M",
+             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(part)], stdin=subprocess.PIPE)
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            pg = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+            pg.goto((t / "reel.html").as_uri())
+            pg.evaluate("document.fonts.ready")
+            pg.wait_for_timeout(300)
+            pg.evaluate("document.getAnimations().forEach(a => a.pause())")
+            pg.evaluate("document.getAnimations().forEach(a => a.currentTime = 0)")
+            pg.wait_for_timeout(200)
+            pg.screenshot(type="jpeg")          # warm-up: the very first seek is sometimes not painted
+            for f in range(int(round(total * FPS))):
+                pg.evaluate(f"document.getAnimations().forEach(a => a.currentTime = {f * 1000 / FPS})")
+                shot = pg.screenshot(type="jpeg", quality=92)
+                enc.stdin.write(shot)
+                if f in stills:
+                    stills[f].write_bytes(shot)
+            browser.close()
+        enc.stdin.close()
+        if enc.wait() != 0:
+            raise RuntimeError("ffmpeg failed")
+        part.replace(out)
+    music.log_style(folder.name, style, sc.get("seed", 21))
+    return {"total": total, "end_at": T["end_at"], "style": style, "lines": T["L"]}
+
+
+def write_voice(folder: pathlib.Path, voice: str) -> None:
+    sc = json.loads((folder / "explain.json").read_text(encoding="utf-8"))
+    lines = [ln.get("say", ln["text"]) for ln in sc["lines"]]
+    (folder / "voice.json").write_text(json.dumps({"voice": voice, "rate": sc.get("rate", "+0%"), "lines": lines},
+                                                  ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "voice":
+        write_voice(ROOT / sys.argv[2], sys.argv[3])
+    else:
+        d = ROOT / sys.argv[1]
+        print(json.dumps(build(d, d / "reel.mp4"), ensure_ascii=False))
