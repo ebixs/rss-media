@@ -1,0 +1,256 @@
+{
+ "voices": {
+  "edge:fa-IR-FaridNeural": {
+   "mean_cer": 0.06,
+   "rows": [
+    {
+     "line": 0,
+     "sec": 4.42,
+     "heard": "وقتی سرم وست میکنن دقیقا چی وارد رگتون میشه و چطور؟",
+     "cer": 0.05
+    },
+    {
+     "line": 1,
+     "sec": 5.02,
+     "heard": "همه چیز از کیسه سرم شروع میشه کیسه رو بالتر از بدن آویزون می کنه",
+     "cer": 0.039
+    },
+    {
+     "line": 2,
+     "sec": 4.3,
+     "heard": "زیر کیسه ی محفظه شفاف هست به اسم پتر شمار",
+     "cer": 0.118
+    },
+    {
+     "line": 3,
+     "sec": 4.56,
+     "heard": "روی لوله ی پیچه پلتیکی هست که لوله رو تنگ یا گشاد میکنه.",
+     "cer": 0.095
+    },
+    {
+     "line": 4,
+     "sec": 5.69,
+     "heard": "اگه جای سرم ورم کرد، سرد شد یا درد گرفت، همون لحظه به پرستار بگید",
+     "cer": 0.0
+    }
+   ]
+  },
+  "edge:fa-IR-DilaraNeural": {
+   "mean_cer": 0.08,
+   "rows": [
+    {
+     "line": 0,
+     "sec": 4.44,
+     "heard": "وقتی سرم وست می کنن دقیقا چی وارد رکتون می شود و چطور؟",
+     "cer": 0.125
+    },
+    {
+     "line": 1,
+     "sec": 4.99,
+     "heard": "همه چیز از کیسه سرم شروع می شه کیسه رو بالاتر از بدن آویزم می کنه",
+     "cer": 0.059
+    },
+    {
+     "line": 2,
+     "sec": 4.18,
+     "heard": "زیر کیسه ی محفظه شفاف هست دی اسم قطرش ما.",
+     "cer": 0.147
+    },
+    {
+     "line": 3,
+     "sec": 4.49,
+     "heard": "روی لوله ی پیچ قلطکی هست که لوله رو تنگ یا گشاد میکنه",
+     "cer": 0.071
+    },
+    {
+     "line": 4,
+     "sec": 5.38,
+     "heard": "اگه جای سرم ورم کرد سرد شد یا درد گرفت همون لحظه به پرستار بگید",
+     "cer": 0.0
+    }
+   ]
+  },
+  "piper:amir": {
+   "mean_cer": 0.159,
+   "rows": [
+    {
+     "line": 0,
+     "sec": 3.16,
+     "heard": "وقتی سرم واسیم کنن  دریغن چی بارد رایتونی شاوه چطور",
+     "cer": 0.325
+    },
+    {
+     "line": 1,
+     "sec": 4.26,
+     "heard": "همه اشید از کیسه سرم شروع می شه  کیسه رو بلطه از بدن آوزو می کنه",
+     "cer": 0.196
+    },
+    {
+     "line": 2,
+     "sec": 3.29,
+     "heard": "زیر کیسه یه محفظه شفافه هست به اسم قطره شما",
+     "cer": 0.059
+    },
+    {
+     "line": 3,
+     "sec": 3.12,
+     "heard": "روی لوله ی پیشولتکی هست که لوله رو تنگ یا بشاد میکنه",
+     "cer": 0.095
+    },
+    {
+     "line": 4,
+     "sec": 4.97,
+     "heard": "اگه جای سرم برمکر، سر شد یا درد گرف  همون لحظه به پرسته آر بگید",
+     "cer": 0.122
+    }
+   ]
+  },
+  "piper:gyro": {
+   "mean_cer": 0.126,
+   "rows": [
+    {
+     "line": 0,
+     "sec": 3.37,
+     "heard": "وقتی سرم وست میکنن، در ایران چی وارد رکتن میشه و چطور؟",
+     "cer": 0.2
+    },
+    {
+     "line": 1,
+     "sec": 4.44,
+     "heard": "همه چیز از کیسه سرم شروع میشه کیسه رو بالتر از بدن آویزون می کنم",
+     "cer": 0.039
+    },
+    {
+     "line": 2,
+     "sec": 3.09,
+     "heard": "زیر کیسه مهزی شفاف هست به اسم قطر شما",
+     "cer": 0.235
+    },
+    {
+     "line": 3,
+     "sec": 3.76,
+     "heard": "روی لوله ی پیچ بلتکی هست که لوله رو تند یا گشاد میکنن",
+     "cer": 0.095
+    },
+    {
+     "line": 4,
+     "sec": 4.61,
+     "heard": "اگه جایی سرم ورم کرد، سرچد یا درد گرفت، همون لحظه به پرستار بگید",
+     "cer": 0.061
+    }
+   ]
+  },
+  "piper:ganji": {
+   "mean_cer": 0.099,
+   "rows": [
+    {
+     "line": 0,
+     "sec": 4.79,
+     "heard": "وقتی سرم باست می کنن, دقیقا چی باره درکتون می شه و چطور؟",
+     "cer": 0.175
+    },
+    {
+     "line": 1,
+     "sec": 5.36,
+     "heard": "همه چیز از کیسه سرم شروع میشه، کیس رو بالاتر از بدن آویزون می کنن.",
+     "cer": 0.02
+    },
+    {
+     "line": 2,
+     "sec": 4.66,
+     "heard": "زیر کیسه محفظه شفاخ هست به اسم قطر شمار",
+     "cer": 0.118
+    },
+    {
+     "line": 3,
+     "sec": 5.19,
+     "heard": "رو یا لوله پیچه قلطکی هست که لوله رو تنگیا گشاد می کنه",
+     "cer": 0.143
+    },
+    {
+     "line": 4,
+     "sec": 5.63,
+     "heard": "اگه جای سرنبرم کرد، سرد شد یا درد گرفت  همون لحظه به پرستار بگید",
+     "cer": 0.041
+    }
+   ]
+  },
+  "piper:ganji_adabi": {
+   "mean_cer": 0.108,
+   "rows": [
+    {
+     "line": 0,
+     "sec": 5.15,
+     "heard": "وقتی سرم به اصل می کنن  دویغن چی وارد رکتون می شفو چطور؟",
+     "cer": 0.2
+    },
+    {
+     "line": 1,
+     "sec": 6.2,
+     "heard": "همه چیز از کیسه از سرم شروع میشه  کیس رو بالاتر از بدن آویزون می کنن",
+     "cer": 0.059
+    },
+    {
+     "line": 2,
+     "sec": 4.52,
+     "heard": "زیر کیسه ی محفظه ی شقفاف هست  به اسم قطر شمار",
+     "cer": 0.118
+    },
+    {
+     "line": 3,
+     "sec": 5.27,
+     "heard": "روی لوله ی پیچ پتلتکی هست که لوله رو تیندی یا گشاد می کنه.",
+     "cer": 0.143
+    },
+    {
+     "line": 4,
+     "sec": 6.97,
+     "heard": "اگه جای سرم برم کرد، سرد شد یا درد گرفت، همون لحظه به پرستار بگید",
+     "cer": 0.02
+    }
+   ]
+  },
+  "piper:reza_ibrahim": {
+   "mean_cer": 0.243,
+   "rows": [
+    {
+     "line": 0,
+     "sec": 6.27,
+     "heard": "وقتی سرم بسرمی کنم درقن چی وارد ردون میشه بچه تو",
+     "cer": 0.325
+    },
+    {
+     "line": 1,
+     "sec": 6.71,
+     "heard": "هنه چیز از کیزه جه سرم شروع میشه.  کیزه رو بلاتر از بدن را ویزون می کنن.",
+     "cer": 0.157
+    },
+    {
+     "line": 2,
+     "sec": 3.99,
+     "heard": "از این کیسه محفظه جشف خواه هست به اسن قطر شما",
+     "cer": 0.353
+    },
+    {
+     "line": 3,
+     "sec": 5.31,
+     "heard": "روی نوله پیچ قمتکی هست که نوله رو تنگی یا بوشات می کنه",
+     "cer": 0.238
+    },
+    {
+     "line": 4,
+     "sec": 8.21,
+     "heard": "اگه جای سرم برمکرت، سر چود یا درد گرفت، همون نهزه به پرستار بگید",
+     "cer": 0.143
+    }
+   ]
+  }
+ },
+ "cards": {
+  "gyro-MODEL_CARD": "# Model card for gyro (medium)\n\n* Language: fa_IR (Farsi, Iran)\n* Speakers: 1\n* Quality: medium\n* Samplerate: 22,050Hz\n\n## Dataset\n\n* URL: https://github.com/gyroing\n* License: See URL\n\n## Training\n\nFinetuned from Persian TTS Male vits dataset (medium quality).\n",
+  "amir-MODEL_CARD": "# Model card for amir (medium)\n\n* Language: fa_IR (Persian, Iran)\n* Speakers: 1\n* Quality: medium\n* Samplerate: 22,050Hz\n\n## Dataset\n\n* URL: https://datacula.com/tts-databases\n* License: CC0\n\n## Training\n\nFinetuned from the rdh base model (medium quality; nl_BE, one Flemish speaker, CC0), with MRD and SDP.\n\nDefault inference settings are noise_scale 0.5 and noise_w 0.333.\n\nRequires Piper 1.5 or higher.\n",
+  "ganji_adabi-MODEL_CARD": "# Model card for ganji-adabi (medium)\n\n* Language: fa_IR (Persian, Iran)\n* Speakers: 1\n* Quality: medium\n* Samplerate: 22,050Hz\n\n## Dataset\n\n* URL: https://tts.datacula.com/\n* License: CC0\n\n## Training\n\nFinetuned from fa_IR Ganji voice (medium quality).",
+  "reza_ibrahim-MODEL_CARD": "# Model card for reza_ibrahim\n\n* Language: fa_IR/en_US (Persian, Iran)/(English, US)\n* Speakers: 1\n* Quality: medium\n* Samplerate: 22,050Hz\n\n## Dataset\n\n* URL: https://huggingface.co/datasets/mah92/Hedayatfar-Persian-Quran-Audio-Dataset\n* URL2: https://huggingface.co/datasets/mah92/Ibrahim-Walk-English-Quran-Audio-Dataset\n\n* License: CC0\n\n## Training\n\nFinetuned from U.S. English lessac voice (medium quality).\n\n## Credits\n\nDataset by RezaHedayatfar and IbrahimWalk.\nTrained by Ali Mahmoudi (@mah92)\nSpecial thanks to Masoud Azizi (@Mablue ), Amirreza Ramezani (@brightening-eyes ), and Dr. Hamid Jafari (Khaneh Noor Iranian Basir).\n",
+  "ganji-MODEL_CARD": "# Model card for ganji (medium)\n\n* Language: fa_IR (Persian, Iran)\n* Speakers: 1\n* Quality: medium\n* Samplerate: 22,050Hz\n\n## Dataset\n\n* URL: https://tts.datacula.com/\n* License: CC0\n\n## Training\n\nFinetuned from fa_IR Amir voice (medium quality).\n"
+ }
+}
