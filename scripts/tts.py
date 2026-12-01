@@ -19,6 +19,8 @@ import urllib.request
 import wave
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".piper"
 HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/fa/fa_IR/{n}/medium/fa_IR-{n}-medium{ext}"
@@ -107,8 +109,15 @@ def test() -> None:
             except Exception as e:  # noqa: BLE001
                 rows.append({"line": i, "error": str(e)[:300]})
                 continue
-            segs, _ = asr.transcribe(str(p), language="fa", beam_size=5)
-            hyp = " ".join(s.text for s in segs).strip()
+            try:
+                raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(p), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                                     check=True, capture_output=True).stdout
+                audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+                segs, _ = asr.transcribe(audio, language="fa", beam_size=5)
+                hyp = " ".join(s.text for s in segs).strip()
+            except Exception as e:  # noqa: BLE001
+                rows.append({"line": i, "sec": round(dur(p), 2), "asr_error": str(e)[:200]})
+                continue
             rows.append({"line": i, "sec": round(dur(p), 2), "heard": hyp, "cer": cer(line, hyp)})
         ok = [r["cer"] for r in rows if "cer" in r]
         report[voice] = {"mean_cer": round(sum(ok) / len(ok), 3) if ok else None, "rows": rows}
