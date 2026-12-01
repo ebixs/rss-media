@@ -51,13 +51,28 @@ def read_wav(p: pathlib.Path) -> np.ndarray:
     return x
 
 
+def clip(folder: pathlib.Path, i: int) -> np.ndarray:
+    """Voice line i with the TTS lead/tail silence trimmed (keeps a short breath)."""
+    x = read_wav(folder / "vo" / f"{i:02d}.wav")
+    idx = np.where(np.abs(x) > 10 ** (-38 / 20))[0]
+    if len(idx) == 0:
+        return x
+    s, e = max(0, idx[0] - int(0.04 * music.SR)), min(len(x), idx[-1] + int(0.12 * music.SR))
+    y = x[s:e].copy()
+    f = int(0.01 * music.SR)
+    y[:f] *= np.linspace(0, 1, f)
+    y[-f:] *= np.linspace(1, 0, f)
+    return y
+
+
 def timeline(sc: dict, folder: pathlib.Path) -> dict:
-    tim = json.loads((folder / "vo" / "timings.json").read_text())
-    assert len(tim) == len(sc["lines"]), "voice lines != explain lines"
+    n_vo = len(list((folder / "vo").glob("[0-9][0-9].wav")))
+    assert n_vo == len(sc["lines"]), "voice lines != explain lines"
     t, L = sc.get("lead", 0.5), []
-    for i, row in enumerate(tim):
-        L.append((round(t, 3), round(t + row["sec"], 3)))
-        t += row["sec"] + sc.get("gap", 0.35) + sc["lines"][i].get("pause", 0)
+    for i in range(n_vo):
+        sec = len(clip(folder, i)) / music.SR
+        L.append((round(t, 3), round(t + sec, 3)))
+        t += sec + sc.get("gap", 0.35) + sc["lines"][i].get("pause", 0)
     end_line = sc["end"].get("from_line", len(L))
     end_at = L[end_line][0] - 0.2 if end_line < len(L) else L[-1][1] + sc.get("tail", 0.5)
     total = max(L[-1][1] + 0.8, end_at + sc.get("end_secs", 3.2))
@@ -129,7 +144,7 @@ def soundtrack(sc: dict, T: dict, folder: pathlib.Path, style: str) -> np.ndarra
     n = int(T["total"] * music.SR)
     vo = np.zeros(n)
     for i in range(len(sc["lines"])):
-        x = read_wav(folder / "vo" / f"{i:02d}.wav")
+        x = clip(folder, i)
         s = int(T["L"][i][0] * music.SR)
         m = min(len(x), n - s)
         vo[s:s + m] += x[:m]
@@ -161,7 +176,7 @@ def build(folder: pathlib.Path, out: pathlib.Path) -> dict:
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
              "-i", str(t / "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
              "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(FPS), "-b:v", "7M", "-maxrate", "9M", "-bufsize", "14M",
-             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(part)], stdin=subprocess.PIPE)
+             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(part)], stdin=subprocess.PIPE)
         with sync_playwright() as p:
             browser = p.chromium.launch()
             pg = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
