@@ -1,0 +1,23 @@
+{
+  "post_id": 448910474,
+  "uuid": "2948713349485971941",
+  "scheduled_for": "2026-12-01T18:00:00+03:30",
+  "media_urls": [
+    "https://raw.githubusercontent.com/ebixs/rss-media/4cbb047f5d3738d680de28b4efaaf6cc09c701c8/posts/2026-12-01-hamkari-ehteram-herfe/final-3.jpg",
+    "https://raw.githubusercontent.com/ebixs/rss-media/4cbb047f5d3738d680de28b4efaaf6cc09c701c8/posts/2026-12-01-hamkari-ehteram-herfe/final-1.jpg",
+    "https://raw.githubusercontent.com/ebixs/rss-media/4cbb047f5d3738d680de28b4efaaf6cc09c701c8/posts/2026-12-01-hamkari-ehteram-herfe/final-2.jpg"
+  ],
+  "format": "carousel of 3",
+  "review": {
+    "hookscore": "66.4 OK, If This, Then Watch (first two rounds were under 50; rewritten twice)",
+    "caption_lint": "READY (all PASS)",
+    "human_score": 63.1,
+    "slop_density": 100,
+    "structural_tells": "1 flagged: mandated footer 📞 line",
+    "legal_review": "passed",
+    "images": "all 3 passed; order final-3 (autumn street, cover), final-1 (uniform by window), final-2 (nurse and grandmother; slightly odd kneeling pose, ranked last)"
+  },
+  "note": "every-two-weeks nurse recruitment call; not chosen by the learning loop",
+  "telegram": "not sent (Telegram stays once a week)",
+  "result": "pending"
+}
