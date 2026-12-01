@@ -1,0 +1,41 @@
+name: Persian voice-over
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test, or post"
+        default: test
+      folder:
+        description: "posts/<folder> for mode=post"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q edge-tts piper-tts onnxruntime
+          if [ "${{ inputs.mode }}" = "test" ]; then pip install -q faster-whisper; fi
+      - name: Speak
+        run: |
+          if [ "${{ inputs.mode }}" = "test" ]; then python scripts/tts.py test; else python scripts/tts.py post "${{ inputs.folder }}"; fi
+      - name: Commit
+        run: |
+          git config user.name "rss-media-bot"
+          git config user.email "rss-media-bot@users.noreply.github.com"
+          git add -A tts posts
+          git diff --cached --quiet && exit 0
+          git commit -m "Voice-over (${{ inputs.mode }})"
+          git pull --rebase --quiet
+          git push
