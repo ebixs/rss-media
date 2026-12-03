@@ -38,6 +38,8 @@ Rules: no text in images; never a real patient; medical scenes stay safe (no nee
 - mahtab-sorry: apologetic, one palm raised, gentle regretful smile, no bag (apology / delay scenes)
 - ebrahim-doorbell: side view pressing a round doorbell button on a wall panel (button stays in the cut-out), tablet at his side (arrival scenes)
 - khonejan-proud: proud grin, heart balloon, stethoscope on the side (hands are not exactly on its hips) (proud / confident scenes)
+- mahtab-chair: sitting on a wooden chair, hands on her knees, medical bag on the floor beside her (sitting / listening scenes)
+- ebrahim-pharmacy-bag: tablet held to his chest, blank white paper carrier bag hanging from his forearm (pharmacy / supplies scenes)
 
 Older versions of replaced cut-outs live in characters/cut/archive (not used by the reels).
 Quality notes per run: characters/quality-log.md.
