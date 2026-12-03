@@ -100,7 +100,7 @@ def page(sc: dict, T: dict, scenes_html: str) -> str:
     e = T["end_at"]
     logo = "data:image/png;base64," + base64.b64encode((ROOT / "assets" / "logo.png").read_bytes()).decode()
     end = sc["end"]
-    return f"""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>
+    return f"""<!doctype html><html lang="{sc.get("lang", "fa")}" dir="{"ltr" if sc.get("lang", "fa") == "en" else "rtl"}"><head><meta charset="utf-8"><style>
 @font-face {{ font-family: V; font-weight: 500; src: url('{(FONTS / "Vazirmatn-Medium.ttf").as_uri()}'); }}
 @font-face {{ font-family: V; font-weight: 700; src: url('{(FONTS / "Vazirmatn-Bold.ttf").as_uri()}'); }}
 @font-face {{ font-family: V; font-weight: 900; src: url('{(FONTS / "Vazirmatn-Black.ttf").as_uri()}'); }}
