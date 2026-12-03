@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "rss-media-bot"
           git config user.email "rss-media-bot@users.noreply.github.com"
-          git add -A tts posts
+          git add -A tts posts youtube
           git diff --cached --quiet && exit 0
           git commit -m "Voice-over (${{ inputs.mode }})"
           git pull --rebase --quiet

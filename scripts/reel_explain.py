@@ -106,7 +106,7 @@ def page(sc: dict, T: dict, scenes_html: str) -> str:
 @font-face {{ font-family: V; font-weight: 900; src: url('{(FONTS / "Vazirmatn-Black.ttf").as_uri()}'); }}
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
 html, body {{ width: {W}px; height: {H}px; overflow: hidden; font-family: V, sans-serif; color: {INK};
-  background: linear-gradient(180deg, #F7F5F0 0%, #EEF1F3 100%); }}
+  background: {sc.get("bg", "linear-gradient(180deg, #F7F5F0 0%, #EEF1F3 100%)")}; }}
 section {{ position: absolute; inset: 0; opacity: 0; }}
 section svg {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; overflow: visible; }}
 .lab {{ position: absolute; white-space: nowrap; background: #fff; color: {INK}; font-weight: 700; font-size: 40px; padding: 10px 28px;
@@ -118,11 +118,12 @@ section svg {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px;
 .sub span {{ display: inline-block; background: rgba(255,255,255,.96); color: {INK}; font-weight: 700; font-size: 50px; line-height: 1.55;
   padding: 22px 40px; border-radius: 34px; box-shadow: 0 10px 30px rgba(27,36,48,.14); text-wrap: balance; }}
 .sub.hook span {{ font-weight: 900; font-size: 62px; background: {INK}; color: #fff; }}
-.endc {{ position: absolute; inset: 0; background: {NAVY}; display: flex; flex-direction: column; align-items: center; justify-content: center;
+.endc {{ position: absolute; inset: 0; background: {end.get("bg", NAVY)}; display: flex; flex-direction: column; align-items: center; justify-content: center;
   animation: endc {T["total"] - e + 1:.3f}s linear {e:.3f}s both; }}
 .endc img {{ width: 300px; height: 300px; border-radius: 50%; animation: pop .6s ease {e + .2:.2f}s both; }}
 .ename {{ margin-top: 60px; color: #fff; font-weight: 900; font-size: 86px; animation: up .6s ease {e + .5:.2f}s both; }}
 .etag {{ margin-top: 16px; color: #C9CCFF; font-weight: 500; font-size: 50px; animation: up .6s ease {e + .7:.2f}s both; }}
+.eextra {{ margin: 60px 80px 0; color: #fff; opacity: .92; font-weight: 500; font-size: 42px; line-height: 1.7; text-align: center; animation: up .6s ease {e + 1.3:.2f}s both; }}
 .phone {{ margin-top: 70px; padding: 24px 70px; border-radius: 90px; background: #fff; color: {NAVY}; font-weight: 900; font-size: 80px; direction: ltr;
   animation: pop .6s ease {e + 1:.2f}s both; }}
 @keyframes scene {{ 0% {{ opacity: 0; }} 1.5% {{ opacity: 1; }} 98.5% {{ opacity: 1; }} 100% {{ opacity: 0; }} }}
@@ -136,7 +137,7 @@ section svg {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px;
 </style></head><body>
 {scenes_html}
 {''.join(subs)}
-<div class="endc"><img src="{logo}" alt=""><p class="ename">رامان سلامت سهیل</p><p class="etag">{end["tag"]}</p><p class="phone">{end["phone"]}</p></div>
+<div class="endc">{f'<img src="{logo}" alt="">' if end.get("logo", True) else ""}<p class="ename">{end.get("name", "رامان سلامت سهیل")}</p><p class="etag">{end["tag"]}</p>{f'<p class="phone">{end["phone"]}</p>' if end.get("phone") else ""}{f'<p class="eextra">{end["extra"]}</p>' if end.get("extra") else ""}</div>
 </body></html>"""
 
 
