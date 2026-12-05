@@ -1,10 +1,5 @@
 [
  {
-  "post": "2026-12-06-tozih-serum",
-  "style": "guitar",
-  "seed": 23
- },
- {
   "post": "2026-12-05-mesvak-ab",
   "style": "lofi",
   "seed": 31
@@ -13,5 +8,10 @@
   "post": "pro",
   "style": "marimba",
   "seed": 11
+ },
+ {
+  "post": "2026-12-06-tozih-serum",
+  "style": "cinematic",
+  "seed": 23
  }
 ]
