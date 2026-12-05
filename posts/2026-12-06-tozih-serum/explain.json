@@ -74,5 +74,6 @@
   "phone": "۰۹۱۹۰۴۲۳۴۰۰",
   "from_line": 14
  },
- "rate": "+10%"
+ "rate": "+10%",
+ "silent": true
 }

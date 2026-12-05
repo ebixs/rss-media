@@ -71,6 +71,8 @@ def timeline(sc: dict, folder: pathlib.Path) -> dict:
     t, L = sc.get("lead", 0.5), []
     for i in range(n_vo):
         sec = len(clip(folder, i)) / music.SR
+        if sc.get("silent"):                # subtitles only: give the eye a little more time per line
+            sec = sec * 1.15 + 0.2
         L.append((round(t, 3), round(t + sec, 3)))
         t += sec + sc.get("gap", 0.35) + sc["lines"][i].get("pause", 0)
     end_line = sc["end"].get("from_line", len(L))
@@ -151,6 +153,8 @@ def soundtrack(sc: dict, T: dict, folder: pathlib.Path, style: str) -> np.ndarra
         vo[s:s + m] += x[:m]
     vo = vo / (np.abs(vo).max() + 1e-9) * 0.92
     bed = music.make(T["total"], sc.get("seed", 21), T["end_at"], style)
+    if sc.get("silent"):                    # no narration: music carries the reel, subtitles carry the words
+        return bed / max(1e-9, np.abs(bed).max() / 0.9)
     bed = music.duck(bed, vo, 0.6) * 0.30
     mix = bed + vo[:, None]
     return mix / max(1.0, np.abs(mix).max() / 0.95)
