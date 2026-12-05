@@ -482,5 +482,25 @@
    123,
    456
   ]
+ },
+ {
+  "id": "yt-cut-toothbrush",
+  "prompt": "Photorealistic studio product photo of a single modern soft-bristle manual toothbrush, white and teal handle, lying diagonally, seen from the side, with a small pea-sized dab of white toothpaste on the bristles, centered on a plain seamless light grey studio background, soft even lighting, gentle shadow, high detail, ultra sharp. No text, no letters, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   91
+  ],
+  "cut": "yt-toothbrush"
+ },
+ {
+  "id": "yt-cut-molar",
+  "prompt": "Photorealistic 3D render of one single clean healthy white human molar tooth with its two roots, glossy enamel with subtle translucency, floating centered on a plain seamless light grey studio background, soft studio lighting, high detail. No text, no letters, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   64
+  ],
+  "cut": "yt-molar"
  }
 ]
