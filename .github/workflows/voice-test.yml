@@ -1,0 +1,20 @@
+name: Narration import self-test
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy faster-whisper edge-tts
+      - run: python youtube/tests/voice-retake/make.py
+      - run: python scripts/voice_import.py youtube/tests/voice-retake youtube/tests/voice-retake/recording.wav
+      - run: cat youtube/tests/voice-retake/vo/import-report.json

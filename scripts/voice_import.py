@@ -5,7 +5,10 @@
 Cleans the audio (high-pass, gentle denoise, loudness), finds where each script line
 (explain.json lines[].say or text) is spoken, and writes <folder>/vo/NN.wav + timings.json.
 Line boundaries: first by pauses (if the number of pauses matches the number of lines),
-otherwise by aligning a faster-whisper transcript (word timestamps) to the script.
+otherwise the pause-separated utterances are transcribed (faster-whisper, word timestamps) and
+matched to the script in order (each line = 1-3 consecutive utterances; extra utterances, such as a
+misread line said again, are skipped, and of two takes of one line the later one wins).
+Script source: short.json, else explain.json, else voice.json.
 Reports any line whose words were not heard, so a misread line is caught.
 """
 import difflib
@@ -66,7 +69,7 @@ def by_pauses(x, n):
     if start is not None:
         segs.append((start, len(on)))
     segs = [(a * hop / SR, b * hop / SR) for a, b in segs if (b - a) * hop / SR > .25]
-    return segs if len(segs) == n else None
+    return segs if n is None or len(segs) == n else None
 
 
 def by_whisper(path, lines, lang):
@@ -101,10 +104,58 @@ def by_whisper(path, lines, lang):
     return out
 
 
+def by_takes(path, x, lines, lang):
+    """Match pause-separated utterances to script lines, skipping retakes and noise."""
+    from faster_whisper import WhisperModel
+    utts = by_pauses(x, None)
+    m = WhisperModel("medium", device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(str(path), language=lang, word_timestamps=True, beam_size=5)
+    words = [w for s in segs for w in s.words]
+    txt = ["" for _ in utts]
+    for w in words:
+        mid = (w.start + w.end) / 2
+        k = min(range(len(utts)), key=lambda j: 0 if utts[j][0] <= mid <= utts[j][1] else min(abs(mid - utts[j][0]), abs(mid - utts[j][1])))
+        txt[k] += norm(w.word)
+    script = [norm(l) for l in lines]
+    n, M = len(script), len(utts)
+    NEG = -1e9
+    # best[i][j]: best score with lines[:i] placed in utts[:j]
+    best = [[NEG] * (M + 1) for _ in range(n + 1)]
+    back = [[None] * (M + 1) for _ in range(n + 1)]
+    for j in range(M + 1):
+        best[0][j] = 0.0
+    for i in range(1, n + 1):
+        for j in range(1, M + 1):
+            cand = [(best[i][j - 1], ("skip", 1))]
+            for span in (1, 2, 3):
+                if j - span >= 0 and best[i - 1][j - span] > NEG:
+                    r = difflib.SequenceMatcher(None, script[i - 1], "".join(txt[j - span:j]), autojunk=False).ratio()
+                    cand.append((best[i - 1][j - span] + r + .02 * j / M, ("take", span)))
+            best[i][j], back[i][j] = max(cand, key=lambda c: c[0])
+    out, i, j = [None] * n, n, M
+    while i > 0 and j > 0:
+        kind, span = back[i][j]
+        if kind == "skip":
+            j -= 1
+            continue
+        r = difflib.SequenceMatcher(None, script[i - 1], "".join(txt[j - span:j]), autojunk=False).ratio()
+        out[i - 1] = (utts[j - span][0], utts[j - 1][1], round(r, 2))
+        i, j = i - 1, j - span
+    return out
+
+
+def script_lines(folder):
+    for name in ("short.json", "explain.json", "voice.json"):
+        p = folder / name
+        if p.exists():
+            sc = json.loads(p.read_text(encoding="utf-8"))
+            return [l if isinstance(l, str) else l.get("say", l["text"]) for l in sc["lines"]], sc.get("lang", "fa")
+    raise SystemExit("no script (short.json / explain.json / voice.json)")
+
+
 def main():
     folder = ROOT / sys.argv[1]
-    sc = json.loads((folder / "explain.json").read_text(encoding="utf-8"))
-    lines = [l.get("say", l["text"]) for l in sc["lines"]]
+    lines, lang = script_lines(folder)
     vo = folder / "vo"
     vo.mkdir(exist_ok=True)
     clean = vo / "narration.wav"
@@ -114,7 +165,10 @@ def main():
     if segs:
         report["lines"] = [{"line": i, "start": round(a, 2), "end": round(b, 2)} for i, (a, b) in enumerate(segs)]
     else:
-        al = by_whisper(clean, lines, sc.get("lang", "fa"))
+        al = by_takes(clean, x, lines, lang)
+        if sum(1 for a in al if a is None) > len(lines) // 4:
+            al = by_whisper(clean, lines, lang)
+        al = [a or (None, None, 0.0) for a in al]
         prev_end = 0.0
         for i, (a, b, cov) in enumerate(al):
             a = a if a is not None else prev_end
