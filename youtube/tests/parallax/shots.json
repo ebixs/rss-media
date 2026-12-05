@@ -1,0 +1,3 @@
+[{"image": "youtube/tests/parallax/yt-test-sink-123.jpg", "secs": 5, "move": "push", "strength": 1.0},
+ {"image": "youtube/tests/parallax/yt-test-macro-brush-377.jpg", "secs": 5, "move": "pan_left", "strength": 1.0},
+ {"image": "youtube/tests/parallax/yt-test-tooth-section-505.jpg", "secs": 5, "move": "orbit", "strength": 1.0}]

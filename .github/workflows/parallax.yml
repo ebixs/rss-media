@@ -1,0 +1,29 @@
+name: Parallax render
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        default: youtube/tests/parallax/shots.json
+      out:
+        default: youtube/tests/parallax/clip.mp4
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -q transformers pillow opencv-python-headless numpy
+      - run: python scripts/parallax.py "${{ inputs.shots }}" "${{ inputs.out }}"
+      - run: |
+          git config user.name "rss-media-bot"
+          git config user.email "rss-media-bot@users.noreply.github.com"
+          git add "${{ inputs.out }}"
+          git commit -m "Parallax render" && git pull --rebase --quiet && git push
