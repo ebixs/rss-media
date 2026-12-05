@@ -5,7 +5,7 @@ lang: fa
 playlist: Shorts فارسی
 format: short_pro
 episode: 2
-voice: human (Drive folder, file 2026-12-07-esteril)
+voice: human (sent in chat as «صدای گوینده - استریل ابزار دندانپزشکی»; raw kept private in rss-marketing/voice-inbox)
 request: viewer comment — sterilisation step by step (youtube/requests.md)
 title: ابزار دندانپزشکی چطور استریل می‌شود؟ ۷ مرحله تا دهان شما 🦷 #Shorts
 tags: استریل ابزار دندانپزشکی, استریلیزاسیون, اتوکلاو, کنترل عفونت در دندانپزشکی, دستیار دندانپزشک, تست اسپور, نشانگر شیمیایی, پاکت استریل, اولتراسونیک, دندانپزشکی, سلامت دهان و دندان, dental sterilization, autoclave, infection control
