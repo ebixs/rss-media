@@ -1,0 +1,30 @@
+name: Assemble frames
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run id of a Blender render"
+      out:
+        default: youtube/tests/blender
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: |
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p all "${{ inputs.out }}" && cp parts/*/*.jpg all/ && ls all | wc -l
+          ffmpeg -loglevel error -y -framerate 30 -i all/f%04d.jpg -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p "${{ inputs.out }}/clip.mp4"
+          cp all/f0075.jpg "${{ inputs.out }}/still.jpg"
+          git config user.name "rss-media-bot"
+          git config user.email "rss-media-bot@users.noreply.github.com"
+          git add "${{ inputs.out }}"
+          git commit -m "Assemble ${{ inputs.out }}" && git pull --rebase --quiet && git push
