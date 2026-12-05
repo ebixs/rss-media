@@ -1,0 +1,64 @@
+name: Blender render
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "scripts/blender/<file>.py"
+        default: scripts/blender/tooth_scene.py
+      out:
+        description: "output folder (repo path)"
+        default: youtube/tests/blender
+      frames:
+        description: "total frames"
+        default: "150"
+      samples:
+        default: "48"
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Blender + HDRI
+        run: |
+          curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz | tar xJ
+          sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libegl1 > /dev/null
+          curl -sL -o studio.hdr https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_09_2k.hdr || true
+      - name: Render part
+        env:
+          HDRI: ${{ github.workspace }}/studio.hdr
+        run: |
+          N=${{ inputs.frames }}; P=${{ matrix.part }}; per=$(( (N + 9) / 10 ))
+          a=$(( P * per + 1 )); b=$(( a + per - 1 )); [ $b -gt $N ] && b=$N
+          ./blender-4.2.3-linux-x64/blender -b -P ${{ inputs.script }} -- frames $a $b ${{ inputs.samples }} 2>&1 | grep -E "rendered|Error|Traceback" || true
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: frames/
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Encode
+        run: |
+          mkdir -p all "${{ inputs.out }}" && cp parts/*/*.jpg all/
+          ls all | wc -l
+          ffmpeg -loglevel error -y -framerate 30 -i all/f%04d.jpg -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p "${{ inputs.out }}/clip.mp4"
+          cp all/f0075.jpg "${{ inputs.out }}/still.jpg" || true
+      - name: Commit
+        run: |
+          git config user.name "rss-media-bot"
+          git config user.email "rss-media-bot@users.noreply.github.com"
+          git add "${{ inputs.out }}"
+          git commit -m "Blender render ${{ inputs.out }}" && git pull --rebase --quiet && git push
