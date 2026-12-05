@@ -51,6 +51,14 @@ def write(p, x):
         w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 
 
+def to16k(path):
+    """faster-whisper wants 16 kHz float32; decode ourselves (its PyAV call breaks on newer av)."""
+    with wave.open(str(path)) as w:
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    n = int(len(x) * 16000 / SR)
+    return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+
+
 def by_pauses(x, n):
     hop = int(.02 * SR)
     e = np.array([np.sqrt((x[i:i + hop] ** 2).mean()) for i in range(0, len(x) - hop, hop)])
@@ -75,7 +83,7 @@ def by_pauses(x, n):
 def by_whisper(path, lines, lang):
     from faster_whisper import WhisperModel
     m = WhisperModel("medium", device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(str(path), language=lang, word_timestamps=True, beam_size=5)
+    segs, _ = m.transcribe(to16k(path), language=lang, word_timestamps=True, beam_size=5)
     words = [w for s in segs for w in s.words]
     heard = "".join(norm(w.word) for w in words)
     starts, pos = [], 0
@@ -109,7 +117,7 @@ def by_takes(path, x, lines, lang):
     from faster_whisper import WhisperModel
     utts = by_pauses(x, None)
     m = WhisperModel("medium", device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(str(path), language=lang, word_timestamps=True, beam_size=5)
+    segs, _ = m.transcribe(to16k(path), language=lang, word_timestamps=True, beam_size=5)
     words = [w for s in segs for w in s.words]
     txt = ["" for _ in utts]
     for w in words:
