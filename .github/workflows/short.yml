@@ -1,0 +1,45 @@
+name: Short Pro render
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "youtube/<folder> with short.json"
+        default: youtube/tests/pro
+      tts:
+        description: "yes = make vo/ from voice.json first (English or test); no = vo/ already imported"
+        default: "no"
+permissions:
+  contents: write
+concurrency:
+  group: short-pro
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -q transformers pillow opencv-python-headless numpy scipy playwright edge-tts
+          python -m playwright install --with-deps chromium > /dev/null
+      - name: Voice (TTS)
+        if: inputs.tts == 'yes'
+        run: python scripts/tts.py post "${{ inputs.folder }}"
+      - name: Render
+        run: python scripts/short_pro.py "${{ inputs.folder }}"
+      - name: Cover frame
+        run: ffmpeg -loglevel error -y -ss 1.2 -i "${{ inputs.folder }}/reel.mp4" -frames:v 1 -q:v 2 "${{ inputs.folder }}/cover.jpg"
+      - name: Commit
+        run: |
+          git config user.name "rss-media-bot"
+          git config user.email "rss-media-bot@users.noreply.github.com"
+          git add "${{ inputs.folder }}" music-log.json 2>/dev/null || git add "${{ inputs.folder }}"
+          git diff --cached --quiet && exit 0
+          git commit -m "Short Pro render: ${{ inputs.folder }}"
+          git pull --rebase --quiet && git push

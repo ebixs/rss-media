@@ -1,0 +1,390 @@
+{
+ "lang": "fa",
+ "seed": 11,
+ "lead": 0.6,
+ "gap": 0.45,
+ "end_secs": 4.5,
+ "prefer": [
+  "marimba",
+  "lofi",
+  "guitar"
+ ],
+ "lines": [
+  {
+   "text": "بعد از مسواک، دهانتان را با آب می‌شویید؟",
+   "scene": "s1",
+   "hook": true
+  },
+  {
+   "text": "همین یک عادت، فلوراید خمیردندان را می‌شوید و می‌برد.",
+   "scene": "s1"
+  },
+  {
+   "text": "فلوراید روی سطح دندان می‌ماند و به محکم شدن مینا کمک می‌کند.",
+   "scene": "s2"
+  },
+  {
+   "text": "روزی دو بار، هر بار دو دقیقه، با خمیردندان فلورایددار.",
+   "scene": "s2"
+  },
+  {
+   "text": "مینا لایهٔ بیرونی دندان است؛ زیرش عاج و در مرکز، عصب.",
+   "scene": "s3"
+  },
+  {
+   "text": "اگر مینا ضعیف شود، پوسیدگی راحت‌تر به عاج می‌رسد.",
+   "scene": "s3"
+  },
+  {
+   "text": "پس بعد از مسواک، فقط خمیر اضافه را تف کنید؛ آب نکشید.",
+   "scene": "s4"
+  },
+  {
+   "text": "سپیده شکوهی؛ سلامت دهان و دندان، ساده و دقیق.",
+   "scene": "end"
+  }
+ ],
+ "scenes": {
+  "s1": {
+   "image": "characters/out/yt-test-sink-123.jpg",
+   "move": "push",
+   "strength": 1.1,
+   "elements": [
+    {
+     "type": "sweep",
+     "at": "S+0.1",
+     "dur": 1.6
+    },
+    {
+     "type": "title",
+     "text": "آب بعد از مسواک؟",
+     "y": 250,
+     "size": 96,
+     "at": "S+0.2",
+     "until": "L1"
+    },
+    {
+     "type": "ring",
+     "x": 570,
+     "y": 1110,
+     "r": 170,
+     "at": "L0+0.9"
+    },
+    {
+     "type": "particles",
+     "kind": "bubble",
+     "motion": "rise",
+     "x": 570,
+     "y": 1180,
+     "w": 220,
+     "h": 160,
+     "count": 12,
+     "size": [
+      10,
+      22
+     ],
+     "at": "L0+1.0"
+    },
+    {
+     "type": "callout",
+     "text": "لیوان آب",
+     "x": 300,
+     "y": 760,
+     "px": 520,
+     "py": 1020,
+     "at": "L0+1.3",
+     "until": "L1",
+     "cls": "dark"
+    },
+    {
+     "type": "arrow",
+     "x1": 820,
+     "y1": 700,
+     "x2": 620,
+     "y2": 980,
+     "at": "L1+0.2",
+     "color": "#FF5A5A"
+    },
+    {
+     "type": "icon",
+     "name": "warning",
+     "x": 840,
+     "y": 560,
+     "size": 170,
+     "at": "L1+0.4"
+    },
+    {
+     "type": "label",
+     "text": "فلوراید شسته می‌شود",
+     "x": 540,
+     "y": 420,
+     "cls": "bad",
+     "at": "L1+0.9"
+    }
+   ]
+  },
+  "s2": {
+   "image": "characters/out/yt-test-macro-brush-377.jpg",
+   "move": "pan_left",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "particles",
+     "kind": "fluoride",
+     "motion": "attack",
+     "x": 540,
+     "y": 300,
+     "w": 700,
+     "h": 260,
+     "tx": 520,
+     "ty": 1000,
+     "count": 16,
+     "size": [
+      18,
+      30
+     ],
+     "at": "S+0.2"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 470,
+     "y": 1000,
+     "w": 420,
+     "h": 360,
+     "count": 14,
+     "at": "L2+1.0"
+    },
+    {
+     "type": "callout",
+     "text": "مینا",
+     "x": 250,
+     "y": 620,
+     "px": 330,
+     "py": 880,
+     "at": "L2+0.5",
+     "cls": "blue"
+    },
+    {
+     "type": "ring",
+     "x": 560,
+     "y": 1040,
+     "r": 200,
+     "color": "#5AD1FF",
+     "at": "L2+0.8",
+     "until": "L3"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2,
+     "suffix": " بار",
+     "x": 300,
+     "y": 1290,
+     "size": 130,
+     "at": "L3+0.1",
+     "dur": 0.8
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 2,
+     "suffix": " دقیقه",
+     "x": 760,
+     "y": 1290,
+     "size": 130,
+     "at": "L3+1.2",
+     "dur": 1.2
+    },
+    {
+     "type": "icon",
+     "name": "clock",
+     "x": 760,
+     "y": 1110,
+     "size": 120,
+     "at": "L3+1.0"
+    }
+   ]
+  },
+  "s3": {
+   "image": "characters/out/yt-test-tooth-section-505.jpg",
+   "move": "orbit",
+   "strength": 0.9,
+   "elements": [
+    {
+     "type": "callout",
+     "text": "مینا",
+     "x": 830,
+     "y": 300,
+     "px": 700,
+     "py": 470,
+     "at": "L4+0.2"
+    },
+    {
+     "type": "callout",
+     "text": "عاج",
+     "x": 180,
+     "y": 620,
+     "px": 360,
+     "py": 860,
+     "at": "L4+1.6"
+    },
+    {
+     "type": "callout",
+     "text": "عصب",
+     "x": 860,
+     "y": 760,
+     "px": 610,
+     "py": 930,
+     "at": "L4+2.9",
+     "cls": "bad"
+    },
+    {
+     "type": "magnifier",
+     "x": 800,
+     "y": 1180,
+     "cx": 590,
+     "cy": 960,
+     "r": 200,
+     "zoom": 2.0,
+     "at": "L4+3.3",
+     "until": "L5+1.8"
+    },
+    {
+     "type": "particles",
+     "kind": "germ",
+     "motion": "attack",
+     "x": 540,
+     "y": 200,
+     "w": 800,
+     "h": 200,
+     "tx": 560,
+     "ty": 460,
+     "count": 14,
+     "size": [
+      20,
+      32
+     ],
+     "at": "L5"
+    },
+    {
+     "type": "particles",
+     "kind": "acid",
+     "motion": "fall",
+     "x": 560,
+     "y": 300,
+     "w": 360,
+     "h": 120,
+     "count": 10,
+     "at": "L5+0.6"
+    },
+    {
+     "type": "icon",
+     "name": "warning",
+     "x": 200,
+     "y": 330,
+     "size": 150,
+     "at": "L5+0.8"
+    }
+   ]
+  },
+  "s4": {
+   "image": "characters/out/yt-test-sink-456.jpg",
+   "move": "rise",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "cutout",
+     "image": "characters/cut/yt-toothbrush.png",
+     "w": 520,
+     "path": [
+      [
+       1300,
+       500,
+       -30
+      ],
+      [
+       760,
+       520,
+       -18
+      ],
+      [
+       700,
+       560,
+       -12
+      ],
+      [
+       760,
+       520,
+       -18
+      ],
+      [
+       700,
+       560,
+       -12
+      ]
+     ],
+     "dur": 2.2,
+     "loop": false,
+     "at": "S+0.1"
+    },
+    {
+     "type": "compare",
+     "y": 760,
+     "left": {
+      "title": "تف کنید",
+      "ok": true
+     },
+     "right": {
+      "title": "آب نکشید",
+      "ok": false
+     },
+     "at": "L6+0.3"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 540,
+     "y": 900,
+     "w": 900,
+     "h": 400,
+     "count": 16,
+     "at": "L6+1.2"
+    },
+    {
+     "type": "cutout",
+     "image": "characters/cut/yt-molar.png",
+     "w": 300,
+     "path": [
+      [
+       540,
+       1260,
+       -6
+      ],
+      [
+       540,
+       1220,
+       6
+      ],
+      [
+       540,
+       1260,
+       -6
+      ]
+     ],
+     "dur": 2.0,
+     "at": "L6+1.4"
+    }
+   ]
+  }
+ },
+ "end": {
+  "name": "سپیده شکوهی",
+  "tag": "سلامت دهان و دندان · آموزش ساده و دقیق",
+  "extra": "این نمونهٔ آزمایشی موتور جدید است.<br>صدای نهایی را خودتان ضبط می‌کنید.",
+  "from_line": 7,
+  "bg": "#0E6E78"
+ }
+}
