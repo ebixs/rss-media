@@ -1,0 +1,26 @@
+name: Voice pronunciation check
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "posts/<folder> or youtube/<folder>"
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy faster-whisper
+      - run: python scripts/vo_check.py "${{ inputs.folder }}"
+      - run: |
+          git config user.name "rss-media-bot"
+          git config user.email "rss-media-bot@users.noreply.github.com"
+          git add "${{ inputs.folder }}/vo/check.json"
+          git commit -m "Voice check: ${{ inputs.folder }}" && git pull --rebase --quiet && git push
