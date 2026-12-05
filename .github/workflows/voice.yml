@@ -1,0 +1,28 @@
+name: Import narration
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "youtube/<folder> or posts/<folder>"
+      url:
+        description: "https URL of the recording (Drive link shared for download)"
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy faster-whisper
+      - run: python scripts/voice_import.py "${{ inputs.folder }}" "${{ inputs.url }}"
+      - run: |
+          git config user.name "rss-media-bot"
+          git config user.email "rss-media-bot@users.noreply.github.com"
+          git add "${{ inputs.folder }}/vo"
+          git commit -m "Narration imported: ${{ inputs.folder }}" && git pull --rebase --quiet && git push
