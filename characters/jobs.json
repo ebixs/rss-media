@@ -427,6 +427,60 @@
   ],
   "cut": "khonejan-proud"
  },
- {"id": "pose-mahtab-chair", "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, sitting on a simple wooden chair, hands resting on her knees, kind attentive smile, medical bag on the floor beside her. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo", "refs": ["characters/ref/mahtab.jpg"], "width": 1024, "height": 1024, "seeds": [149], "cut": "mahtab-chair"},
- {"id": "pose-ebrahim-pharmacy-bag", "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, standing, one arm hanging straight down holding the handles of a completely blank unprinted white paper carrier bag beside his leg, nothing sticking out of the bag, the other hand holding his tablet against his chest, friendly smile. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo", "refs": ["characters/ref/ebrahim.jpg"], "width": 1024, "height": 1024, "seeds": [534], "cut": "ebrahim-pharmacy-bag"}
+ {
+  "id": "pose-mahtab-chair",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, sitting on a simple wooden chair, hands resting on her knees, kind attentive smile, medical bag on the floor beside her. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/mahtab.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   149
+  ],
+  "cut": "mahtab-chair"
+ },
+ {
+  "id": "pose-ebrahim-pharmacy-bag",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, standing, one arm hanging straight down holding the handles of a completely blank unprinted white paper carrier bag beside his leg, nothing sticking out of the bag, the other hand holding his tablet against his chest, friendly smile. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/ebrahim.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   534
+  ],
+  "cut": "ebrahim-pharmacy-bag"
+ },
+ {
+  "id": "yt-test-macro-brush",
+  "prompt": "Ultra-realistic macro 3D render of clean healthy human lower molars and premolars set in pink glossy healthy gums, a soft-bristle toothbrush with a little white toothpaste foam brushing along the gumline at a 45 degree angle, wet enamel with subtle translucency at the biting edges, soft natural daylight from the left, gentle rim light, shallow depth of field, cinematic medical visualization, photorealistic, extremely detailed, vertical composition. No text, no letters, no labels, no logos, no watermark.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   211,
+   377
+  ]
+ },
+ {
+  "id": "yt-test-tooth-section",
+  "prompt": "Photorealistic 3D medical visualization of a single human molar tooth cut in half lengthwise, standing in pink gum tissue and jaw bone, showing the white enamel outer layer, the creamy yellow dentin, and the red pulp chamber with a nerve and tiny blood vessels running down inside the two roots, soft studio lighting with gentle reflections, dark teal gradient background, high detail, clean scientific render, vertical composition. No text, no letters, no labels, no logos, no watermark.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   505,
+   808
+  ]
+ },
+ {
+  "id": "yt-test-sink",
+  "prompt": "Photorealistic modern bathroom sink in the morning, white ceramic basin, a clear glass of water, a toothbrush and a plain white toothpaste tube without any print, warm natural window light, soft shadows, shallow depth of field, cinematic color grade, vertical composition, calm and clean. No text, no letters, no labels, no logos, no watermark.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   123,
+   456
+  ]
+ }
 ]
