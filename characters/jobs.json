@@ -502,5 +502,59 @@
    64
   ],
   "cut": "yt-molar"
+ },
+ {
+  "id": "yt-ster-tray",
+  "prompt": "A covered rigid plastic instrument transport box with a closed lid, puncture-resistant and leak-proof, holding used stainless steel dental instruments (mirror, probe, scaler) visible through the translucent side, on a clean steel counter in a modern dental clinic sterilization room. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   300
+  ]
+ },
+ {
+  "id": "yt-ster-gloves",
+  "prompt": "Close-up of a dental assistant's hands wearing thick heavy-duty purple utility gloves, wearing a light blue gown sleeve, holding a long-handled cleaning brush over a stainless steel sink in a dental sterilization room, water droplets, face not visible. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   317
+  ]
+ },
+ {
+  "id": "yt-ster-ultrasonic",
+  "prompt": "Close-up of an open stainless steel ultrasonic cleaner bath with a mesh basket of dental instruments submerged in clear liquid, fine bubbles and ripples on the surface, modern dental sterilization room. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   334
+  ]
+ },
+ {
+  "id": "yt-ster-pouch",
+  "prompt": "Close-up of gloved hands sealing stainless steel dental instruments inside a transparent and paper sterilization pouch with a small color-change indicator strip printed on it, on a clean white counter, a magnifier lamp glowing nearby. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   351
+  ]
+ },
+ {
+  "id": "yt-ster-autoclave",
+  "prompt": "Front view of a modern benchtop dental steam autoclave with its round door open, neatly loaded trays of sealed sterilization pouches inside, soft steam, a small digital display glowing on the panel without readable text. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   368
+  ]
+ },
+ {
+  "id": "yt-ster-cabinet",
+  "prompt": "A closed-door white cabinet in a dental clinic partly open showing neatly stacked sealed sterilization pouches with instruments, dry and organized, soft daylight, clean and calm. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   385
+  ]
  }
 ]
