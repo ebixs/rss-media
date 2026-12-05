@@ -63,7 +63,7 @@ def render(shot, write):
         # inverse map: sample source at position pulled toward centre by zoom, shifted by depth-weighted parallax
         sx = cx + (xx - cx) / (zoom + d * par) - dx * d
         sy = cy + (yy - cy) / (zoom + d * par) - dy * d
-        fr = cv2.remap(img, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        fr = cv2.remap(img, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         # soft moving light sweep
         band = np.exp(-((xx - (-.3 + 1.6 * t) * w) ** 2) / (2 * (w * .22) ** 2))[..., None] * .07
         fr = np.clip(fr.astype(np.float32) * (1 + band), 0, 255).astype(np.uint8)
