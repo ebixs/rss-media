@@ -559,14 +559,14 @@
  },
  {
   "id": "pose-khonejan-sleepy-night",
-  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, sleepy at night, half-closed window-eyes glowing warm yellow, yawning with its wooden arched door slightly open, one gloved hand rubbing an eye, no balloon. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, sleepy at night, half-closed window-eyes glowing warm yellow, yawning, one gloved hand rubbing an eye and the other arm relaxed, exactly one small closed wooden arched door on its front as in image 0 and no other door anywhere, no balloon. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
   "refs": [
    "characters/ref/khonejan.jpg"
   ],
   "width": 1024,
   "height": 1024,
   "seeds": [
-   942
+   364
   ],
   "cut": "khonejan-sleepy-night"
  },
