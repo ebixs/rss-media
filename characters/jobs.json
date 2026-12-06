@@ -556,5 +556,44 @@
   "seeds": [
    385
   ]
+ },
+ {
+  "id": "pose-khonejan-sleepy-night",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, sleepy at night, half-closed window-eyes glowing warm yellow, yawning with its wooden arched door slightly open, one gloved hand rubbing an eye, no balloon. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/khonejan.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   942
+  ],
+  "cut": "khonejan-sleepy-night"
+ },
+ {
+  "id": "pose-mahtab-checklist-point",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, holding a clipboard with a completely blank white sheet in one hand and pointing at the sheet with the index finger of the other hand, friendly smile, no bag, nothing written or drawn on the sheet. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/mahtab.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   287
+  ],
+  "cut": "mahtab-checklist-point"
+ },
+ {
+  "id": "pose-khonejan-relieved",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, relieved and reassured, window-eyes softly closed in happy arcs, one gloved hand resting on its front below the windows, gentle contented smile, heart balloon. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/khonejan.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   519
+  ],
+  "cut": "khonejan-relieved"
  }
 ]

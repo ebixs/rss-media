@@ -113,5 +113,30 @@
   "name": "mahtab-checklist-point",
   "ref": "mahtab",
   "pose": "pointing with one finger at a blank clipboard checklist held in the other hand, friendly smile, no text on the sheet"
+ },
+ {
+  "name": "khonejan-relieved",
+  "ref": "khonejan",
+  "pose": "relieved and reassured, window-eyes softly closed in happy arcs, one gloved hand resting on its front below the windows, gentle contented smile, heart balloon"
+ },
+ {
+  "name": "khonejan-confused",
+  "ref": "khonejan",
+  "pose": "confused and curious, one window-eye raised higher than the other, both gloved hands held out to the sides palms up in a shrug, no balloon"
+ },
+ {
+  "name": "ebrahim-caution",
+  "ref": "ebrahim",
+  "pose": "serious and calm, one open palm raised toward the viewer at chest height as a gentle safety warning, attentive expression, tablet held at his side"
+ },
+ {
+  "name": "mahtab-thinking",
+  "ref": "mahtab",
+  "pose": "thinking, one finger resting on her chin, eyes looking up to the side, curious friendly expression, no bag"
+ },
+ {
+  "name": "mahtab-bp-monitor",
+  "ref": "mahtab",
+  "pose": "holding a plain home blood pressure monitor with its soft navy arm cuff and tube in both hands, showing it to the viewer, blank screen, friendly smile, no bag, no patient"
  }
 ]
