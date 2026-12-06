@@ -40,6 +40,9 @@ Rules: no text in images; never a real patient; medical scenes stay safe (no nee
 - khonejan-proud: proud grin, heart balloon, stethoscope on the side (hands are not exactly on its hips) (proud / confident scenes)
 - mahtab-chair: sitting on a wooden chair, hands on her knees, medical bag on the floor beside her (sitting / listening scenes)
 - ebrahim-pharmacy-bag: tablet held to his chest, blank white paper carrier bag hanging from his forearm (pharmacy / supplies scenes)
+- khonejan-sleepy-night: sleepy, window-eyes glowing yellow and half shut, one glove rubbing an eye, no balloon (night scenes; no yawn, stethoscope tube not visible)
+- mahtab-checklist-point: pointing at a blank clipboard sheet (checklist scenes; sheet restored by hand mask, do not delete this cut)
+- khonejan-relieved: eyes closed in a contented smile, glove on its front, heart balloon floating beside it (relief / closing lines like «خیالم راحت شد»; balloon string restored by mask, do not delete this cut)
 
 Older versions of replaced cut-outs live in characters/cut/archive (not used by the reels).
 Quality notes per run: characters/quality-log.md.
