@@ -595,5 +595,88 @@
    519
   ],
   "cut": "khonejan-relieved"
+ },
+ {
+  "id": "yt-alg-bubbles",
+  "prompt": "Close-up of a finished dental alginate impression of an upper dental arch inside a perforated stainless steel impression tray, pale mint-green set impression material, a few small round air bubbles visible on the surface of the impression, resting on a clean white counter in a modern dental clinic. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   611
+  ]
+ },
+ {
+  "id": "yt-alg-fluff",
+  "prompt": "Gloved hands of a dental assistant in light blue nitrile gloves holding a closed plain white round canister of powder and turning it upside down above a clean white counter, modern dental clinic in the background, motion of the canister. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   622
+  ]
+ },
+ {
+  "id": "yt-alg-scoop",
+  "prompt": "Macro close-up of a small plastic measuring scoop overflowing with fine pale pink powder, a flat plastic spatula sweeping across the top to level it, held above a flexible light green rubber mixing bowl, fine powder dust in the light. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   633
+  ]
+ },
+ {
+  "id": "yt-alg-water",
+  "prompt": "A clear plastic water measuring cup with only plain fill lines, water being poured from it into a flexible light green rubber mixing bowl that already holds a mound of pale pink powder, on a clean white dental clinic counter. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   644
+  ]
+ },
+ {
+  "id": "yt-alg-mix",
+  "prompt": "Close-up of a gloved hand pressing smooth creamy pale pink paste firmly against the inner side of a flexible light green rubber mixing bowl with a wide flat plastic spatula, the paste glossy and smooth, dynamic mixing motion. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   655
+  ]
+ },
+ {
+  "id": "yt-alg-tray",
+  "prompt": "Gloved hands loading smooth creamy pale pink paste from a wide plastic spatula into a perforated stainless steel upper dental impression tray, the tray filled evenly, clean white dental clinic counter. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   666
+  ]
+ },
+ {
+  "id": "yt-alg-rinse",
+  "prompt": "A set pale pink dental alginate impression in a perforated stainless steel tray held by gloved hands under gently running tap water at a stainless steel clinic sink, water droplets, clean and bright. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   677
+  ]
+ },
+ {
+  "id": "yt-cut-spatula",
+  "prompt": "Photorealistic studio product photo of one wide flat white plastic dental mixing spatula with a curved blade, lying diagonally, floating centered on a plain seamless light grey studio background, soft studio lighting, high detail. No text, no letters, no numbers, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   688
+  ],
+  "cut": "yt-spatula"
+ },
+ {
+  "id": "yt-cut-tray",
+  "prompt": "Photorealistic studio product photo of one empty perforated stainless steel upper dental impression tray with a handle, seen from above at a slight angle, floating centered on a plain seamless light grey studio background, soft studio lighting, high detail. No text, no letters, no numbers, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   699
+  ],
+  "cut": "yt-tray"
  }
 ]

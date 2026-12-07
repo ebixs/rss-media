@@ -3,7 +3,8 @@
     python scripts/tts.py test                 # tts/test.json -> tts/test/<voice>/NN.wav + tts/test/report.json
     python scripts/tts.py post posts/<folder>  # <folder>/voice.json -> <folder>/vo/NN.wav + vo/timings.json
 
-voice.json: {"voice": "edge:fa-IR-FaridNeural" | "piper:gyro", "rate": "+0%", "lines": [...]}
+voice.json: {"voice": "edge:en-US-AvaMultilingualNeural" | "piper:gyro", "rate": "+0%", "fallback": "edge:en-US-AvaNeural", "lines": [...]}
+(Persian is never TTS: Persian episodes use the owner's recorded voice via voice_import.py.)
 The test mode transcribes every clip back with faster-whisper and scores how
 much of the text survives (character error rate), so voices can be compared
 without listening.
@@ -134,7 +135,13 @@ def post(folder: str) -> None:
     t = []
     for i, line in enumerate(cfg["lines"]):
         p = vo / f"{i:02d}.wav"
-        speak(line, cfg["voice"], cfg.get("rate", "+0%"), p)
+        try:
+            speak(line, cfg["voice"], cfg.get("rate", "+0%"), p)
+        except Exception as ex:  # e.g. a voice the service no longer serves
+            if not cfg.get("fallback"):
+                raise
+            print(f"line {i}: {cfg['voice']} failed ({ex}); using {cfg['fallback']}", flush=True)
+            speak(line, cfg["fallback"], cfg.get("rate", "+0%"), p)
         t.append({"line": i, "text": line, "sec": round(dur(p), 3)})
     (vo / "timings.json").write_text(json.dumps(t, ensure_ascii=False, indent=1))
 

@@ -15,7 +15,7 @@ subtitles, human or TTS narration, music and whooshes. 1080x1920, 30 fps.
 }
 Times: "L3" = line 3 starts, "L3+0.5", "S+1" = scene start + 1 s, "E-1" = scene end - 1 s, or seconds.
 Element types: title, label, callout, arrow, ring, magnifier, particles, counter, icon, checklist,
-compare, cutout, sweep, number (see ELEMENTS below). Coordinates are in the 1080x1920 frame.
+compare, cutout, sweep, number, steps (step tracker: n, cur, y) (see ELEMENTS below). Coordinates are in the 1080x1920 frame.
 """
 from __future__ import annotations
 
@@ -221,7 +221,22 @@ def el_html(e, T, sid, sc, folder, rng):
         return (f'<style>@keyframes {name} {{ {kf} }}</style>' +
                 win(f'<img class="cut" src="{uri}" style="width:{w}px; {an(name, dur, a, loop, "ease-in-out", "both")}">', a, b))
     if k == "sweep":
+        # light sweep: animate background-position inside a viewport-sized box (an oversized transformed layer
+        # made Chromium drop the whole transparent overlay before the sweep started)
+        b = min(b, a + e.get("dur", 1.4) + .1)
         return win(f'<div class="sweep" style="{an("sweep", e.get("dur", 1.4), a, ease="ease-in-out")}"></div>', a, b)
+    if k == "steps":
+        # step tracker: n dots, earlier steps done (check), current one pops and pulses
+        n, cur, fa = e.get("n", 7), e["cur"], sc.get("lang", "fa") == "fa"
+        dots = []
+        for i in range(1, n + 1):
+            st = "done" if i < cur else ("cur" if i == cur else "todo")
+            lab = "✓" if st == "done" else fa_num(i, sc)
+            anim = an("iconpop", .5, a + .1) + " " if st == "cur" else ""
+            pulse = f'<i class="spulse" style="{an("ping", 1.6, a + .6, "infinite", "ease-out")}"></i>' if st == "cur" else ""
+            dots.append(f'<b class="sd {st}" style="{anim}">{pulse}{lab}</b>')
+        row = "".join(dots)
+        return win(f'<div class="steps" style="top:{e.get("y", 150)}px; {an("up", .5, a)}">{row}</div>', a, b)
     if k == "number":
         return win(f'<div class="bignum" style="top:{y}px; color:{e.get("color", "#fff")}; {an("iconpop", .6, a)}">{e["text"]}</div>', a, b)
     raise ValueError(f"unknown element {k}")
@@ -285,8 +300,14 @@ section {{ opacity: 0; }}
   box-shadow: 0 14px 34px rgba(0,0,0,.35); }}
 .cmp p {{ margin-top: 18px; line-height: 1.4; }}
 .cut {{ position: absolute; left: 0; top: 0; filter: drop-shadow(0 24px 30px rgba(0,0,0,.45)); }}
-.sweep {{ position: absolute; inset: -20%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.28) 50%, transparent 60%); }}
+.sweep {{ position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.28) 50%, transparent 60%) no-repeat; background-size: 300% 100%; }}
 .bignum {{ position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 260px; text-shadow: 0 10px 40px rgba(0,0,0,.5); }}
+.steps {{ position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 22px; }}
+.sd {{ position: relative; width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 46px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.35); }}
+.sd.todo {{ background: rgba(255,255,255,.55); color: {INK}; }} .sd.done {{ background: #16A34A; color: #fff; }}
+.sd.cur {{ background: #FFD84D; color: {INK}; width: 112px; height: 112px; font-size: 56px; }}
+.spulse {{ position: absolute; inset: 0; border-radius: 50%; border: 5px solid #FFD84D; }}
 .flash {{ position: absolute; inset: 0; background: #fff; opacity: 0; }}
 .sub {{ position: absolute; left: 60px; right: 60px; top: 1470px; text-align: center; opacity: 0; }}
 .sub span {{ display: inline-block; background: rgba(255,255,255,.96); color: {INK}; font-weight: 800; font-size: 50px; line-height: 1.55; padding: 22px 40px;
@@ -316,7 +337,7 @@ section {{ opacity: 0; }}
 @keyframes slidein {{ from {{ opacity: 0; transform: translateX({'-' if not fa else ''}120px); }} to {{ opacity: 1; transform: none; }} }}
 @keyframes slidel {{ from {{ opacity: 0; transform: translateX(-200px) rotate(-6deg); }} to {{ opacity: 1; transform: none; }} }}
 @keyframes slider {{ from {{ opacity: 0; transform: translateX(200px) rotate(6deg); }} to {{ opacity: 1; transform: none; }} }}
-@keyframes sweep {{ from {{ transform: translateX(-70%); }} to {{ transform: translateX(70%); }} }}
+@keyframes sweep {{ from {{ background-position: 100% 0; }} to {{ background-position: 0% 0; }} }}
 @keyframes sub {{ 0% {{ opacity: 0; transform: translateY(16px); }} 5% {{ opacity: 1; transform: none; }} 95% {{ opacity: 1; }} 100% {{ opacity: 0; }} }}
 @keyframes prog {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
 @keyframes endc {{ 0% {{ opacity: 0; }} 8% {{ opacity: 1; }} 100% {{ opacity: 1; }} }}
