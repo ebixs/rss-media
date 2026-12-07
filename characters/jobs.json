@@ -678,5 +678,87 @@
    699
   ],
   "cut": "yt-tray"
+ },
+ {
+  "id": "yt-endo-files",
+  "prompt": "Macro close-up of a neat fan of stainless steel endodontic hand files with small colored plastic handles in white, yellow, red, blue, green and black, lying in order on a sterile blue tray cloth in a dental clinic, sharp fine spiral blades catching the light. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   711
+  ]
+ },
+ {
+  "id": "yt-endo-dam",
+  "prompt": "Top-down view of a dental rubber dam kit neatly laid out on a sterile tray: a square sheet of light green latex-free dam, a shiny metal rubber dam clamp, a U-shaped plastic frame, a hole punch and clamp forceps. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   722
+  ]
+ },
+ {
+  "id": "yt-endo-exam",
+  "prompt": "Close-up of a sterile dental instrument tray with a mouth mirror, a long thin double-ended endodontic explorer and cotton pliers lined up neatly, soft clinic light. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   733
+  ]
+ },
+ {
+  "id": "yt-endo-burs",
+  "prompt": "Macro close-up of a small stainless steel bur block holding several dental burs, a round carbide bur and a long tapered bur with a smooth non-cutting tip, on a clean clinic counter. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   744
+  ]
+ },
+ {
+  "id": "yt-endo-ruler",
+  "prompt": "Macro close-up of a small metal endodontic ruler with fine tick marks only, and a thin endodontic file with a tiny round orange rubber stop placed along it, gloved fingertips holding the file, sterile tray. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   755
+  ]
+ },
+ {
+  "id": "yt-endo-apex",
+  "prompt": "A small modern apex locator device with a blank glowing screen and a thin cable with a lip clip and a file clip, on a clean dental clinic counter next to a sterile tray. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   766
+  ]
+ },
+ {
+  "id": "yt-endo-irrig",
+  "prompt": "Close-up of a plastic irrigation syringe with a very thin blunt side-vented needle, filled with clear liquid, lying on a sterile tray beside small glass dappen dishes. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   777
+  ]
+ },
+ {
+  "id": "yt-endo-obtur",
+  "prompt": "Close-up of a small organizer with thin white paper points and pink gutta-percha points arranged by size, a fine pointed spreader and a flat-tipped plugger lying beside it on a sterile tray. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   788
+  ]
+ },
+ {
+  "id": "yt-cut-kfile",
+  "prompt": "Photorealistic studio product photo of one single stainless steel endodontic hand file with a small red plastic handle and a fine twisted spiral blade, lying diagonally, floating centered on a plain seamless light grey studio background, soft studio lighting, high detail. No text, no letters, no numbers, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   799
+  ],
+  "cut": "yt-kfile"
  }
 ]
