@@ -1,0 +1,732 @@
+{
+ "lang": "en",
+ "seed": 31,
+ "lead": 0.4,
+ "gap": 0.35,
+ "end_secs": 4.0,
+ "prefer": [
+  "lofi",
+  "marimba",
+  "guitar"
+ ],
+ "lines": [
+  {
+   "text": "Your alginate impression came out full of bubbles? The mix was the problem.",
+   "scene": "a1",
+   "hook": true
+  },
+  {
+   "text": "Here's how dental assistants mix it right, step by step.",
+   "scene": "a1"
+  },
+  {
+   "text": "First, fluff the powder. Turn the closed can over a few times.",
+   "scene": "a2"
+  },
+  {
+   "text": "Then let the dust settle before you open the lid. You don't want to breathe it in.",
+   "scene": "a2"
+  },
+  {
+   "text": "Take a heaping scoop, and level it off. Don't pack it down.",
+   "scene": "a3"
+  },
+  {
+   "text": "Measure the water with the maker's cup. Usually, it's one scoop for each line of water.",
+   "scene": "a4"
+  },
+  {
+   "text": "Use room-temperature water. Warm water sets faster. Cold water gives you more time.",
+   "scene": "a4"
+  },
+  {
+   "text": "Add the powder to the water, not the other way around.",
+   "scene": "a5"
+  },
+  {
+   "text": "Now mix fast, and press the mix against the side of the bowl.",
+   "scene": "a5"
+  },
+  {
+   "text": "About one minute for regular set. Forty-five seconds or less for fast set.",
+   "scene": "a5"
+  },
+  {
+   "text": "You want it smooth and creamy. It shouldn't drip off the spatula.",
+   "scene": "a5"
+  },
+  {
+   "text": "Load the tray, seat it, and hold it still, with light pressure.",
+   "scene": "a6"
+  },
+  {
+   "text": "When it's set, break the seal, and take it out in one quick snap.",
+   "scene": "a6"
+  },
+  {
+   "text": "Rinse it, disinfect it, and pour it as soon as you can.",
+   "scene": "a7"
+  },
+  {
+   "text": "Alginate loses water, or soaks it up, and the shape changes.",
+   "scene": "a7"
+  },
+  {
+   "text": "Always follow the instructions for your alginate. Times differ between products.",
+   "scene": "a7"
+  },
+  {
+   "text": "Which dental material should we break down next? Tell me in the comments.",
+   "scene": "a7"
+  },
+  {
+   "text": "Sepideh Shokouhi. Oral health, made simple.",
+   "scene": "end"
+  }
+ ],
+ "scenes": {
+  "a1": {
+   "image": "characters/out/yt-alg-bubbles-611.jpg",
+   "move": "push",
+   "strength": 1.1,
+   "elements": [
+    {
+     "type": "sweep",
+     "at": "S+0.1",
+     "dur": 1.4
+    },
+    {
+     "type": "title",
+     "text": "Bubbles in your impression?",
+     "y": 250,
+     "size": 86,
+     "at": "S+0.15",
+     "until": "L1"
+    },
+    {
+     "type": "particles",
+     "kind": "bubble",
+     "motion": "rise",
+     "x": 553,
+     "y": 1060,
+     "w": 520,
+     "h": 300,
+     "count": 16,
+     "size": [
+      12,
+      26
+     ],
+     "at": "L0+0.4",
+     "until": "L1+1"
+    },
+    {
+     "type": "ring",
+     "x": 553,
+     "y": 1055,
+     "r": 270,
+     "color": "#FF5A5A",
+     "at": "L0+1.0",
+     "until": "L1"
+    },
+    {
+     "type": "magnifier",
+     "x": 800,
+     "y": 740,
+     "cx": 600,
+     "cy": 1010,
+     "r": 190,
+     "zoom": 2.3,
+     "at": "L0+1.8",
+     "until": "L1"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 8,
+     "suffix": " steps",
+     "x": 540,
+     "y": 450,
+     "size": 160,
+     "color": "#FFD84D",
+     "at": "L1+0.4",
+     "dur": 1.2
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 540,
+     "y": 1250,
+     "size": 140,
+     "at": "L1+1.8"
+    }
+   ]
+  },
+  "a2": {
+   "image": "characters/out/yt-alg-fluff-622.jpg",
+   "move": "pan_left",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 8,
+     "cur": 1,
+     "y": 130,
+     "at": "L2"
+    },
+    {
+     "type": "label",
+     "text": "1 · Fluff the powder",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L2+0.1",
+     "until": "L3"
+    },
+    {
+     "type": "ring",
+     "x": 513,
+     "y": 933,
+     "r": 210,
+     "at": "L2+0.6",
+     "until": "L3"
+    },
+    {
+     "type": "arrow",
+     "x1": 250,
+     "y1": 760,
+     "x2": 260,
+     "y2": 1150,
+     "curve": 0.6,
+     "at": "L2+1.2",
+     "until": "L3"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "fall",
+     "x": 520,
+     "y": 700,
+     "w": 560,
+     "h": 300,
+     "count": 14,
+     "size": [
+      8,
+      16
+     ],
+     "at": "L3+0.1"
+    },
+    {
+     "type": "icon",
+     "name": "clock",
+     "x": 860,
+     "y": 640,
+     "size": 130,
+     "at": "L3+0.5"
+    },
+    {
+     "type": "label",
+     "text": "Let the dust settle",
+     "x": 540,
+     "y": 1300,
+     "cls": "dark",
+     "at": "L3+0.8",
+     "until": "L3+2.8"
+    },
+    {
+     "type": "label",
+     "text": "Don't breathe it in",
+     "x": 540,
+     "y": 1300,
+     "cls": "bad",
+     "at": "L3+2.8"
+    }
+   ]
+  },
+  "a3": {
+   "image": "characters/out/yt-alg-scoop-633c.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 8,
+     "cur": 2,
+     "y": 130,
+     "at": "L4"
+    },
+    {
+     "type": "label",
+     "text": "2 · Heaping scoop, leveled",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L4+0.1"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 505,
+     "y": 470,
+     "w": 420,
+     "h": 220,
+     "count": 12,
+     "size": [
+      8,
+      16
+     ],
+     "at": "L4+0.3"
+    },
+    {
+     "type": "callout",
+     "text": "Level it off",
+     "x": 290,
+     "y": 800,
+     "px": 470,
+     "py": 480,
+     "at": "L4+1.0",
+     "cls": "dark"
+    },
+    {
+     "type": "compare",
+     "y": 980,
+     "left": {
+      "title": "Leveled",
+      "ok": true
+     },
+     "right": {
+      "title": "Packed",
+      "ok": false
+     },
+     "at": "L4+2.2"
+    }
+   ]
+  },
+  "a4": {
+   "image": "characters/out/yt-alg-water-644.jpg",
+   "move": "rise",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 8,
+     "cur": 3,
+     "y": 130,
+     "at": "L5"
+    },
+    {
+     "type": "label",
+     "text": "3 · Measure the water",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L5+0.1",
+     "until": "L6"
+    },
+    {
+     "type": "callout",
+     "text": "Maker's cup",
+     "x": 850,
+     "y": 440,
+     "px": 620,
+     "py": 620,
+     "at": "L5+0.7",
+     "until": "L6"
+    },
+    {
+     "type": "label",
+     "text": "1 scoop = 1 line",
+     "x": 540,
+     "y": 1080,
+     "cls": "ok",
+     "at": "L5+2.4",
+     "until": "L6"
+    },
+    {
+     "type": "steps",
+     "n": 8,
+     "cur": 4,
+     "y": 130,
+     "at": "L6"
+    },
+    {
+     "type": "label",
+     "text": "4 · Room-temperature water",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L6+0.1"
+    },
+    {
+     "type": "icon",
+     "name": "clock",
+     "x": 540,
+     "y": 560,
+     "size": 130,
+     "at": "L6+1.0"
+    },
+    {
+     "type": "label",
+     "text": "Warm: sets faster",
+     "x": 540,
+     "y": 760,
+     "cls": "bad",
+     "at": "L6+1.8"
+    },
+    {
+     "type": "label",
+     "text": "Cold: more time",
+     "x": 540,
+     "y": 880,
+     "cls": "blue",
+     "at": "L6+3.4"
+    },
+    {
+     "type": "ring",
+     "x": 459,
+     "y": 1298,
+     "r": 210,
+     "color": "#5AD1FF",
+     "at": "L6+0.6"
+    }
+   ]
+  },
+  "a5": {
+   "image": "characters/out/yt-alg-mix-655.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 8,
+     "cur": 5,
+     "y": 130,
+     "at": "L7"
+    },
+    {
+     "type": "label",
+     "text": "5 · Powder into water",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L7+0.1",
+     "until": "L8"
+    },
+    {
+     "type": "compare",
+     "y": 520,
+     "left": {
+      "title": "Powder into water",
+      "ok": true
+     },
+     "right": {
+      "title": "Water into powder",
+      "ok": false
+     },
+     "at": "L7+0.8",
+     "until": "L8"
+    },
+    {
+     "type": "steps",
+     "n": 8,
+     "cur": 6,
+     "y": 130,
+     "at": "L8"
+    },
+    {
+     "type": "label",
+     "text": "6 · Mix fast",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L8+0.1",
+     "until": "L9"
+    },
+    {
+     "type": "arrow",
+     "x1": 230,
+     "y1": 1300,
+     "x2": 820,
+     "y2": 1260,
+     "curve": 0.45,
+     "color": "#FFD84D",
+     "at": "L8+0.9",
+     "until": "L9"
+    },
+    {
+     "type": "callout",
+     "text": "Press on the bowl wall",
+     "x": 330,
+     "y": 620,
+     "px": 300,
+     "py": 1080,
+     "at": "L8+1.6",
+     "until": "L9",
+     "cls": "dark"
+    },
+    {
+     "type": "icon",
+     "name": "clock",
+     "x": 540,
+     "y": 480,
+     "size": 120,
+     "at": "L9+0.1",
+     "until": "L10"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 60,
+     "suffix": " s",
+     "x": 300,
+     "y": 700,
+     "size": 130,
+     "color": "#FFD84D",
+     "at": "L9+0.3",
+     "dur": 1.5,
+     "until": "L10"
+    },
+    {
+     "type": "label",
+     "text": "Regular set",
+     "x": 300,
+     "y": 840,
+     "cls": "dark",
+     "at": "L9+0.4",
+     "until": "L10"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 45,
+     "suffix": " s",
+     "x": 780,
+     "y": 700,
+     "size": 130,
+     "color": "#FFD84D",
+     "at": "L9+2.6",
+     "dur": 1.2,
+     "until": "L10"
+    },
+    {
+     "type": "label",
+     "text": "Fast set",
+     "x": 780,
+     "y": 840,
+     "cls": "dark",
+     "at": "L9+2.7",
+     "until": "L10"
+    },
+    {
+     "type": "magnifier",
+     "x": 760,
+     "y": 640,
+     "cx": 513,
+     "cy": 1160,
+     "r": 210,
+     "zoom": 2.0,
+     "at": "L10+0.3"
+    },
+    {
+     "type": "label",
+     "text": "Smooth & creamy",
+     "x": 540,
+     "y": 330,
+     "cls": "ok",
+     "at": "L10+0.6"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 513,
+     "y": 1150,
+     "w": 520,
+     "h": 300,
+     "count": 14,
+     "at": "L10+1.0"
+    }
+   ]
+  },
+  "a6": {
+   "image": "characters/out/yt-alg-tray-666.jpg",
+   "move": "orbit",
+   "strength": 0.9,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 8,
+     "cur": 7,
+     "y": 130,
+     "at": "L11"
+    },
+    {
+     "type": "label",
+     "text": "7 · Load, seat, hold still",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L11+0.1",
+     "until": "L12"
+    },
+    {
+     "type": "ring",
+     "x": 500,
+     "y": 1000,
+     "r": 300,
+     "at": "L11+0.6",
+     "until": "L12"
+    },
+    {
+     "type": "callout",
+     "text": "Light pressure",
+     "x": 820,
+     "y": 560,
+     "px": 560,
+     "py": 920,
+     "at": "L11+2.0",
+     "until": "L12"
+    },
+    {
+     "type": "steps",
+     "n": 8,
+     "cur": 8,
+     "y": 130,
+     "at": "L12"
+    },
+    {
+     "type": "label",
+     "text": "8 · One quick snap",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L12+0.1"
+    },
+    {
+     "type": "arrow",
+     "x1": 540,
+     "y1": 1200,
+     "x2": 540,
+     "y2": 640,
+     "curve": 0.0,
+     "color": "#FFD84D",
+     "at": "L12+1.6"
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 860,
+     "y": 680,
+     "size": 130,
+     "at": "L12+2.3"
+    }
+   ]
+  },
+  "a7": {
+   "image": "characters/out/yt-alg-rinse-677.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "sweep",
+     "at": "S+0.1",
+     "dur": 1.4
+    },
+    {
+     "type": "checklist",
+     "items": [
+      "Rinse",
+      "Disinfect",
+      "Pour ASAP"
+     ],
+     "y": 330,
+     "at": "L13+0.3",
+     "until": "L14"
+    },
+    {
+     "type": "icon",
+     "name": "warning",
+     "x": 540,
+     "y": 420,
+     "size": 140,
+     "at": "L14+0.1",
+     "until": "L15"
+    },
+    {
+     "type": "label",
+     "text": "Loses water: shrinks",
+     "x": 540,
+     "y": 600,
+     "cls": "bad",
+     "at": "L14+0.4",
+     "until": "L15"
+    },
+    {
+     "type": "label",
+     "text": "Soaks it up: swells",
+     "x": 540,
+     "y": 720,
+     "cls": "bad",
+     "at": "L14+1.8",
+     "until": "L15"
+    },
+    {
+     "type": "icon",
+     "name": "shield",
+     "x": 540,
+     "y": 420,
+     "size": 140,
+     "at": "L15+0.1",
+     "until": "L16"
+    },
+    {
+     "type": "label",
+     "text": "Follow your product's instructions",
+     "x": 540,
+     "y": 600,
+     "cls": "dark",
+     "at": "L15+0.4",
+     "until": "L16"
+    },
+    {
+     "type": "title",
+     "text": "What should we break down next?",
+     "y": 330,
+     "size": 78,
+     "color": "#FFD84D",
+     "at": "L16+0.1"
+    },
+    {
+     "type": "label",
+     "text": "Tell me in the comments",
+     "x": 540,
+     "y": 620,
+     "cls": "ok",
+     "at": "L16+1.8"
+    },
+    {
+     "type": "particles",
+     "kind": "bubble",
+     "motion": "fall",
+     "x": 553,
+     "y": 500,
+     "w": 160,
+     "h": 300,
+     "count": 10,
+     "size": [
+      10,
+      18
+     ],
+     "at": "S+0.3"
+    }
+   ]
+  }
+ },
+ "end": {
+  "name": "Sepideh Shokouhi",
+  "tag": "Oral health, made simple",
+  "extra": "General education. Always follow your product's instructions.",
+  "from_line": 17,
+  "bg": "#0E6E78"
+ }
+}
