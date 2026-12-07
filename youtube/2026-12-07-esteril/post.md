@@ -1,5 +1,6 @@
 ---
-publish_at: 2026-12-07T20:00:00+03:30
+publish_at: 2026-12-12T20:00:00+03:30
+postponed: "from Mon 2026-12-07 — no recording by the deadline; moved to the next Persian slot (Sat 21 Azar). Folder name kept."
 channel: youtube (UCfxrc_M1Lvs79doZp7bAN3Q)
 lang: fa
 playlist: Shorts فارسی
