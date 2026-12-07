@@ -131,7 +131,9 @@ def el_html(e, T, sid, sc, folder, rng):
         size = e.get("size", 84)
         return win(f'<div class="title" style="top:{y}px; font-size:{size}px; color:{e.get("color", "#fff")};">{spans}</div>', a, b)
     if k == "label":
-        return win(f'<div class="anchor" style="left:{x}px; top:{y}px;"><p class="lab {e.get("cls", "")}" style="{an("pop", .5, a)}">{e["text"]}</p></div>', a, b)
+        # optional "bg"/"fg": colour chips (e.g. instrument colour codes); "size" overrides the font size
+        css = (f"background:{e['bg']}; color:{e.get('fg', '#fff')}; " if e.get("bg") else "") + (f"font-size:{e['size']}px; " if e.get("size") else "")
+        return win(f'<div class="anchor" style="left:{x}px; top:{y}px;"><p class="lab {e.get("cls", "")}" style="{css}{an("pop", .5, a)}">{e["text"]}</p></div>', a, b)
     if k == "callout":
         px, py = e["px"], e["py"]
         ln = math.hypot(px - x, py - y)
