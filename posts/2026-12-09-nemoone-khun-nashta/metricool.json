@@ -1,0 +1,17 @@
+{
+ "post_id": 460378204,
+ "uuid": "-6627826801416716283",
+ "scheduled_for": "2026-12-09T18:00:00+03:30",
+ "format": "dialogue",
+ "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/cf9e6c608730c5fa74abe576d5b41b77bee19646/posts/2026-12-09-nemoone-khun-nashta/reel.mp4",
+ "episode": 6,
+ "experiment": "variable = topic/service (blood sampling), ep2 structure kept; hypothesis = numbered hook + checklist reproduces ep2 3-second rate (~60%) on a new topic",
+ "review": {
+  "hookscore": "56.8 OK (numbered; callout 56.0; verbatim 37.8)",
+  "caption_lint": "REVIEW: only WARN = ONE ASK (2 asks detected: the mandated call footer line and the single share ask); justified, footer is fixed by CONTENT_RULES, the one real ask is the share trigger. All other checks PASS",
+  "human_score": "67.5 (slop 100, fingerprint 100; only structural tell is the mandated 📞 line)",
+  "medical_review": "passed",
+  "images_or_frames": "contact sheet of 6 frames: characters whole, bubbles clear of faces, Persian readable, checklist clear of characters, 3 empty 3D backgrounds without people or text, end card number 09190423400; duration 38.000 s"
+ },
+ "result": "pending"
+}
