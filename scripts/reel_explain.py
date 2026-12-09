@@ -155,7 +155,7 @@ def soundtrack(sc: dict, T: dict, folder: pathlib.Path, style: str) -> np.ndarra
     bed = music.make(T["total"], sc.get("seed", 21), T["end_at"], style)
     if sc.get("silent"):                    # no narration: music carries the reel, subtitles carry the words
         return bed / max(1e-9, np.abs(bed).max() / 0.9)
-    bed = music.duck(bed, vo, 0.6) * 0.30
+    bed = music.duck(bed, vo, 0.75) * 0.12   # owner 2026-12-09: music must stay quietly in the background
     mix = bed + vo[:, None]
     return mix / max(1.0, np.abs(mix).max() / 0.95)
 
@@ -181,7 +181,7 @@ def build(folder: pathlib.Path, out: pathlib.Path) -> dict:
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
              "-i", str(t / "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
              "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(FPS), "-b:v", "7M", "-maxrate", "9M", "-bufsize", "14M",
-             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(part)], stdin=subprocess.PIPE)
+             "-af", ("loudnorm=I=-26:TP=-8:LRA=11" if sc.get("silent") else "loudnorm=I=-16:TP=-1.5:LRA=11"), "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(part)], stdin=subprocess.PIPE)
         with sync_playwright() as p:
             browser = p.chromium.launch()
             pg = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)

@@ -36,6 +36,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
 CUT = ROOT / "characters" / "cut"
 W, H, FPS = 1080, 1920, 30
+# owner (2026-12-09): background music was too loud and annoying -> music-only reels sit at -26 LUFS
+MUSIC_ONLY_AF = "loudnorm=I=-26:TP=-8:LRA=11"
 FLOOR = 1520            # feet line, clear of Instagram's caption area
 
 BACKGROUNDS = {
@@ -315,7 +317,7 @@ def build(script: dict, out: pathlib.Path, stills: dict | None = None) -> pathli
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
              "-i", str(t / "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
              "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(FPS), "-b:v", "7M", "-maxrate", "9M", "-bufsize", "14M",
-             "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(part)], stdin=subprocess.PIPE)
+             "-af", MUSIC_ONLY_AF, "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(part)], stdin=subprocess.PIPE)
         with sync_playwright() as p:
             browser = p.chromium.launch()
             pg = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
