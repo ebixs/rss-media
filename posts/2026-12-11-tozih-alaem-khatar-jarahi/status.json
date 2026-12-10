@@ -1,0 +1,6 @@
+{
+ "ok": true,
+ "format": "explain",
+ "engine": "prebuilt",
+ "candidates": ["reel.mp4", "cover.jpg"]
+}
