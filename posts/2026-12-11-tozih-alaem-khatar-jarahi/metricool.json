@@ -1,0 +1,12 @@
+{
+  "post_id": 462996988,
+  "uuid": "7188049712716203703",
+  "scheduled_for": "2026-12-11T18:00:00+03:30",
+  "format": "explain",
+  "voice": "owner",
+  "music": "marimba (seed 34, ducked x0.12)",
+  "duration": 66.5,
+  "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/511b00e87af2197893ca0343093f96457296745d/posts/2026-12-11-tozih-alaem-khatar-jarahi/reel.mp4",
+  "review": "hookscore 67.9; HUMAN SCORE 78.1 PASS; caption.py REVIEW (WARN ONE ASK: 115 safety line kept)",
+  "result": "pending"
+}
