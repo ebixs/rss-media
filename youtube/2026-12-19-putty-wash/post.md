@@ -7,7 +7,7 @@ format: short_pro
 episode: 5
 voice: human (send in chat as «صدای گوینده - پوتی و واش»)
 request: viewer comment — مادهٔ قالب‌گیری واش: آماده‌سازی و تحویل به دندانپزشک (youtube/requests.md)
-title: قالب‌گیری پوتی و واش: چرا پوتی سفت نمی‌شه؟ آماده‌سازی قدم‌به‌قدم 🦷 #Shorts
+title: قالب‌گیری پوتی و واش: چرا پوتی سفت نمی‌شه؟ قدم‌به‌قدم 🦷 #Shorts
 tags: پوتی و واش, قالب گیری پوتی واش, قالب گیری دو مرحله ای, ماده قالب گیری سیلیکونی, ورز دادن پوتی, دستکش لاتکس و پوتی, تفنگ واش, ضدعفونی قالب, دستیار دندانپزشک, putty wash impression, PVS impression, dental assistant
 images: characters/out/yt-pw-set-*.jpg, characters/out/yt-pw-gloves-*.jpg, characters/out/yt-pw-mixed-*.jpg, characters/out/yt-pw-gun-*.jpg, characters/out/yt-pw-model-*.jpg, characters/out/yt-pw-impression-*.jpg, characters/out/yt-pw-bag-*.jpg (jobs queued 2026-12-11)
 review: Latex gloves (sulfur/dithiocarbamates) inhibit setting of addition-silicone (PVS) putty — Aegis 'Impression material basics', Dental Update 2012 review, 3M troubleshooting guide; use nitrile/vinyl. Equal scoops base/catalyst, knead to uniform colour, no streaks. Two-step: putty first, relieved/trimmed by the dentist, then light-body wash. Automix: bleed cartridge before tip, discard first extrusion. Remove only after manufacturer setting time. Disinfection: rinse under running water, disinfect per manufacturer with suitable disinfectant and contact time, rinse, bag and label (CDC 2003 dental guidelines; UNC Adams School of Dentistry infection-control manual). No brand names, no clinical timings.
