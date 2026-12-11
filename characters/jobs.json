@@ -760,5 +760,140 @@
    799
   ],
   "cut": "yt-kfile"
+ },
+ {
+  "id": "yt-pw-set",
+  "prompt": "A neat dental assistant tray with an empty perforated metal impression tray, two small tubs of putty impression material (one white, one light blue) with their measuring scoops, and a dispensing gun with a light-body cartridge and spiral mixing tip, on a clean clinic counter. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   811
+  ]
+ },
+ {
+  "id": "yt-pw-gloves",
+  "prompt": "Close-up of gloved hands in blue nitrile gloves kneading a ball of two-colour silicone putty that is half blended, a few streaks still visible, above a clean clinic counter. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   822
+  ]
+ },
+ {
+  "id": "yt-pw-mixed",
+  "prompt": "Close-up of a smooth uniformly coloured ball of silicone putty impression material being pressed evenly into a perforated metal dental impression tray by blue-gloved fingers. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   833
+  ]
+ },
+ {
+  "id": "yt-pw-gun",
+  "prompt": "Close-up of a dental impression dispensing gun with a light-body silicone cartridge and a fresh spiral mixing tip, a thin bead of pale green wash material being extruded onto a gauze square. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   844
+  ]
+ },
+ {
+  "id": "yt-pw-model",
+  "prompt": "Close-up of a dental typodont model with one prepared crown tooth, a thin intraoral tip applying pale green light-body wash material around the tooth. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   855
+  ]
+ },
+ {
+  "id": "yt-pw-impression",
+  "prompt": "A finished two-colour dental impression (light blue putty with thin pale green wash detail of teeth) held in a perforated metal tray under a running water tap at a clinic sink. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   866
+  ]
+ },
+ {
+  "id": "yt-pw-bag",
+  "prompt": "A finished dental impression in a perforated tray placed inside a sealed clear plastic zip bag with a blank white label, next to a spray bottle of disinfectant on a clean clinic counter. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   877
+  ]
+ },
+ {
+  "id": "yt-cl-common",
+  "prompt": "A dental tray with a mouth mirror, explorer, cotton pliers, a saliva ejector and an open tooth shade guide with many shade tabs, on a clean clinic counter. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   888
+  ]
+ },
+ {
+  "id": "yt-cl-isolation",
+  "prompt": "A dental rubber dam frame with a green latex-free sheet beside cotton rolls and a clear plastic lip and cheek retractor on a sterile tray. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   899
+  ]
+ },
+ {
+  "id": "yt-cl-bond",
+  "prompt": "Close-up of a small syringe of blue etching gel, a small bottle of bonding agent, a few colourful disposable microbrushes in a dappen dish on a sterile tray. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   910
+  ]
+ },
+ {
+  "id": "yt-cl-matrix",
+  "prompt": "Close-up of a thin metal matrix band in a holder and several small wooden and plastic interdental wedges, with a composite placement instrument and condenser, on a sterile tray. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   921
+  ]
+ },
+ {
+  "id": "yt-cl-curing",
+  "prompt": "A cordless dental LED curing light with its blue light tip glowing and a round orange protective shield fitted on the tip, on a clean clinic counter. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   932
+  ]
+ },
+ {
+  "id": "yt-cl-polish",
+  "prompt": "Close-up of fine finishing burs in a bur block, round polishing discs, thin polishing strips and a strip of blue articulating paper with forceps on a sterile tray. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   943
+  ]
+ },
+ {
+  "id": "yt-cl-veneers",
+  "prompt": "A set of thin translucent porcelain veneers on a stone dental model on a lab bench, beside small syringes of try-in paste and a small bottle of silane, natural daylight. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   954
+  ]
+ },
+ {
+  "id": "yt-cl-cord",
+  "prompt": "Close-up of a coil of thin gingival retraction cord, a cord packing instrument and a set of fine depth-cutting diamond burs in a bur block, on a sterile tray. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   965
+  ]
  }
 ]
