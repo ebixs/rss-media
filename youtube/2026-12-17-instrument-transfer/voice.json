@@ -1,0 +1,27 @@
+{
+ "voice": "edge:en-US-AvaMultilingualNeural",
+ "rate": "+0%",
+ "fallback": "edge:en-US-AvaNeural",
+ "lines": [
+  "If your dentist looks away from the tooth to grab an instrument, the pass went wrong.",
+  "Here's how dental assistants pass instruments, the four-handed way.",
+  "Picture the patient's face as a clock. This is for a right-handed dentist.",
+  "The dentist works from seven to twelve. You sit from two to four.",
+  "And every pass happens here, between four and seven, low, below the chin.",
+  "Never pass anything over the patient's face.",
+  "Step one. Pick up the next instrument with your left hand.",
+  "Hold it at the far end, away from the tip, between your thumb and first finger.",
+  "Turn the working end toward the arch the dentist is treating.",
+  "Step two. Wait close by, about ten to twelve inches from the dentist's hand.",
+  "Step three. The signal. The dentist lifts the used instrument out of the mouth.",
+  "Step four. Hook the used one with your little finger, and tuck it into your palm.",
+  "Step five. Place the new one firmly into the dentist's fingers, ready to use.",
+  "No fumbling, no turning it around. Their eyes stay on the tooth.",
+  "Step six. Roll the used one back into your fingers. You're ready for the next swap.",
+  "One exception. Don't hand needles or scalpels from hand to hand.",
+  "Put them down on the tray, and let the dentist pick them up.",
+  "Practice it slowly. Speed comes later.",
+  "Next up: suction tips, or cotton roll isolation? Pick one in the comments.",
+  "Sepideh Shokouhi. Oral health, made simple."
+ ]
+}

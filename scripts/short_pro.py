@@ -15,7 +15,7 @@ subtitles, human or TTS narration, music and whooshes. 1080x1920, 30 fps.
 }
 Times: "L3" = line 3 starts, "L3+0.5", "S+1" = scene start + 1 s, "E-1" = scene end - 1 s, or seconds.
 Element types: title, label, callout, arrow, ring, magnifier, particles, counter, icon, checklist,
-compare, cutout, sweep, number, steps (step tracker: n, cur, y) (see ELEMENTS below). Coordinates are in the 1080x1920 frame.
+compare, cutout, sweep, number, steps (step tracker: n, cur, y), dial (clock-face zones: x, y, r, zones, hi) (see ELEMENTS below). Coordinates are in the 1080x1920 frame.
 """
 from __future__ import annotations
 
@@ -239,6 +239,35 @@ def el_html(e, T, sid, sc, folder, rng):
             dots.append(f'<b class="sd {st}" style="{anim}">{pulse}{lab}</b>')
         row = "".join(dots)
         return win(f'<div class="steps" style="top:{e.get("y", 150)}px; {an("up", .5, a)}">{row}</div>', a, b)
+    if k == "dial":
+        # clock-face diagram: zones are hour ranges that pop in one after another (e.g. four-handed dentistry
+        # zones of activity); "zones": [{"from": 7, "to": 12, "color": "#2F86C8", "label": "Dentist"}], "step": delay between zones
+        r, step = e.get("r", 300), e.get("step", .7)
+        pt = lambda h, rr: (x + rr * math.sin(math.radians(h * 30)), y - rr * math.cos(math.radians(h * 30)))
+        parts = [f'<circle cx="{x}" cy="{y}" r="{r}" fill="rgba(255,255,255,.9)" stroke="{INK}" stroke-width="8" style="transform-box:fill-box; transform-origin:center; {an("iconpop", .6, a)}"/>']
+        for h in range(12):
+            (x1, y1), (x2, y2) = pt(h, r - 8), pt(h, r - (34 if h % 3 == 0 else 20))
+            parts.append(f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{INK}" stroke-width="{7 if h % 3 == 0 else 4}" style="{an("fadein", .3, a + .3)}"/>')
+        for h in (12, 3, 6, 9):
+            tx, ty = pt(h, r + 46)
+            parts.append(f'<text x="{tx:.0f}" y="{ty + 16:.0f}" text-anchor="middle" font-size="46" font-weight="900" fill="#fff" stroke="{INK}" stroke-width="3" paint-order="stroke" style="{an("fadein", .3, a + .3)}">{fa_num(h, sc)}</text>')
+        for i, z in enumerate(e["zones"]):
+            f, t = z["from"], z["to"] if z["to"] > z["from"] else z["to"] + 12
+            (sx, sy), (ex, ey) = pt(f, r - 10), pt(t, r - 10)
+            large = 1 if (t - f) > 6 else 0
+            d = a + .6 + i * step
+            parts.append(f'<path d="M{x} {y} L{sx:.0f} {sy:.0f} A{r - 10} {r - 10} 0 {large} 1 {ex:.0f} {ey:.0f} Z" fill="{z.get("color", "#2F86C8")}" opacity=".85" '
+                         f'stroke="#fff" stroke-width="5" style="transform-box:view-box; transform-origin:{x}px {y}px; {an("pop", .5, d)}"/>')
+            lx, ly = pt((f + t) / 2, r * .6)
+            parts.append(f'<text x="{lx:.0f}" y="{ly + 14:.0f}" text-anchor="middle" font-size="{z.get("size", 40)}" font-weight="900" fill="#fff" style="{an("fadein", .3, d + .3)}">{z.get("label", "")}</text>')
+        if e.get("hi") is not None:
+            # yellow outline on one highlighted zone (index), e.g. the transfer zone
+            z = e["zones"][e["hi"]]
+            f, t = z["from"], z["to"] if z["to"] > z["from"] else z["to"] + 12
+            (sx, sy), (ex, ey) = pt(f, r + 4), pt(t, r + 4)
+            parts.append(f'<path d="M{x} {y} L{sx:.0f} {sy:.0f} A{r + 4} {r + 4} 0 {1 if (t - f) > 6 else 0} 1 {ex:.0f} {ey:.0f} Z" fill="none" stroke="#FFD84D" stroke-width="12" '
+                         f'stroke-linejoin="round" style="{an("fadein", .3, a + .6 + len(e["zones"]) * step)}" filter="url(#sh)"/>')
+        return win(f'<svg class="full" viewBox="0 0 {W} {H}">{"".join(parts)}</svg>', a, b)
     if k == "number":
         return win(f'<div class="bignum" style="top:{y}px; color:{e.get("color", "#fff")}; {an("iconpop", .6, a)}">{e["text"]}</div>', a, b)
     raise ValueError(f"unknown element {k}")

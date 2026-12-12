@@ -934,5 +934,87 @@
    881
   ],
   "cut": "mahtab-thinking"
+ },
+ {
+  "id": "yt-it-hook",
+  "prompt": "Close-up of two gloved hands, one in light blue nitrile gloves and one in white gloves, passing a stainless steel dental explorer between them in mid-air above a modern dental chair, the patient area blurred in the background, only hands and forearms in light blue scrubs visible. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1001
+  ]
+ },
+ {
+  "id": "yt-it-room",
+  "prompt": "High overhead top-down view of an empty modern dental operatory: a reclined white dental chair in the centre with its headrest at the top of the frame, a dentist stool on the right side and an assistant stool on the left side, a mobile instrument cart beside the assistant stool, clean bright clinic. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1012
+  ]
+ },
+ {
+  "id": "yt-it-tray",
+  "prompt": "Top-down view of a neat dental instrument tray setup on a blue paper tray cover: a mouth mirror, an explorer and cotton pliers laid side by side in order of use, cotton rolls and gauze at the edge, sterile and tidy. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1023
+  ]
+ },
+ {
+  "id": "yt-it-grasp",
+  "prompt": "Extreme close-up of a left hand in light blue nitrile gloves holding a stainless steel dental mouth mirror near the end of its handle between thumb and index finger, the handle resting on the middle finger, the mirror head pointing away, soft clinic background. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1034
+  ]
+ },
+ {
+  "id": "yt-it-wait",
+  "prompt": "Side view close-up of a gloved hand holding a dental explorer ready and still, a short distance from another gloved hand that is working with a mirror near a white dental chair headrest, the patient blurred out of focus, only hands visible. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1045
+  ]
+ },
+ {
+  "id": "yt-it-exchange",
+  "prompt": "Close-up of a single-handed instrument exchange in a dental clinic: a gloved assistant hand takes a used dental instrument with the little finger while placing a new instrument into the fingers of the dentist's gloved hand, only hands visible, light blue gloves, soft focus background. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1056
+  ]
+ },
+ {
+  "id": "yt-it-sharps",
+  "prompt": "Close-up of a capped dental anesthetic syringe and a scalpel lying on a stainless steel instrument tray, a gloved hand reaching down to pick up the syringe from the tray, clean dental clinic, only the hand visible. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1067
+  ]
+ },
+ {
+  "id": "yt-it-practice",
+  "prompt": "Top-down view of gloved hands practicing passing dental instruments over a clean white counter with an organised instrument tray, a mouth mirror, explorer and cotton pliers, calm training room light, only hands and forearms visible. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1078
+  ]
+ },
+ {
+  "id": "yt-cut-explorer",
+  "prompt": "Photorealistic studio product photo of one single stainless steel dental explorer probe with a textured round handle and a thin curved sharp tip, lying diagonally, floating centered on a plain seamless light grey studio background, soft studio lighting, high detail. No text, no letters, no numbers, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1089
+  ],
+  "cut": "yt-explorer"
  }
 ]
