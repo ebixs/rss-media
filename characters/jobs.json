@@ -895,5 +895,44 @@
   "seeds": [
    965
   ]
+ },
+ {
+  "id": "pose-khonejan-confused",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, confused and curious, one window-eye raised higher than the other, both gloved hands held out to the sides palms up in a shrug, no balloon. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/khonejan.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   662
+  ],
+  "cut": "khonejan-confused"
+ },
+ {
+  "id": "pose-ebrahim-caution",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, serious and calm, one open palm raised toward the viewer at chest height as a gentle safety warning, attentive expression, tablet held at his side. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/ebrahim.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   653
+  ],
+  "cut": "ebrahim-caution"
+ },
+ {
+  "id": "pose-mahtab-thinking",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, thinking, one finger resting on her chin, eyes looking up to the side, curious friendly expression, no bag. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/mahtab.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   881
+  ],
+  "cut": "mahtab-thinking"
  }
 ]
