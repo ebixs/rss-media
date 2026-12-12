@@ -179,7 +179,7 @@
      "type": "label",
      "text": "Right-handed dentist",
      "x": 540,
-     "y": 300,
+     "y": 1330,
      "cls": "dark",
      "at": "L2+0.2",
      "until": "L3"
@@ -333,13 +333,6 @@
    "strength": 0.9,
    "elements": [
     {
-     "type": "steps",
-     "n": 6,
-     "cur": 1,
-     "y": 130,
-     "at": "S+0.1"
-    },
-    {
      "type": "cutout",
      "image": "characters/cut/yt-explorer.png",
      "w": 620,
@@ -361,7 +354,15 @@
       ]
      ],
      "dur": 3.2,
-     "at": "L7+0.1"
+     "at": "L7+0.1",
+     "dim": 0.6
+    },
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 1,
+     "y": 130,
+     "at": "S+0.1"
     },
     {
      "type": "ring",
@@ -618,11 +619,12 @@
    "strength": 1.0,
    "elements": [
     {
-     "type": "title",
+     "type": "label",
      "text": "Sharps: never hand to hand",
-     "y": 300,
-     "size": 72,
-     "color": "#FFD84D",
+     "x": 540,
+     "y": 330,
+     "cls": "bad",
+     "size": 54,
      "at": "L15+0.1"
     },
     {
@@ -674,10 +676,12 @@
    "strength": 1.0,
    "elements": [
     {
-     "type": "title",
+     "type": "label",
      "text": "Slow first. Fast later.",
-     "y": 300,
-     "size": 80,
+     "x": 540,
+     "y": 330,
+     "cls": "dark",
+     "size": 56,
      "at": "L17+0.1",
      "until": "L18"
     },

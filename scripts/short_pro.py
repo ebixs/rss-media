@@ -220,8 +220,10 @@ def el_html(e, T, sid, sc, folder, rng):
         kf = "".join(f"{i * 100 / (len(pts) - 1):.1f}% {{ transform: translate({p[0] - w / 2:.0f}px,{p[1] - w / 2:.0f}px) rotate({e.get('rot', 0) + (p[2] if len(p) > 2 else 0)}deg); }}" for i, p in enumerate(pts))
         name = f"cut{abs(hash((e['image'], a))) % 10**8}"
         loop = "infinite" if e.get("loop", True) else "1"
+        # "dim": darken the photo behind the prop (0-1) so a metal cut-out on a busy tray stays readable
+        dim = f'<div style="position:absolute; inset:0; background:rgba(8,18,28,{e["dim"]}); {an("fadein", .4, a)}"></div>' if e.get("dim") else ""
         return (f'<style>@keyframes {name} {{ {kf} }}</style>' +
-                win(f'<img class="cut" src="{uri}" style="width:{w}px; {an(name, dur, a, loop, "ease-in-out", "both")}">', a, b))
+                win(dim + f'<img class="cut" src="{uri}" style="width:{w}px; {an(name, dur, a, loop, "ease-in-out", "both")}">', a, b))
     if k == "sweep":
         # light sweep: animate background-position inside a viewport-sized box (an oversized transformed layer
         # made Chromium drop the whole transparent overlay before the sweep started)
