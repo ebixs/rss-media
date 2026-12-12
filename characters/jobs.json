@@ -1016,5 +1016,44 @@
    1089
   ],
   "cut": "yt-explorer"
+ },
+ {
+  "id": "pose-mahtab-bp-monitor",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, holding a plain home blood pressure monitor with its soft navy arm cuff and tube in both hands, showing it to the viewer, blank screen, friendly smile, no bag, no patient. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/mahtab.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   964
+  ],
+  "cut": "mahtab-bp-monitor"
+ },
+ {
+  "id": "pose-ebrahim-sorry",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, apologetic, one hand slightly raised palm-out, gentle regretful smile, tablet under his other arm. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/ebrahim.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   416
+  ],
+  "cut": "ebrahim-sorry"
+ },
+ {
+  "id": "pose-mahtab-pointing-up",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, smiling and pointing one finger upward as if making a helpful reminder, no bag. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/mahtab.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   67
+  ],
+  "cut": "mahtab-pointing-up"
  }
 ]
