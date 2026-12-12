@@ -1,0 +1,736 @@
+{
+ "lang": "en",
+ "seed": 47,
+ "lead": 0.4,
+ "gap": 0.35,
+ "end_secs": 4.0,
+ "prefer": [
+  "lofi",
+  "marimba",
+  "guitar"
+ ],
+ "lines": [
+  {
+   "text": "If your dentist looks away from the tooth to grab an instrument, the pass went wrong.",
+   "scene": "h",
+   "hook": true
+  },
+  {
+   "text": "Here's how dental assistants pass instruments, the four-handed way.",
+   "scene": "h"
+  },
+  {
+   "text": "Picture the patient's face as a clock. This is for a right-handed dentist.",
+   "scene": "z"
+  },
+  {
+   "text": "The dentist works from seven to twelve. You sit from two to four.",
+   "scene": "z"
+  },
+  {
+   "text": "And every pass happens here, between four and seven, low, below the chin.",
+   "scene": "z"
+  },
+  {
+   "text": "Never pass anything over the patient's face.",
+   "scene": "z"
+  },
+  {
+   "text": "Step one. Pick up the next instrument with your left hand.",
+   "scene": "g"
+  },
+  {
+   "text": "Hold it at the far end, away from the tip, between your thumb and first finger.",
+   "scene": "t"
+  },
+  {
+   "text": "Turn the working end toward the arch the dentist is treating.",
+   "scene": "t"
+  },
+  {
+   "text": "Step two. Wait close by, about ten to twelve inches from the dentist's hand.",
+   "scene": "w"
+  },
+  {
+   "text": "Step three. The signal. The dentist lifts the used instrument out of the mouth.",
+   "scene": "w"
+  },
+  {
+   "text": "Step four. Hook the used one with your little finger, and tuck it into your palm.",
+   "scene": "x"
+  },
+  {
+   "text": "Step five. Place the new one firmly into the dentist's fingers, ready to use.",
+   "scene": "x"
+  },
+  {
+   "text": "No fumbling, no turning it around. Their eyes stay on the tooth.",
+   "scene": "x"
+  },
+  {
+   "text": "Step six. Roll the used one back into your fingers. You're ready for the next swap.",
+   "scene": "x"
+  },
+  {
+   "text": "One exception. Don't hand needles or scalpels from hand to hand.",
+   "scene": "s"
+  },
+  {
+   "text": "Put them down on the tray, and let the dentist pick them up.",
+   "scene": "s"
+  },
+  {
+   "text": "Practice it slowly. Speed comes later.",
+   "scene": "p"
+  },
+  {
+   "text": "Next up: suction tips, or cotton roll isolation? Pick one in the comments.",
+   "scene": "p"
+  },
+  {
+   "text": "Sepideh Shokouhi. Oral health, made simple.",
+   "scene": "end"
+  }
+ ],
+ "scenes": {
+  "h": {
+   "image": "characters/out/yt-it-hook-1001.jpg",
+   "move": "push",
+   "strength": 1.1,
+   "elements": [
+    {
+     "type": "sweep",
+     "at": "S+0.1",
+     "dur": 1.3
+    },
+    {
+     "type": "title",
+     "text": "Dentist looking away?",
+     "y": 260,
+     "size": 88,
+     "at": "S+0.1",
+     "until": "L1"
+    },
+    {
+     "type": "ring",
+     "x": 580,
+     "y": 840,
+     "r": 170,
+     "color": "#FF5A5A",
+     "at": "L0+0.8",
+     "until": "L1"
+    },
+    {
+     "type": "icon",
+     "name": "cross",
+     "x": 820,
+     "y": 620,
+     "size": 130,
+     "at": "L0+1.6",
+     "until": "L1"
+    },
+    {
+     "type": "magnifier",
+     "x": 300,
+     "y": 560,
+     "cx": 580,
+     "cy": 840,
+     "r": 170,
+     "zoom": 2.0,
+     "at": "L0+2.4",
+     "until": "L1"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 6,
+     "suffix": " steps",
+     "x": 540,
+     "y": 430,
+     "size": 150,
+     "color": "#FFD84D",
+     "at": "L1+0.2",
+     "dur": 1.0
+    },
+    {
+     "type": "label",
+     "text": "Four-handed dentistry",
+     "x": 540,
+     "y": 600,
+     "cls": "blue",
+     "at": "L1+0.9"
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 540,
+     "y": 1200,
+     "size": 130,
+     "at": "L1+1.8"
+    }
+   ]
+  },
+  "z": {
+   "image": "characters/out/yt-it-room-1012.jpg",
+   "move": "push",
+   "strength": 0.8,
+   "elements": [
+    {
+     "type": "label",
+     "text": "Right-handed dentist",
+     "x": 540,
+     "y": 300,
+     "cls": "dark",
+     "at": "L2+0.2",
+     "until": "L3"
+    },
+    {
+     "type": "ring",
+     "x": 534,
+     "y": 335,
+     "r": 120,
+     "color": "#FFD84D",
+     "at": "L2+1.2",
+     "until": "L3"
+    },
+    {
+     "type": "dial",
+     "x": 540,
+     "y": 800,
+     "r": 290,
+     "at": "L2+2.2",
+     "step": 0.9,
+     "zones": [
+      {
+       "from": 7,
+       "to": 12,
+       "color": "#2F86C8",
+       "label": "Dentist"
+      },
+      {
+       "from": 12,
+       "to": 2,
+       "color": "#7A8B99",
+       "label": "Static",
+       "size": 32
+      },
+      {
+       "from": 2,
+       "to": 4,
+       "color": "#16A34A",
+       "label": "You",
+       "size": 36
+      },
+      {
+       "from": 4,
+       "to": 7,
+       "color": "#F59E0B",
+       "label": "Pass",
+       "size": 38
+      }
+     ],
+     "hi": 3,
+     "until": "L5"
+    },
+    {
+     "type": "label",
+     "text": "Transfer zone · 4–7",
+     "x": 540,
+     "y": 300,
+     "cls": "blue",
+     "at": "L4+0.2",
+     "until": "L5"
+    },
+    {
+     "type": "title",
+     "text": "Never over the face",
+     "y": 330,
+     "size": 76,
+     "color": "#FFD84D",
+     "at": "L5"
+    },
+    {
+     "type": "icon",
+     "name": "warning",
+     "x": 540,
+     "y": 800,
+     "size": 220,
+     "at": "L5+0.3"
+    },
+    {
+     "type": "arrow",
+     "x1": 200,
+     "y1": 1150,
+     "x2": 420,
+     "y2": 560,
+     "curve": 0.3,
+     "color": "#FF5A5A",
+     "at": "L5+0.8"
+    },
+    {
+     "type": "icon",
+     "name": "cross",
+     "x": 460,
+     "y": 620,
+     "size": 120,
+     "at": "L5+1.4"
+    }
+   ]
+  },
+  "g": {
+   "image": "characters/out/yt-it-grasp-1034.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 1,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "1 · Left hand",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L6+0.1"
+    },
+    {
+     "type": "callout",
+     "text": "Your left hand",
+     "x": 300,
+     "y": 820,
+     "px": 360,
+     "py": 1190,
+     "at": "L6+0.8"
+    },
+    {
+     "type": "ring",
+     "x": 814,
+     "y": 420,
+     "r": 130,
+     "color": "#FFD84D",
+     "at": "L6+1.6"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 814,
+     "y": 420,
+     "w": 300,
+     "h": 300,
+     "count": 10,
+     "at": "L6+2.0"
+    }
+   ]
+  },
+  "t": {
+   "image": "characters/out/yt-it-tray-1023.jpg",
+   "move": "push",
+   "strength": 0.9,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 1,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "cutout",
+     "image": "characters/cut/yt-explorer.png",
+     "w": 620,
+     "path": [
+      [
+       540,
+       900,
+       0
+      ],
+      [
+       556,
+       884,
+       2
+      ],
+      [
+       540,
+       900,
+       0
+      ]
+     ],
+     "dur": 3.2,
+     "at": "L7+0.1"
+    },
+    {
+     "type": "ring",
+     "x": 695,
+     "y": 891,
+     "r": 110,
+     "color": "#16A34A",
+     "at": "L7+1.0",
+     "until": "L8"
+    },
+    {
+     "type": "callout",
+     "text": "Hold this end",
+     "x": 300,
+     "y": 560,
+     "px": 695,
+     "py": 891,
+     "at": "L7+1.6",
+     "until": "L8",
+     "cls": "ok"
+    },
+    {
+     "type": "label",
+     "text": "Not the working tip",
+     "x": 540,
+     "y": 330,
+     "cls": "bad",
+     "at": "L7+2.8",
+     "until": "L8"
+    },
+    {
+     "type": "label",
+     "text": "Working end → the arch",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L8+0.1"
+    },
+    {
+     "type": "arrow",
+     "x1": 300,
+     "y1": 1300,
+     "x2": 210,
+     "y2": 680,
+     "curve": -0.2,
+     "color": "#FFD84D",
+     "at": "L8+0.6"
+    },
+    {
+     "type": "icon",
+     "name": "tooth",
+     "x": 200,
+     "y": 580,
+     "size": 130,
+     "at": "L8+1.2"
+    }
+   ]
+  },
+  "w": {
+   "image": "characters/out/yt-it-hook-1001.jpg",
+   "move": "orbit",
+   "strength": 0.9,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 2,
+     "y": 130,
+     "at": "L9"
+    },
+    {
+     "type": "label",
+     "text": "2 · Wait close",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L9+0.1",
+     "until": "L10"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 12,
+     "suffix": " in",
+     "x": 540,
+     "y": 560,
+     "size": 150,
+     "color": "#FFD84D",
+     "at": "L9+0.8",
+     "dur": 1.2,
+     "until": "L10"
+    },
+    {
+     "type": "label",
+     "text": "10–12 inches",
+     "x": 540,
+     "y": 700,
+     "cls": "dark",
+     "at": "L9+2.2",
+     "until": "L10"
+    },
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 3,
+     "y": 130,
+     "at": "L10"
+    },
+    {
+     "type": "label",
+     "text": "3 · The signal",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L10+0.1"
+    },
+    {
+     "type": "arrow",
+     "x1": 560,
+     "y1": 900,
+     "x2": 260,
+     "y2": 560,
+     "curve": -0.25,
+     "color": "#FFD84D",
+     "at": "L10+0.9"
+    },
+    {
+     "type": "callout",
+     "text": "Out of the mouth",
+     "x": 330,
+     "y": 470,
+     "px": 580,
+     "py": 840,
+     "at": "L10+1.6",
+     "cls": "dark"
+    }
+   ]
+  },
+  "x": {
+   "image": "characters/out/yt-it-exchange-1056.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 4,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "4 · Little finger takes",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L11+0.1",
+     "until": "L12"
+    },
+    {
+     "type": "magnifier",
+     "x": 780,
+     "y": 560,
+     "cx": 596,
+     "cy": 900,
+     "r": 200,
+     "zoom": 2.0,
+     "at": "L11+0.8",
+     "until": "L12"
+    },
+    {
+     "type": "ring",
+     "x": 596,
+     "y": 900,
+     "r": 140,
+     "color": "#FFD84D",
+     "at": "L11+1.4",
+     "until": "L12"
+    },
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 5,
+     "y": 130,
+     "at": "L12"
+    },
+    {
+     "type": "label",
+     "text": "5 · Ready to use",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L12+0.1",
+     "until": "L14"
+    },
+    {
+     "type": "arrow",
+     "x1": 220,
+     "y1": 760,
+     "x2": 800,
+     "y2": 1020,
+     "curve": 0.3,
+     "color": "#FFD84D",
+     "at": "L12+0.7",
+     "until": "L13"
+    },
+    {
+     "type": "checklist",
+     "items": [
+      "No fumbling",
+      "No turning it",
+      "Eyes on the tooth"
+     ],
+     "y": 520,
+     "at": "L13+0.1",
+     "until": "L14"
+    },
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 6,
+     "y": 130,
+     "at": "L14"
+    },
+    {
+     "type": "label",
+     "text": "6 · Roll it back",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L14+0.1"
+    },
+    {
+     "type": "ring",
+     "x": 200,
+     "y": 730,
+     "r": 130,
+     "color": "#16A34A",
+     "at": "L14+0.8"
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 540,
+     "y": 620,
+     "size": 150,
+     "at": "L14+1.8"
+    }
+   ]
+  },
+  "s": {
+   "image": "characters/out/yt-it-sharps-1067.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "title",
+     "text": "Sharps: never hand to hand",
+     "y": 300,
+     "size": 72,
+     "color": "#FFD84D",
+     "at": "L15+0.1"
+    },
+    {
+     "type": "icon",
+     "name": "warning",
+     "x": 540,
+     "y": 560,
+     "size": 150,
+     "at": "L15+0.6",
+     "until": "L16"
+    },
+    {
+     "type": "ring",
+     "x": 568,
+     "y": 1290,
+     "r": 200,
+     "color": "#FF5A5A",
+     "at": "L15+1.0",
+     "until": "L16"
+    },
+    {
+     "type": "compare",
+     "y": 520,
+     "left": {
+      "title": "On the tray",
+      "ok": true
+     },
+     "right": {
+      "title": "Hand to hand",
+      "ok": false
+     },
+     "at": "L16+0.1"
+    },
+    {
+     "type": "callout",
+     "text": "Dentist picks it up",
+     "x": 330,
+     "y": 930,
+     "px": 700,
+     "py": 600,
+     "at": "L16+1.0",
+     "cls": "dark"
+    }
+   ]
+  },
+  "p": {
+   "image": "characters/out/yt-it-practice-1078.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "title",
+     "text": "Slow first. Fast later.",
+     "y": 300,
+     "size": 80,
+     "at": "L17+0.1",
+     "until": "L18"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 620,
+     "y": 950,
+     "w": 600,
+     "h": 400,
+     "count": 12,
+     "at": "L17+0.6",
+     "until": "L18"
+    },
+    {
+     "type": "ring",
+     "x": 646,
+     "y": 900,
+     "r": 180,
+     "color": "#FFD84D",
+     "at": "L17+1.2",
+     "until": "L18"
+    },
+    {
+     "type": "compare",
+     "y": 420,
+     "left": {
+      "title": "Suction tips",
+      "ok": true
+     },
+     "right": {
+      "title": "Cotton rolls",
+      "ok": true
+     },
+     "at": "L18+0.2"
+    },
+    {
+     "type": "label",
+     "text": "Vote in the comments",
+     "x": 540,
+     "y": 820,
+     "cls": "blue",
+     "at": "L18+1.2"
+    }
+   ]
+  }
+ },
+ "end": {
+  "name": "Sepideh Shokouhi",
+  "tag": "Oral health, made simple",
+  "extra": "General education. Follow your clinic's protocol.",
+  "from_line": 19,
+  "bg": "#0E6E78"
+ }
+}
