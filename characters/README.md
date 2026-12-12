@@ -43,6 +43,9 @@ Rules: no text in images; never a real patient; medical scenes stay safe (no nee
 - khonejan-sleepy-night: sleepy, window-eyes glowing yellow and half shut, one glove rubbing an eye, no balloon (night scenes; no yawn, stethoscope tube not visible)
 - mahtab-checklist-point: pointing at a blank clipboard sheet (checklist scenes; sheet restored by hand mask, do not delete this cut)
 - khonejan-relieved: eyes closed in a contented smile, glove on its front, heart balloon floating beside it (relief / closing lines like «خیالم راحت شد»; balloon string restored by mask, do not delete this cut)
+- khonejan-confused: both gloved arms raised out to the sides in a shrug, curious look, no balloon (confusion / question scenes; eyes are not uneven)
+- ebrahim-caution: serious calm look, one open palm out to the side, tablet at his chest (warning / "careful" lines; palm points sideways, not at the viewer)
+- mahtab-thinking: finger on her chin, eyes looking up, arms folded, no bag (thinking / question scenes)
 
 Older versions of replaced cut-outs live in characters/cut/archive (not used by the reels).
 Quality notes per run: characters/quality-log.md.

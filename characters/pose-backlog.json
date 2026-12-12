@@ -138,5 +138,25 @@
   "name": "mahtab-bp-monitor",
   "ref": "mahtab",
   "pose": "holding a plain home blood pressure monitor with its soft navy arm cuff and tube in both hands, showing it to the viewer, blank screen, friendly smile, no bag, no patient"
+ },
+ {
+  "name": "ebrahim-sorry",
+  "ref": "ebrahim",
+  "pose": "apologetic, one hand slightly raised palm-out, gentle regretful smile, tablet under his other arm"
+ },
+ {
+  "name": "mahtab-pointing-up",
+  "ref": "mahtab",
+  "pose": "smiling and pointing one finger upward as if making a helpful reminder, no bag"
+ },
+ {
+  "name": "ebrahim-laugh",
+  "ref": "ebrahim",
+  "pose": "laughing happily with eyes crinkled, one hand near his chest, tablet under his arm"
+ },
+ {
+  "name": "khonejan-waving-goodbye",
+  "ref": "khonejan",
+  "pose": "waving goodbye with one gloved hand, gentle smile, heart balloon in the other hand"
  }
 ]
