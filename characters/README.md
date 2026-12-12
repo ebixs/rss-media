@@ -46,6 +46,9 @@ Rules: no text in images; never a real patient; medical scenes stay safe (no nee
 - khonejan-confused: both gloved arms raised out to the sides in a shrug, curious look, no balloon (confusion / question scenes; eyes are not uneven)
 - ebrahim-caution: serious calm look, one open palm out to the side, tablet at his chest (warning / "careful" lines; palm points sideways, not at the viewer)
 - mahtab-thinking: finger on her chin, eyes looking up, arms folded, no bag (thinking / question scenes)
+- mahtab-bp-monitor: holding a home blood pressure monitor with navy arm cuff in both hands, smiling, no patient (BP / vitals scenes; the small screen shows faint digits, avoid close-ups)
+- ebrahim-sorry: apologetic, one palm raised to the side, regretful smile, tablet at his chest (apology / delay scenes)
+- mahtab-pointing-up: smiling, one finger pointing up as a reminder, no bag (tips / "one more thing" lines)
 
 Older versions of replaced cut-outs live in characters/cut/archive (not used by the reels).
 Quality notes per run: characters/quality-log.md.
