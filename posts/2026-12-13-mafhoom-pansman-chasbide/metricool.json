@@ -1,4 +1,19 @@
-{"post_id": 465932718, "uuid": "-6890856181137848199", "scheduled_for": "2026-12-13T18:00:00+03:30", "format": "concept", "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/82b891903262a27dd68921263953a3e8f11a599e/posts/2026-12-13-mafhoom-pansman-chasbide/reel.mp4", "episode": 2,
- "experiment": "topic/service (wound dressing) with serum structure kept, +second checklist beat, 37.5 s; hypothesis: numbered saveable how-to on a common home mistake reproduces the serum share rate",
- "review": {"hookscore": "75.0 STRONG (Negative Command)", "caption_lint": "READY (only the structural 📞 tell)", "human_score": 72.3, "medical_review": "passed", "images_or_frames": "2 of 4 images accepted (pipette-like ampoule and paper-roll tape rejected); 7 frames checked on one contact sheet, ring on gauze verified, baked-in drop painted out"},
- "result": "pending"}
+{
+  "post_id": 465932718,
+  "uuid": "-6890856181137848199",
+  "scheduled_for": "2026-12-13T18:00:00+03:30",
+  "format": "concept",
+  "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/82b891903262a27dd68921263953a3e8f11a599e/posts/2026-12-13-mafhoom-pansman-chasbide/reel.mp4",
+  "episode": 2,
+  "experiment": "topic/service (wound dressing) with serum structure kept, +second checklist beat, 37.5 s; hypothesis: numbered saveable how-to on a common home mistake reproduces the serum share rate",
+  "review": {
+    "hookscore": "75.0 STRONG (Negative Command)",
+    "caption_lint": "READY (only the structural 📞 tell)",
+    "human_score": 72.3,
+    "medical_review": "passed",
+    "images_or_frames": "2 of 4 images accepted (pipette-like ampoule and paper-roll tape rejected); 7 frames checked on one contact sheet, ring on gauze verified, baked-in drop painted out"
+  },
+  "result": "PUBLISHED",
+  "instagram_url": "https://www.instagram.com/reel/Dg5GSu0SWzr/",
+  "checked_at": "2026-12-13T20:58:22+03:30"
+}
