@@ -1055,5 +1055,25 @@
    67
   ],
   "cut": "mahtab-pointing-up"
+ },
+ {
+  "id": "concept-gauze-drip",
+  "prompt": "Photorealistic studio product photo of a small clear plastic single-use sterile saline ampoule with opened twist-off tip held upside down in the upper part of the frame, one clear drop forming at its tip, directly below it a folded square white sterile gauze pad lying flat on the surface on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   551,
+   195
+  ]
+ },
+ {
+  "id": "concept-gauze-set",
+  "prompt": "Photorealistic studio product photo of a flat lay of a folded square white sterile gauze pad, a roll of white paper medical tape, and a small clear plastic saline ampoule with twist-off tip, arranged neatly in a vertical group on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   374,
+   341
+  ]
  }
 ]
