@@ -1,0 +1,23 @@
+{
+ "total": 37.5, "end_at": 34.0, "seed": 17,
+ "images": {"drip": "characters/out/concept-gauze-drip-195-clean.jpg", "set": "characters/out/concept-gauze-set-341.jpg"},
+ "anchors": {"drip": {"tip": [0.482, 0.488], "surface": 0.655}},
+ "beats": [
+  {"kind": "hero", "start": 0, "end": 3.6, "image": "drip", "drops": 0.4,
+   "text": "پانسمانِ چسبیده رو یک‌دفعه نکَنید!"},
+  {"kind": "focus", "start": 3.6, "end": 8.6, "image": "set", "ring": [0.34, 0.33, 0.22], "label": "گاز چسبیده",
+   "big": "نه.", "text": "گازِ خشکِ چسبیده موقع کندن، لایهٔ تازهٔ زخم رو هم می‌کَنه."},
+  {"kind": "compare", "start": 8.6, "end": 15.4, "image": "drip",
+   "right": {"label": "اول خیس", "ok": true, "drops": 0.9},
+   "left": {"label": "خشک و یک‌دفعه", "ok": false, "drops": 1000},
+   "text": "با سرم نمکی یا آب تمیز خیسش کنید و کمی صبر کنید تا نرم بشه."},
+  {"kind": "checklist", "start": 15.4, "end": 23.2, "title": "۳ کار، به ترتیب:", "step": 1.5,
+   "items": ["دست‌ها رو بشورید", "پانسمان رو خیس کنید و صبر کنید", "آهسته، از گوشه جدا کنید"],
+   "alarm": "پانسمان جراحیه؟ تا پزشک نگفته بازش نکنید"},
+  {"kind": "checklist", "start": 23.2, "end": 30.6, "title": "به پرستار بگید اگه:", "step": 1.3,
+   "items": ["دور زخم قرمزتر شد", "چرک یا بوی بد داشت", "تب کردید"],
+   "alarm": "خونریزی با ۱۰ دقیقه فشار بند نیومد؟ فوراً ۱۱۵"},
+  {"kind": "takeaway", "start": 30.6, "end": 34.0, "text": "پانسمانِ چسبیده؟ اول خیس، بعد آهسته."}
+ ],
+ "end": {"tag": "پرستار در منزل", "phone": "۰۹۱۹۰۴۲۳۴۰۰"}
+}
