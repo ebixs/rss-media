@@ -1075,5 +1075,78 @@
    374,
    341
   ]
+ },
+ {
+  "id": "yt-hv-spray",
+  "prompt": "Extreme close-up of a dental handpiece drilling a lower back molar on a realistic dental training typodont jaw model, a fine fan of water spray and mist in the air around the tooth, one gloved hand in light blue nitrile glove holding the handpiece, dental clinic blurred behind, Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1111
+  ]
+ },
+ {
+  "id": "yt-hv-thumb",
+  "prompt": "Close-up of a gloved hand in light blue nitrile glove holding a wide white plastic high-volume dental suction tip connected to a grey hose, held in a thumb-to-nose grasp with the thumb pressed near the end of the tip pointing toward the wrist, in front of a modern dental chair, Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1122
+  ]
+ },
+ {
+  "id": "yt-hv-pen",
+  "prompt": "Close-up of a gloved hand in light blue nitrile glove holding a white plastic high-volume dental suction tip like a pen, its open angled end near the front teeth of a realistic dental training typodont jaw model, Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1133
+  ]
+ },
+ {
+  "id": "yt-hv-molar",
+  "prompt": "Macro close-up of a realistic dental training typodont lower jaw, a wide white plastic suction tip with an angled bevel placed right next to the cheek side of a lower back molar, the opening level with the chewing surface, a white cotton roll lying under the tip, clean bright clinic light, Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1144
+  ]
+ },
+ {
+  "id": "yt-hv-team",
+  "prompt": "High top-down view of two pairs of gloved hands working together over a realistic dental training typodont on a dental chair headrest: one pair in white gloves holding a dental handpiece and mouth mirror, the other pair in light blue gloves holding a white high-volume suction tip and an air-water syringe, bright modern clinic, Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1155
+  ]
+ },
+ {
+  "id": "yt-hv-ejector",
+  "prompt": "Close-up of a thin clear flexible saliva ejector tube with a small white tip, bent into a candy-cane hook shape, resting on the floor of the mouth area of a realistic dental training typodont lower jaw, behind the lower front teeth, clean bright light, Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1166
+  ]
+ },
+ {
+  "id": "yt-hv-tips",
+  "prompt": "Flat lay on a light blue dental tray of several wide white and grey plastic high-volume evacuator suction tips with angled open ends beside several thin clear flexible saliva ejectors, neatly arranged, top-down view, bright clinic light, Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1177
+  ]
+ },
+ {
+  "id": "yt-cut-hve",
+  "prompt": "Photorealistic studio product photo of one single wide white plastic high-volume dental evacuator suction tip, a straight tube with a slight bend and an angled beveled open end, lying diagonally, floating centered on a plain seamless light grey studio background, soft studio lighting, high detail. No text, no letters, no numbers, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1188
+  ],
+  "cut": "yt-hve-tip"
  }
 ]
