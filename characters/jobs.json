@@ -1148,5 +1148,35 @@
    1188
   ],
   "cut": "yt-hve-tip"
+ },
+ {
+  "id": "concept-wound-antiseptics",
+  "prompt": "Photorealistic studio product photo of three plain unlabeled pharmacy bottles standing in a row: a clear plastic bottle of clear rubbing alcohol, an opaque dark brown plastic bottle of hydrogen peroxide, and a small translucent bottle filled with dark reddish-brown iodine solution, all with screw caps closed, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   612,
+   1847
+  ]
+ },
+ {
+  "id": "concept-wound-saline",
+  "prompt": "Photorealistic studio product photo of one plain unlabeled clear plastic bottle of colourless sterile saline with a white screw cap, standing next to a small neat stack of folded white woven cotton gauze squares, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   2291,
+   3758
+  ]
+ },
+ {
+  "id": "concept-wound-gauze-cover",
+  "prompt": "Photorealistic studio product photo of one flat square white sterile adhesive wound dressing with a soft white absorbent pad in the centre and a beige-white fabric adhesive border with rounded corners, lying flat seen from above, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   4413,
+   5129
+  ]
  }
 ]
