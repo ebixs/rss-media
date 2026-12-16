@@ -1178,5 +1178,15 @@
    4413,
    5129
   ]
+ },
+ {
+  "id": "concept-wound-tap",
+  "prompt": "Photorealistic studio product photo of one modern polished chrome bathroom sink faucet with a single lever, side view, spout outlet pointing straight down, turned off with no water, a plain white ceramic sink basin far below it with empty space between spout and basin, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   7314,
+   8842
+  ]
  }
 ]
