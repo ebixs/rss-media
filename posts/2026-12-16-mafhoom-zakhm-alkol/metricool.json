@@ -1,0 +1,17 @@
+{
+ "post_id": 470648425,
+ "uuid": "-3977367897364085963",
+ "scheduled_for": "2026-12-16T18:00:00+03:30",
+ "format": "concept",
+ "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/d8c4fd9b7928ed5fa35819844c2d1cc1fdb8f918/posts/2026-12-16-mafhoom-zakhm-alkol/reel.mp4",
+ "episode": 3,
+ "experiment": "compare beat (what to do instead) moved to second, at 3.2 s; hypothesis: earlier usable answer raises average watch time and saves",
+ "review": {
+  "hookscore": 81.4,
+  "caption_lint": "READY",
+  "human_score": 74.6,
+  "medical_review": "passed",
+  "images_or_frames": "3 images used, 7 frames checked on one contact sheet; logo on tap painted out; tap-7314 rejected (no spout)"
+ },
+ "result": "pending"
+}
