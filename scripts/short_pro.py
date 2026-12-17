@@ -39,6 +39,7 @@ from reel_explain import clip  # noqa: E402
 W, H, FPS = 1080, 1920, 30
 FONTS = ROOT / "assets" / "fonts"
 INK = "#13202B"
+DARK_TITLES = (INK, "#0F2D4A", "#B91C1C")  # dark titles on bright stills get a white glow instead of a dark shadow
 
 
 # ---------------- timeline ----------------
@@ -129,7 +130,7 @@ def el_html(e, T, sid, sc, folder, rng):
         words = e["text"].split()
         spans = "".join(f'<span style="display:inline-block; {an("wordup", .55, a + i * .09, ease="cubic-bezier(.2,.9,.3,1.2)")}">{w}&nbsp;</span>' for i, w in enumerate(words))
         size = e.get("size", 84)
-        return win(f'<div class="title" style="top:{y}px; font-size:{size}px; color:{e.get("color", "#fff")};">{spans}</div>', a, b)
+        return win(f'<div class="title" style="top:{y}px; font-size:{size}px; color:{e.get("color", "#fff")};{" text-shadow:0 2px 18px rgba(255,255,255,.95),0 0 4px #fff;" if e.get("color") in DARK_TITLES else ""}">{spans}</div>', a, b)
     if k == "label":
         # optional "bg"/"fg": colour chips (e.g. instrument colour codes); "size" overrides the font size
         css = (f"background:{e['bg']}; color:{e.get('fg', '#fff')}; " if e.get("bg") else "") + (f"font-size:{e['size']}px; " if e.get("size") else "")
