@@ -305,7 +305,7 @@ def page(sc, T, folder):
             f'<div class="eico" style="{an("iconpop", .7, e0 + .2)}"><svg viewBox="0 0 100 100" width="220" height="220">{ICONS["tooth"]}</svg></div>'
             f'<p class="ename" style="{an("up", .6, e0 + .5)}">{end["name"]}</p><p class="etag" style="{an("up", .6, e0 + .7)}">{end["tag"]}</p>'
             f'<p class="eextra" style="{an("up", .6, e0 + 1.1)}">{end.get("extra", "")}</p></div>')
-    return f"""<!doctype html><html lang="{sc.get('lang', 'fa')}" dir="{'rtl' if fa else 'ltr'}"><head><meta charset="utf-8"><style>
+    return f"""<!doctype html><html lang="{sc.get('lang', 'fa')}" dir="ltr"><head><meta charset="utf-8"><style>
 @font-face {{ font-family: V; font-weight: 500; src: url('{(FONTS / "Vazirmatn-Medium.ttf").as_uri()}'); }}
 @font-face {{ font-family: V; font-weight: 700; src: url('{(FONTS / "Vazirmatn-Bold.ttf").as_uri()}'); }}
 @font-face {{ font-family: V; font-weight: 900; src: url('{(FONTS / "Vazirmatn-Black.ttf").as_uri()}'); }}
@@ -377,7 +377,8 @@ section {{ opacity: 0; }}
 @keyframes endc {{ 0% {{ opacity: 0; }} 8% {{ opacity: 1; }} 100% {{ opacity: 1; }} }}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="sh"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity=".45"/></filter></svg>
-{''.join(body)}{''.join(subs)}{prog}{endc}
+<!-- the root stays LTR: with dir=rtl on <html>, Chromium shifted transparent screenshots ~40 px to the right -->
+<div id="root" dir="{'rtl' if fa else 'ltr'}" style="position:absolute; inset:0; overflow:hidden;">{''.join(body)}{''.join(subs)}{prog}{endc}</div>
 </body></html>"""
 
 
