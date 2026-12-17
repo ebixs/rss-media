@@ -152,6 +152,15 @@ def by_takes(path, x, lines, lang):
     return out
 
 
+def plausible(segs, lines):
+    """A pause split can match the line count by chance (a pause inside one line, two lines said
+    without a pause). Accept it only if every segment's length fits its line's length."""
+    chars = [max(1, len(norm(s))) for s in lines]
+    durs = [b - a for a, b in segs]
+    rate = sum(chars) / max(1e-6, sum(durs))
+    return all(.5 <= d / (c / rate) <= 1.9 for d, c in zip(durs, chars))
+
+
 def script_lines(folder):
     for name in ("short.json", "explain.json", "voice.json"):
         p = folder / name
@@ -169,7 +178,10 @@ def main():
     clean = vo / "narration.wav"
     x = load_audio(sys.argv[2], clean)
     segs = by_pauses(x, len(lines))
-    report = {"method": "pauses" if segs else "whisper", "lines": []}
+    if segs and not plausible(segs, lines):
+        print("pause split matches the line count but not the line lengths -> transcribing instead")
+        segs = None
+    report ={"method": "pauses" if segs else "whisper", "lines": []}
     if segs:
         report["lines"] = [{"line": i, "start": round(a, 2), "end": round(b, 2)} for i, (a, b) in enumerate(segs)]
     else:
