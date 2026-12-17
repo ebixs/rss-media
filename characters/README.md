@@ -49,6 +49,8 @@ Rules: no text in images; never a real patient; medical scenes stay safe (no nee
 - mahtab-bp-monitor: holding a home blood pressure monitor with navy arm cuff in both hands, smiling, no patient (BP / vitals scenes; the small screen shows faint digits, avoid close-ups)
 - ebrahim-sorry: apologetic, one palm raised to the side, regretful smile, tablet at his chest (apology / delay scenes)
 - mahtab-pointing-up: smiling, one finger pointing up as a reminder, no bag (tips / "one more thing" lines)
+- ebrahim-laugh: laughing with eyes closed, hand on his chest, tablet held at his side (reaction / joke scenes)
+- khonejan-waving-goodbye: waving with one glove, heart balloon in the other (closing / goodbye lines; near-duplicate of khonejan)
 
 Older versions of replaced cut-outs live in characters/cut/archive (not used by the reels).
 Quality notes per run: characters/quality-log.md.
