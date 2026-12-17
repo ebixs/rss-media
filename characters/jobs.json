@@ -1188,5 +1188,132 @@
    7314,
    8842
   ]
+ },
+ {
+  "id": "yt-pw2-set",
+  "prompt": "A tidy dental tray seen from above: one horseshoe U-shaped perforated metal dental impression tray with a handle, two open round plastic tubs of soft clay-like silicone putty (one white, one light blue) each with a matching plastic scoop, and a pair of folded blue nitrile gloves, on a clean white clinic counter. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1201
+  ]
+ },
+ {
+  "id": "yt-pw2-gloves",
+  "prompt": "Two hands in blue nitrile gloves kneading and stretching one soft lump of modelling-clay-like silicone putty between the fingers, the lump is half mixed with white and light blue marbled streaks, above a clean white clinic counter, nothing else on the counter. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1212
+  ]
+ },
+ {
+  "id": "yt-pw2-gun",
+  "prompt": "A handheld dental cartridge dispenser gun with a squeeze trigger handle, like a small caulking gun, loaded with a clear twin-barrel cartridge of pale green silicone and a transparent spiral mixing nozzle at the front, held by one hand in a blue nitrile glove, a short pale green bead of material on a white gauze pad below the nozzle. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1223
+  ]
+ },
+ {
+  "id": "yt-pw2-model",
+  "prompt": "Macro of a white and pink plastic dental study model on a counter, one back tooth is ground down to a short smooth tapered stump for a crown, the tip of a thin curved yellow plastic nozzle lays a pale green silicone ring around the base of that stump. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1234
+  ]
+ },
+ {
+  "id": "yt-pw2-impression",
+  "prompt": "A negative dental impression: a horseshoe U-shaped metal tray filled with light blue rubber silicone, the rubber has deep empty tooth-shaped hollows pressed into it along the arch, hollow sockets only, no teeth, held by a hand in a blue nitrile glove under a gentle stream of tap water in a clean steel sink. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1245
+  ]
+ },
+ {
+  "id": "yt-pw2-bag",
+  "prompt": "A horseshoe U-shaped metal tray filled with light blue rubber silicone with empty tooth-shaped hollows, sealed inside a clear plastic zip bag with one blank white sticker, lying on a clean white clinic counter beside a plain white spray bottle. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1256
+  ]
+ },
+ {
+  "id": "yt-pp-hook",
+  "prompt": "Close-up of a realistic dental model of a small child's lower jaw with short rounded baby teeth, one baby molar has a dark brown cavity on its chewing surface, standing on a clean white clinic counter, soft pastel blue background. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1267
+  ]
+ },
+ {
+  "id": "yt-pp-section",
+  "prompt": "A large anatomical teaching model of a molar tooth cut in half lengthwise, showing white enamel, yellowish dentin, a red pulp chamber in the crown and two thin red canals running down the two roots, standing on a clean white desk in front of a soft pastel blue background. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1278
+  ]
+ },
+ {
+  "id": "yt-pp-dam",
+  "prompt": "Macro of a blue rubber dam sheet stretched on a frame over a dental training model, a single small white molar tooth isolated through the hole with a small metal clamp around it, clean bright clinic light. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1289
+  ]
+ },
+ {
+  "id": "yt-pp-tray",
+  "prompt": "A small sterile dental tray with a spoon excavator, a tiny round bur, a dish of small white cotton pellets, a mouth mirror and cotton pliers laid out neatly on a light blue paper cover. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1300
+  ]
+ },
+ {
+  "id": "yt-pp-files",
+  "prompt": "Close-up of a few thin short dental root canal hand files with coloured plastic handles standing in a white sponge holder beside a small syringe with a thin blunt needle on a clean steel tray. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1311
+  ]
+ },
+ {
+  "id": "yt-pp-crowns",
+  "prompt": "Close-up of several small shiny stainless steel molar crowns for children, of different sizes, arranged in a row on a light blue paper cover, one crown placed on a plaster model of a child's jaw behind them. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1322
+  ]
+ },
+ {
+  "id": "yt-pp-room",
+  "prompt": "A bright friendly children's dental clinic with a small empty pastel blue dental chair, a soft plush bear sitting on the chair, large window with daylight, nobody in the room. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1333
+  ]
+ },
+ {
+  "id": "yt-cut-babymolar",
+  "prompt": "Photorealistic studio product photo of one single small white baby molar tooth model with two slender spread roots, complete tooth, floating centered on a plain seamless light grey studio background, soft studio lighting, high detail. No text, no letters, no numbers, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1344
+  ],
+  "cut": "yt-babymolar"
  }
 ]
