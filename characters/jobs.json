@@ -1360,5 +1360,44 @@
   "seeds": [
    1445
   ]
+ },
+ {
+  "id": "pose-ebrahim-laugh",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, laughing happily with eyes crinkled, one hand near his chest, tablet under his arm. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/ebrahim.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   473
+  ],
+  "cut": "ebrahim-laugh"
+ },
+ {
+  "id": "pose-khonejan-waving-goodbye",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, waving goodbye with one gloved hand, gentle smile, heart balloon in the other hand. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/khonejan.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   318
+  ],
+  "cut": "khonejan-waving-goodbye"
+ },
+ {
+  "id": "q-khonejan-thinking-1",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, thinking, one white-gloved hand clearly resting on its chin, the other arm relaxed, mint window-eyes looking up, curious expression, stethoscope visible, the whole navy roof, chimney and both straight ivory side walls fully inside the frame with margin, no balloon. High-quality 3D animated feature film style, crisp detailed 3D render, clean silhouette, even studio light, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/khonejan.jpg"
+  ],
+  "width": 1280,
+  "height": 1280,
+  "seeds": [
+   587
+  ],
+  "cut": "khonejan-thinking-q1"
  }
 ]

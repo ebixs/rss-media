@@ -158,5 +158,20 @@
   "name": "khonejan-waving-goodbye",
   "ref": "khonejan",
   "pose": "waving goodbye with one gloved hand, gentle smile, heart balloon in the other hand"
+ },
+ {
+  "name": "ebrahim-phone",
+  "ref": "ebrahim",
+  "pose": "smiling and talking on a plain mobile phone held to his ear, tablet held at his side"
+ },
+ {
+  "name": "khonejan-pointing",
+  "ref": "khonejan",
+  "pose": "pointing to the side with one gloved index finger as if presenting information, cheerful smile, heart balloon"
+ },
+ {
+  "name": "mahtab-listening",
+  "ref": "mahtab",
+  "pose": "listening attentively, head slightly tilted, one hand cupped near her ear, kind smile, no bag"
  }
 ]
