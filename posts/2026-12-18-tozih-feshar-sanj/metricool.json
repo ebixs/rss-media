@@ -1,0 +1,10 @@
+{
+ "post_id": 474007488,
+ "uuid": "-7852078816182711756",
+ "scheduled_for": "2026-12-18T18:00:00+03:30",
+ "format": "explain",
+ "voice": "owner",
+ "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/b4f113affc7e7ad368a21d5483e55359bbb058ad/posts/2026-12-18-tozih-feshar-sanj/reel.mp4",
+ "review": "AI self-review, two passes (GP accuracy + patient safety/advertising); vo-check max cer 0.333 (line 12), all lines intelligible",
+ "result": "pending"
+}
