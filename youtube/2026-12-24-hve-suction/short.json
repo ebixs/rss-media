@@ -1,0 +1,859 @@
+{
+ "lang": "en",
+ "seed": 53,
+ "lead": 0.4,
+ "gap": 0.35,
+ "end_secs": 4.0,
+ "prefer": [
+  "marimba",
+  "lofi",
+  "guitar"
+ ],
+ "lines": [
+  {
+   "text": "If the dentist has to stop and wait for the water to clear, your suction's in the wrong spot.",
+   "scene": "h",
+   "hook": true
+  },
+  {
+   "text": "Here's where the high-volume suction tip really goes. Six rules.",
+   "scene": "h"
+  },
+  {
+   "text": "Quick note: this is for a right-handed dentist. If they're left-handed, just flip it.",
+   "scene": "r"
+  },
+  {
+   "text": "Rule one. Hold the suction in your right hand. Your left hand stays free for the air-water syringe and instrument passing.",
+   "scene": "g1"
+  },
+  {
+   "text": "For back teeth, use a thumb-to-nose grasp. It gives you the strength to hold back the cheek or the tongue.",
+   "scene": "g1"
+  },
+  {
+   "text": "For front teeth, a pen grasp gives you finer control.",
+   "scene": "g2"
+  },
+  {
+   "text": "Rule two. Your tip goes in first. Then the dentist brings in the handpiece.",
+   "scene": "in"
+  },
+  {
+   "text": "Rule three. Turn the bevel so it's parallel to the side of the tooth, the cheek side or the tongue side.",
+   "scene": "m"
+  },
+  {
+   "text": "Rule four. Get as close to the tooth as you can, without grabbing the gum or the cheek.",
+   "scene": "m"
+  },
+  {
+   "text": "Rule five. Keep the opening level with the biting edge, or just past it. That's where the spray lands.",
+   "scene": "m"
+  },
+  {
+   "text": "On lower back teeth, slip a cotton roll under the tip. It protects the soft tissue.",
+   "scene": "c"
+  },
+  {
+   "text": "Working on the inside of a front tooth? Put your tip on the outside. And the other way around.",
+   "scene": "f"
+  },
+  {
+   "text": "Rule six. Know your two tools. The big tip pulls water, spray and debris right at the tooth.",
+   "scene": "t"
+  },
+  {
+   "text": "The saliva ejector is the thin tube. It only clears saliva that pools under the tongue.",
+   "scene": "e"
+  },
+  {
+   "text": "And never ask a patient to close their lips around it. Fluid can flow back into the mouth.",
+   "scene": "e"
+  },
+  {
+   "text": "Good suction is quiet teamwork. The dentist never has to look for it.",
+   "scene": "p"
+  },
+  {
+   "text": "Next up: cotton roll isolation, or the saliva ejector done right? Pick one in the comments.",
+   "scene": "p"
+  },
+  {
+   "text": "Sepideh Shokouhi. Oral health, made simple.",
+   "scene": "end"
+  }
+ ],
+ "scenes": {
+  "h": {
+   "image": "characters/out/yt-hv-spray-1111.jpg",
+   "move": "push",
+   "strength": 1.1,
+   "elements": [
+    {
+     "type": "sweep",
+     "at": "S+0.1",
+     "dur": 1.2
+    },
+    {
+     "type": "title",
+     "text": "Waiting for the water?",
+     "y": 250,
+     "size": 84,
+     "at": "S+0.1",
+     "until": "L1"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 700,
+     "y": 1000,
+     "w": 420,
+     "h": 360,
+     "count": 14,
+     "at": "L0+0.6",
+     "until": "L1"
+    },
+    {
+     "type": "ring",
+     "x": 600,
+     "y": 1110,
+     "r": 170,
+     "color": "#FF5A5A",
+     "at": "L0+1.2",
+     "until": "L1"
+    },
+    {
+     "type": "icon",
+     "name": "drop",
+     "x": 860,
+     "y": 760,
+     "size": 130,
+     "at": "L0+2.0",
+     "until": "L1"
+    },
+    {
+     "type": "icon",
+     "name": "cross",
+     "x": 220,
+     "y": 1500,
+     "size": 130,
+     "at": "L0+2.8",
+     "until": "L1"
+    },
+    {
+     "type": "magnifier",
+     "x": 300,
+     "y": 620,
+     "cx": 600,
+     "cy": 1110,
+     "r": 170,
+     "zoom": 2.0,
+     "at": "L0+3.4",
+     "until": "L1"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 6,
+     "suffix": " rules",
+     "x": 540,
+     "y": 430,
+     "size": 150,
+     "color": "#FFD84D",
+     "at": "L1+0.1",
+     "dur": 1.0
+    },
+    {
+     "type": "label",
+     "text": "High-volume suction (HVE)",
+     "x": 540,
+     "y": 600,
+     "cls": "blue",
+     "at": "L1+0.9"
+    },
+    {
+     "type": "cutout",
+     "image": "characters/cut/yt-hve-tip.png",
+     "w": 420,
+     "path": [
+      [
+       1250,
+       1450,
+       -30
+      ],
+      [
+       820,
+       1450,
+       -20
+      ],
+      [
+       800,
+       1440,
+       -22
+      ]
+     ],
+     "dur": 1.4,
+     "at": "L1+1.6"
+    }
+   ]
+  },
+  "r": {
+   "image": "characters/out/yt-hv-team-1155.jpg",
+   "move": "orbit",
+   "strength": 0.9,
+   "elements": [
+    {
+     "type": "label",
+     "text": "Right-handed dentist",
+     "x": 540,
+     "y": 330,
+     "cls": "dark",
+     "at": "S+0.1"
+    },
+    {
+     "type": "callout",
+     "text": "Dentist",
+     "x": 250,
+     "y": 620,
+     "px": 270,
+     "py": 990,
+     "at": "L2+0.8",
+     "cls": "dark"
+    },
+    {
+     "type": "callout",
+     "text": "You",
+     "x": 830,
+     "y": 560,
+     "px": 780,
+     "py": 1080,
+     "at": "L2+1.6",
+     "cls": "ok"
+    },
+    {
+     "type": "label",
+     "text": "Left-handed? Flip it",
+     "x": 540,
+     "y": 1500,
+     "cls": "blue",
+     "at": "L2+3.0"
+    }
+   ]
+  },
+  "g1": {
+   "image": "characters/out/yt-hv-thumb-1122.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 1,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "1 · Suction in your right hand",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "size": 52,
+     "at": "L3+0.1",
+     "until": "L4"
+    },
+    {
+     "type": "ring",
+     "x": 560,
+     "y": 900,
+     "r": 180,
+     "color": "#FFD84D",
+     "at": "L3+1.0",
+     "until": "L4"
+    },
+    {
+     "type": "checklist",
+     "items": [
+      "Right hand: suction",
+      "Left hand: air-water syringe",
+      "Left hand: instruments"
+     ],
+     "y": 1300,
+     "at": "L3+2.4",
+     "until": "L4"
+    },
+    {
+     "type": "label",
+     "text": "Back teeth: thumb-to-nose grasp",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "size": 50,
+     "at": "L4+0.1"
+    },
+    {
+     "type": "callout",
+     "text": "Thumb on the end",
+     "x": 300,
+     "y": 1350,
+     "px": 540,
+     "py": 840,
+     "at": "L4+0.9",
+     "cls": "ok"
+    },
+    {
+     "type": "arrow",
+     "x1": 860,
+     "y1": 1200,
+     "x2": 470,
+     "y2": 720,
+     "curve": 0.25,
+     "color": "#FFD84D",
+     "at": "L4+2.0"
+    },
+    {
+     "type": "label",
+     "text": "Holds back cheek & tongue",
+     "x": 540,
+     "y": 1560,
+     "cls": "dark",
+     "at": "L4+3.0"
+    }
+   ]
+  },
+  "g2": {
+   "image": "characters/out/yt-hv-pen-1133.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 1,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "Front teeth: pen grasp",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "callout",
+     "text": "Like holding a pen",
+     "x": 300,
+     "y": 1450,
+     "px": 330,
+     "py": 620,
+     "at": "L5+0.8",
+     "cls": "ok"
+    },
+    {
+     "type": "ring",
+     "x": 580,
+     "y": 1060,
+     "r": 120,
+     "color": "#16A34A",
+     "at": "L5+1.6"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 580,
+     "y": 1060,
+     "w": 300,
+     "h": 300,
+     "count": 10,
+     "at": "L5+2.0"
+    }
+   ]
+  },
+  "in": {
+   "image": "characters/out/yt-hv-team-1155.jpg",
+   "move": "push",
+   "strength": 1.2,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 2,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "2 · Your tip goes in first",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "label",
+     "text": "1st",
+     "x": 820,
+     "y": 760,
+     "bg": "#16A34A",
+     "size": 64,
+     "at": "L6+0.8"
+    },
+    {
+     "type": "callout",
+     "text": "Suction tip",
+     "x": 830,
+     "y": 1450,
+     "px": 780,
+     "py": 1080,
+     "at": "L6+1.0",
+     "cls": "ok"
+    },
+    {
+     "type": "label",
+     "text": "2nd",
+     "x": 250,
+     "y": 760,
+     "bg": "#2F86C8",
+     "size": 64,
+     "at": "L6+2.4"
+    },
+    {
+     "type": "callout",
+     "text": "Then handpiece",
+     "x": 260,
+     "y": 1450,
+     "px": 330,
+     "py": 980,
+     "at": "L6+2.6",
+     "cls": "dark"
+    }
+   ]
+  },
+  "m": {
+   "image": "characters/out/yt-hv-molar-1144.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 3,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "3 · Bevel parallel to the tooth",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "size": 52,
+     "at": "L7+0.1",
+     "until": "L8"
+    },
+    {
+     "type": "arrow",
+     "x1": 200,
+     "y1": 1350,
+     "x2": 290,
+     "y2": 930,
+     "curve": -0.2,
+     "color": "#FFD84D",
+     "at": "L7+0.9",
+     "until": "L8"
+    },
+    {
+     "type": "callout",
+     "text": "Bevel",
+     "x": 250,
+     "y": 1450,
+     "px": 300,
+     "py": 885,
+     "at": "L7+1.4",
+     "until": "L8",
+     "cls": "ok"
+    },
+    {
+     "type": "compare",
+     "y": 520,
+     "left": {
+      "title": "Cheek side",
+      "ok": true
+     },
+     "right": {
+      "title": "Tongue side",
+      "ok": true
+     },
+     "at": "L7+3.0",
+     "until": "L8"
+    },
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 4,
+     "y": 130,
+     "at": "L8"
+    },
+    {
+     "type": "label",
+     "text": "4 · Close, not grabbing",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L8+0.1",
+     "until": "L9"
+    },
+    {
+     "type": "magnifier",
+     "x": 780,
+     "y": 600,
+     "cx": 420,
+     "cy": 930,
+     "r": 180,
+     "zoom": 2.0,
+     "at": "L8+0.8",
+     "until": "L9"
+    },
+    {
+     "type": "ring",
+     "x": 690,
+     "y": 990,
+     "r": 120,
+     "color": "#16A34A",
+     "at": "L8+1.8",
+     "until": "L9"
+    },
+    {
+     "type": "label",
+     "text": "Gum & cheek stay free",
+     "x": 540,
+     "y": 1560,
+     "cls": "dark",
+     "at": "L8+2.8",
+     "until": "L9"
+    },
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 5,
+     "y": 130,
+     "at": "L9"
+    },
+    {
+     "type": "label",
+     "text": "5 · Level with the biting edge",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "size": 52,
+     "at": "L9+0.1"
+    },
+    {
+     "type": "arrow",
+     "x1": 120,
+     "y1": 930,
+     "x2": 960,
+     "y2": 930,
+     "curve": 0.0,
+     "color": "#FFD84D",
+     "at": "L9+0.9"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 540,
+     "y": 900,
+     "w": 500,
+     "h": 250,
+     "count": 12,
+     "at": "L9+2.0"
+    },
+    {
+     "type": "label",
+     "text": "Where the spray lands",
+     "x": 540,
+     "y": 1560,
+     "cls": "dark",
+     "at": "L9+3.0"
+    }
+   ]
+  },
+  "c": {
+   "image": "characters/out/yt-hv-molar-1144.jpg",
+   "move": "orbit",
+   "strength": 0.9,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 5,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "Lower back teeth",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "callout",
+     "text": "Cotton roll under the tip",
+     "x": 540,
+     "y": 1250,
+     "px": 540,
+     "py": 1560,
+     "at": "L10+1.0",
+     "cls": "ok"
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 860,
+     "y": 620,
+     "size": 130,
+     "at": "L10+2.4"
+    }
+   ]
+  },
+  "f": {
+   "image": "characters/out/yt-hv-pen-1133.jpg",
+   "move": "orbit",
+   "strength": 0.9,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 5,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "Front teeth: opposite side",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "compare",
+     "y": 520,
+     "left": {
+      "title": "Dentist: inside",
+      "ok": true
+     },
+     "right": {
+      "title": "You: outside",
+      "ok": true
+     },
+     "at": "L11+1.2"
+    },
+    {
+     "type": "arrow",
+     "x1": 860,
+     "y1": 1500,
+     "x2": 620,
+     "y2": 1100,
+     "curve": 0.25,
+     "color": "#FFD84D",
+     "at": "L11+2.6"
+    }
+   ]
+  },
+  "t": {
+   "image": "characters/out/yt-hv-tips-1177.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 6,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "6 · Know your two tools",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "ring",
+     "x": 390,
+     "y": 1080,
+     "r": 230,
+     "color": "#FFD84D",
+     "at": "L12+1.2"
+    },
+    {
+     "type": "callout",
+     "text": "Big tip: water, spray, debris",
+     "x": 400,
+     "y": 560,
+     "px": 390,
+     "py": 900,
+     "at": "L12+2.0",
+     "cls": "ok"
+    },
+    {
+     "type": "callout",
+     "text": "Saliva ejector",
+     "x": 760,
+     "y": 1650,
+     "px": 760,
+     "py": 1350,
+     "at": "L12+3.4",
+     "cls": "dark"
+    }
+   ]
+  },
+  "e": {
+   "image": "characters/out/yt-hv-ejector-1166.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "label",
+     "text": "Saliva ejector: saliva only",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "at": "L13+0.1",
+     "until": "L14"
+    },
+    {
+     "type": "callout",
+     "text": "Thin tube",
+     "x": 300,
+     "y": 1450,
+     "px": 450,
+     "py": 1050,
+     "at": "L13+0.8",
+     "until": "L14",
+     "cls": "dark"
+    },
+    {
+     "type": "ring",
+     "x": 600,
+     "y": 760,
+     "r": 170,
+     "color": "#FFD84D",
+     "at": "L13+2.0",
+     "until": "L14"
+    },
+    {
+     "type": "label",
+     "text": "Don't close lips around it",
+     "x": 540,
+     "y": 330,
+     "cls": "bad",
+     "at": "L14+0.1"
+    },
+    {
+     "type": "icon",
+     "name": "warning",
+     "x": 540,
+     "y": 640,
+     "size": 170,
+     "at": "L14+0.6"
+    },
+    {
+     "type": "arrow",
+     "x1": 200,
+     "y1": 1500,
+     "x2": 420,
+     "y2": 1050,
+     "curve": -0.3,
+     "color": "#FF5A5A",
+     "at": "L14+1.8"
+    },
+    {
+     "type": "label",
+     "text": "Backflow risk",
+     "x": 540,
+     "y": 1650,
+     "cls": "bad",
+     "at": "L14+2.6"
+    }
+   ]
+  },
+  "p": {
+   "image": "characters/out/yt-hv-team-1155.jpg",
+   "move": "orbit",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "label",
+     "text": "Quiet teamwork",
+     "x": 540,
+     "y": 330,
+     "cls": "dark",
+     "size": 58,
+     "at": "L15+0.1",
+     "until": "L16"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 540,
+     "y": 980,
+     "w": 600,
+     "h": 400,
+     "count": 12,
+     "at": "L15+0.6",
+     "until": "L16"
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 540,
+     "y": 620,
+     "size": 150,
+     "at": "L15+1.6",
+     "until": "L16"
+    },
+    {
+     "type": "compare",
+     "y": 420,
+     "left": {
+      "title": "Cotton rolls",
+      "ok": true
+     },
+     "right": {
+      "title": "Saliva ejector",
+      "ok": true
+     },
+     "at": "L16+0.2"
+    },
+    {
+     "type": "label",
+     "text": "Vote in the comments",
+     "x": 540,
+     "y": 820,
+     "cls": "blue",
+     "at": "L16+1.4"
+    }
+   ]
+  }
+ },
+ "end": {
+  "name": "Sepideh Shokouhi",
+  "tag": "Oral health, made simple",
+  "extra": "General education. Follow your clinic's protocol.",
+  "from_line": 17,
+  "bg": "#0E6E78"
+ }
+}
