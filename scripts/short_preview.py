@@ -22,6 +22,15 @@ sc = json.loads((folder / "short.json").read_text(encoding="utf-8"))
 if not (folder / "vo").exists():
     sp.clip = lambda f, i: np.zeros(int(sp.music.SR * max(2.0, len(sc["lines"][i]["text"]) / 13)))
 T = sp.timeline(sc, folder)
+# lint: the subtitle card sits at y 1440..1800; anything placed there is hidden behind it
+SUB = (1400, 1800)
+for sid, scn in sc["scenes"].items():
+    for e in scn.get("elements", []):
+        ys = [e[k] for k in ("y", "y1", "y2") if isinstance(e.get(k), (int, float))]
+        if e.get("type") == "checklist" and ys:
+            ys.append(ys[0] + 120 * len(e.get("items", [])))
+        if any(SUB[0] < v < SUB[1] for v in ys):
+            print(f"WARN hidden under subtitles: scene {sid} {e.get('type')} {e.get('text', '')} y={ys}", file=sys.stderr)
 pick = [int(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 else range(T["end_line"])
 frames = []
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
