@@ -173,5 +173,25 @@
   "name": "mahtab-listening",
   "ref": "mahtab",
   "pose": "listening attentively, head slightly tilted, one hand cupped near her ear, kind smile, no bag"
+ },
+ {
+  "name": "mahtab-relieved",
+  "ref": "mahtab",
+  "pose": "relieved and reassured, eyes softly closed, gentle smile, one hand resting on her chest, no bag"
+ },
+ {
+  "name": "ebrahim-listening",
+  "ref": "ebrahim",
+  "pose": "listening attentively, head slightly tilted, one hand cupped near his ear, kind smile, tablet under his other arm"
+ },
+ {
+  "name": "khonejan-laughing",
+  "ref": "khonejan",
+  "pose": "laughing happily, window-eyes curved in joyful arcs, door open in a wide smile, one gloved hand on its front, heart balloon"
+ },
+ {
+  "name": "mahtab-sleepy",
+  "ref": "mahtab",
+  "pose": "sleepy and tired, a small gentle yawn covered by one hand, half-closed eyes, no bag"
  }
 ]

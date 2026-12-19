@@ -1386,5 +1386,44 @@
    318
   ],
   "cut": "khonejan-waving-goodbye"
+ },
+ {
+  "id": "pose-ebrahim-phone",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, smiling and talking on a plain mobile phone held to his ear, tablet held at his side. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/ebrahim.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   150
+  ],
+  "cut": "ebrahim-phone"
+ },
+ {
+  "id": "pose-khonejan-pointing",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, pointing to the side with one gloved index finger as if presenting information, cheerful smile, heart balloon. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/khonejan.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   830
+  ],
+  "cut": "khonejan-pointing"
+ },
+ {
+  "id": "pose-mahtab-listening",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, listening attentively, head slightly tilted, one hand cupped near her ear, kind smile, no bag. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/mahtab.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   734
+  ],
+  "cut": "mahtab-listening"
  }
 ]
