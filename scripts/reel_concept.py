@@ -79,7 +79,7 @@ def beat_html(b: dict, imgs: dict, sizes: dict, anchors: dict) -> str:
         left, top = (W - w) / 2, 520
         im, h = img_box(imgs[b["image"]], 0, 0, w, sizes[b["image"]])
         inner += f'<div class="stage zoom" style="left:{left}px; top:{top}px; width:{w}px; height:{h:.1f}px; animation-delay:{s}s; animation-duration:{e - s}s;">{im}'
-        inner += drops(w, h, anchors[b["image"]], b["drops"], s, e) + "</div>"
+        inner += (drops(w, h, anchors[b["image"]], b["drops"], s, e) if b.get("drops") else "") + "</div>"
         inner += f'<p class="hook" style="{fade(s, e)}">{b["text"]}</p>'
     elif k == "focus":
         w = 560
@@ -103,7 +103,7 @@ def beat_html(b: dict, imgs: dict, sizes: dict, anchors: dict) -> str:
             col = OK if c["ok"] else BAD
             inner += (f'<div class="stage panel" style="left:{x}px; top:{tops}px; width:{w}px; height:{h:.1f}px;'
                       f' border-color:{col}; animation: up .5s ease {s + (0 if side == "right" else .25):.2f}s both;">{im}')
-            inner += drops(w, h, anchors[b["image"]], c["drops"], s, e) + "</div>"
+            inner += (drops(w, h, anchors[b["image"]], c["drops"], s, e) if c.get("drops") else "") + "</div>"
             inner += (f'<p class="plabel" style="left:{x}px; width:{w}px; top:{tops - 96}px; color:{col};'
                       f' animation: up .5s ease {s + (0 if side == "right" else .25):.2f}s both;">'
                       f'<b class="mark" style="background:{col}">{"✓" if c["ok"] else "✕"}</b>{c["label"]}</p>')

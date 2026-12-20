@@ -1,0 +1,19 @@
+{
+ "total": 36.0, "end_at": 32.5, "seed": 21,
+ "images": {"hero": "characters/out/concept-sonda-bag-hero-932.jpg", "rail": "characters/out/concept-sonda-bag-rail-572.jpg", "tap": "characters/out/concept-sonda-bag-tap-104.jpg"},
+ "anchors": {"hero": {"tip": [0.5, 0.3], "surface": 0.6}, "rail": {"tip": [0.5, 0.3], "surface": 0.6}, "tap": {"tip": [0.5, 0.3], "surface": 0.6}},
+ "beats": [
+  {"kind": "hero", "start": 0, "end": 3.4, "image": "hero", "text": "کیسهٔ سوند رو بالاتر از مثانه نگیرید!"},
+  {"kind": "focus", "start": 3.4, "end": 9.4, "image": "rail", "ring": [0.5, 0.62, 0.2], "label": "کیسه", "big": "پایین‌تر.",
+   "text": "ادرار با سراشیبی می‌ره توی کیسه. اگه کیسه بالا بیاد، ادرار برمی‌گرده و خطر عفونت بیشتر می‌شه."},
+  {"kind": "focus", "start": 9.4, "end": 15.4, "image": "tap", "ring": [0.54, 0.68, 0.13], "label": "دریچهٔ تخلیه", "big": "زمین؟ نه.",
+   "text": "کیسه روی زمین نباشه و نوک دریچه به ظرف و زمین نخوره؛ موقع خالی کردن، دست‌ها تمیز."},
+  {"kind": "focus", "start": 15.4, "end": 21.0, "image": "rail", "ring": [0.48, 0.27, 0.08], "label": "لوله", "big": "خم نشه.",
+   "text": "ادرار توی کیسه نمیاد؟ اول مسیر لوله رو ببینید؛ خم یا زیر بدن بیمار گیر نکرده باشه."},
+  {"kind": "checklist", "start": 21.0, "end": 29.5, "title": "به پزشک یا پرستار بگید اگه:", "step": 1.4,
+   "items": ["چند ساعت ادرار نیومد", "تب، لرز یا درد پایین شکم", "ادرار خونی، کدر یا بدبو شد"],
+   "alarm": "تب شدید، لرز و گیجی؟ همون لحظه ۱۱۵"},
+  {"kind": "takeaway", "start": 29.5, "end": 32.5, "text": "کیسه پایین‌تر، لوله صاف، دریچه تمیز."}
+ ],
+ "end": {"tag": "پرستار در منزل", "phone": "۰۹۱۹۰۴۲۳۴۰۰"}
+}
