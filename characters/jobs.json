@@ -1425,5 +1425,35 @@
    734
   ],
   "cut": "mahtab-listening"
+ },
+ {
+  "id": "concept-sonda-bag-hero",
+  "prompt": "Photorealistic studio product photo of a clear transparent medical urinary drainage bag with a graduated scale, half filled with pale yellow liquid, a long flexible clear tube attached at the top and a small white drain tap at the bottom corner, hanging upright from a white plastic hook, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   794,
+   932
+  ]
+ },
+ {
+  "id": "concept-sonda-bag-rail",
+  "prompt": "Photorealistic studio product photo of a clear medical urinary drainage bag with pale yellow liquid hanging by its white hook from a metal hospital bed side rail, the clear tube running upward out of the frame, the bag hanging well below the rail, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   636,
+   572
+  ]
+ },
+ {
+  "id": "concept-sonda-bag-tap",
+  "prompt": "Photorealistic studio product photo of close view of the bottom of a clear medical urinary drainage bag with pale yellow liquid and its white drain outlet tap with a short spout, held clear of the floor, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   104,
+   672
+  ]
  }
 ]
