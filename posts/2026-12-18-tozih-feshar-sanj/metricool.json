@@ -6,5 +6,7 @@
  "voice": "owner",
  "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/b4f113affc7e7ad368a21d5483e55359bbb058ad/posts/2026-12-18-tozih-feshar-sanj/reel.mp4",
  "review": "AI self-review, two passes (GP accuracy + patient safety/advertising); vo-check max cer 0.333 (line 12), all lines intelligible",
- "result": "pending"
+ "result": "PUBLISHED",
+ "instagram_url": "https://www.instagram.com/reel/DhF-OtLhwYA/",
+ "checked_at": "2026-12-20T20:58:00+03:30"
 }

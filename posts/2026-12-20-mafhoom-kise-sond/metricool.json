@@ -1,4 +1,19 @@
-{"post_id": 476677319, "uuid": "5610308272391605285", "scheduled_for": "2026-12-20T18:00:00+03:30", "format": "concept", "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/af8794086fd88c4aed1e9ee556bcddd3913aaf25/posts/2026-12-20-mafhoom-kise-sond/reel.mp4", "episode": 4,
+{
+ "post_id": 476677319,
+ "uuid": "5610308272391605285",
+ "scheduled_for": "2026-12-20T18:00:00+03:30",
+ "format": "concept",
+ "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/af8794086fd88c4aed1e9ee556bcddd3913aaf25/posts/2026-12-20-mafhoom-kise-sond/reel.mp4",
+ "episode": 4,
  "experiment": "variable: device/service (urinary catheter drainage bag, 36 s, no drip animation) with serum structure kept; hypothesis: precise do-not hook on a new home-care device keeps serum-level 3s hold and saves",
- "review": {"hookscore": "78.6 STRONG (Negative Command)", "caption_lint": "READY", "human_score": 64.5, "medical_review": "passed", "images_or_frames": "3 accepted, 3 rejected; frames checked on contact sheet, title wrap and ring fixed in 1 re-render"},
- "result": "pending"}
+ "review": {
+  "hookscore": "78.6 STRONG (Negative Command)",
+  "caption_lint": "READY",
+  "human_score": 64.5,
+  "medical_review": "passed",
+  "images_or_frames": "3 accepted, 3 rejected; frames checked on contact sheet, title wrap and ring fixed in 1 re-render"
+ },
+ "result": "PUBLISHED",
+ "instagram_url": "https://www.instagram.com/reel/DhLH1JZxRVo/",
+ "checked_at": "2026-12-20T20:58:00+03:30"
+}
