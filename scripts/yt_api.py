@@ -3,6 +3,7 @@ the YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN secrets; never prints the
 
     python scripts/yt_api.py fetch       # new comments -> youtube/comments/inbox.json
     python scripts/yt_api.py reply       # youtube/comments/outbox.json -> posted replies, logged
+    python scripts/yt_api.py stats       # views/likes/comments of the latest 50 uploads -> youtube/comments/stats.json (+ history)
     python scripts/yt_api.py playlists   # make sure «Shorts فارسی» / «English Shorts» exist, file our Shorts into them
 
 Quota (10,000 units/day free): list = 1 unit, reply / playlist insert = 50 units.
@@ -172,5 +173,27 @@ def playlists():
     print(f"playlists ok; added {added}")
 
 
+def stats():
+    """Exact public counters for the last 50 uploads (2 units). Appends a dated
+    snapshot to stats-history.json so later runs can read views at fixed ages."""
+    _, _, uploads = my_channel()
+    res = call("GET", "playlistItems", {"part": "contentDetails", "playlistId": uploads, "maxResults": 50})
+    ids = [i["contentDetails"]["videoId"] for i in res.get("items", [])]
+    now = dt.datetime.now(dt.timezone.utc)
+    rows = []
+    for k in range(0, len(ids), 50):
+        for v in call("GET", "videos", {"part": "snippet,statistics,contentDetails", "id": ",".join(ids[k:k + 50])}).get("items", []):
+            pub = dt.datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
+            st = v.get("statistics", {})
+            rows.append({"id": v["id"], "title": v["snippet"]["title"], "publishedAt": v["snippet"]["publishedAt"],
+                         "age_h": round((now - pub).total_seconds() / 3600, 1), "duration": v["contentDetails"].get("duration"),
+                         "views": int(st.get("viewCount", 0)), "likes": int(st.get("likeCount", 0)), "comments": int(st.get("commentCount", 0))})
+    save(C / "stats.json", {"fetched_at": now.isoformat(timespec="seconds"), "videos": rows})
+    hist = load(C / "stats-history.json", [])
+    hist.append({"at": now.isoformat(timespec="seconds"), "v": {r["id"]: [r["age_h"], r["views"], r["likes"], r["comments"]] for r in rows}})
+    save(C / "stats-history.json", hist[-400:])
+    print(f"stats ok; {len(rows)} videos")
+
+
 if __name__ == "__main__":
-    {"fetch": fetch, "reply": reply, "playlists": playlists}[sys.argv[1]]()
+    {"fetch": fetch, "reply": reply, "playlists": playlists, "stats": stats}[sys.argv[1]]()

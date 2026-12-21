@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "fetch, reply, playlists (comma separated)"
+        description: "fetch, reply, playlists, stats (comma separated)"
         default: fetch
 permissions:
   contents: write
