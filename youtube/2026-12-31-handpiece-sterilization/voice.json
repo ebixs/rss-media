@@ -1,0 +1,20 @@
+{
+ "voice": "edge:en-US-AvaMultilingualNeural",
+ "rate": "+0%",
+ "fallback": "edge:en-US-AvaNeural",
+ "lines": [
+  "Wiping a handpiece with disinfectant between patients? That's not enough. It has to be heat-sterilized.",
+  "Here's dental handpiece sterilization, the way the CDC lays it out. Six steps.",
+  "Step one. Before you take it off the hose, run it for twenty to thirty seconds. That flushes water and air through the lines.",
+  "Step two. Take out the bur, then disconnect the handpiece.",
+  "Step three. Clean the outside, so no blood or debris is left on it. Don't soak it, and don't put it in the ultrasonic, unless the maker's instructions say you can.",
+  "Step four. Lubricate it, if the instructions call for it. Some handpieces are lube-free. Then run it briefly, so extra oil comes out, not inside the pouch.",
+  "Step five. Seal it in a sterilization pouch, and run it through the steam autoclave, at the temperature the maker allows.",
+  "Step six. Let it dry completely, and keep it sealed in the pouch until it's used for the next patient.",
+  "And here's the rule behind all of it: the CDC says no surface disinfectant, and no liquid chemical sterilant, for handpieces.",
+  "Same idea for other removable parts that go in the mouth, like ultrasonic scaler tips. Heat-sterilize them, too.",
+  "The manufacturer's instructions always win. Every model's a little different.",
+  "Next up: how to load an autoclave the right way, or how to check that sterilization actually worked? Tell me in the comments.",
+  "Sepideh Shokouhi. Oral health, made simple."
+ ]
+}

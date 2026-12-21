@@ -1455,5 +1455,87 @@
    104,
    672
   ]
+ },
+ {
+  "id": "yt-hp-hook",
+  "prompt": "Close-up of a hand in a blue nitrile glove wiping a slim silver dental drill handpiece, a thin pen-shaped metal tool with a small angled head at one end, with a white disinfectant wipe over a clinic counter. Photorealistic, natural soft light, realistic colors, shallow depth of field, clean modern dental clinic, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1501
+  ]
+ },
+ {
+  "id": "yt-hp-flush",
+  "prompt": "A slim silver dental drill handpiece, a thin pen-shaped metal tool with a small angled head, still attached to its grey coiled hose on a dental chair unit, a fine mist of water spraying from the small head into a white suction tube. Photorealistic, natural soft light, realistic colors, shallow depth of field, clean modern dental clinic, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1512
+  ]
+ },
+ {
+  "id": "yt-hp-bur",
+  "prompt": "Macro of gloved fingers pulling a tiny thin metal drill bit out of the small angled head of a slim silver dental handpiece, over a blue paper tray cover. Photorealistic, natural soft light, realistic colors, shallow depth of field, clean modern dental clinic, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1523
+  ]
+ },
+ {
+  "id": "yt-hp-clean",
+  "prompt": "A slim silver dental drill handpiece being brushed with a small soft nylon brush by a hand in a blue nitrile glove, beside a stainless steel sink, no water bowl, no soaking. Photorealistic, natural soft light, realistic colors, shallow depth of field, clean modern dental clinic, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1534
+  ]
+ },
+ {
+  "id": "yt-hp-oil",
+  "prompt": "A hand in a blue nitrile glove holding a small white aerosol can with a thin nozzle pressed into the back end of a slim silver dental drill handpiece, a folded white paper towel underneath catching a drop of oil. Photorealistic, natural soft light, realistic colors, shallow depth of field, clean modern dental clinic, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1545
+  ]
+ },
+ {
+  "id": "yt-hp-pouch",
+  "prompt": "A slim silver dental drill handpiece sealed inside a clear and blue paper sterilization pouch with a colour-change indicator strip, lying flat on a white clinic counter. Photorealistic, natural soft light, realistic colors, shallow depth of field, clean modern dental clinic, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1556
+  ]
+ },
+ {
+  "id": "yt-hp-autoclave",
+  "prompt": "A compact stainless steel benchtop steam autoclave with its round door open, trays inside holding several sealed clear and blue sterilization pouches with slim silver dental handpieces, in a bright clean sterilization room. Photorealistic, natural soft light, realistic colors, shallow depth of field, clean modern dental clinic, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1567
+  ]
+ },
+ {
+  "id": "yt-hp-drawer",
+  "prompt": "An open white clinic drawer neatly holding several sealed clear and blue sterilization pouches, each with a slim silver dental handpiece inside, ready for the next patient. Photorealistic, natural soft light, realistic colors, shallow depth of field, clean modern dental clinic, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1578
+  ]
+ },
+ {
+  "id": "yt-cut-handpiece",
+  "prompt": "Photorealistic studio product photo of one single slim silver dental drill handpiece, a thin pen-shaped metal tool with a small angled head at one end, lying diagonally, isolated and centred on a plain light-grey background, soft even light. No text, no letters, no logos, no watermark.",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1599
+  ],
+  "cut": "yt-handpiece"
  }
 ]
