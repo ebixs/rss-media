@@ -1,0 +1,119 @@
+{
+ "method": "whisper",
+ "lines": [
+  {
+   "line": 0,
+   "start": 2.52,
+   "end": 8.8,
+   "heard": 0.8
+  },
+  {
+   "line": 1,
+   "start": 10.68,
+   "end": 16.86,
+   "heard": 0.97
+  },
+  {
+   "line": 2,
+   "start": 19.58,
+   "end": 25.84,
+   "heard": 0.88
+  },
+  {
+   "line": 3,
+   "start": 27.28,
+   "end": 33.18,
+   "heard": 0.73
+  },
+  {
+   "line": 4,
+   "start": 34.08,
+   "end": 40.06,
+   "heard": 0.91
+  },
+  {
+   "line": 5,
+   "start": 41.06,
+   "end": 47.1,
+   "heard": 0.94
+  },
+  {
+   "line": 6,
+   "start": 49.06,
+   "end": 54.68,
+   "heard": 0.91
+  },
+  {
+   "line": 7,
+   "start": 56.34,
+   "end": 60.26,
+   "heard": 0.94
+  },
+  {
+   "line": 8,
+   "start": 62.52,
+   "end": 71.0,
+   "heard": 0.93
+  },
+  {
+   "line": 9,
+   "start": 72.22,
+   "end": 80.88,
+   "heard": 0.92
+  },
+  {
+   "line": 10,
+   "start": 83.22,
+   "end": 87.2,
+   "heard": 0.99
+  },
+  {
+   "line": 11,
+   "start": 89.24,
+   "end": 97.74,
+   "heard": 0.97
+  },
+  {
+   "line": 12,
+   "start": 98.48,
+   "end": 107.74,
+   "heard": 0.83
+  },
+  {
+   "line": 13,
+   "start": 109.08,
+   "end": 117.62,
+   "heard": 0.93
+  },
+  {
+   "line": 14,
+   "start": 124.32,
+   "end": 131.6,
+   "heard": 0.64
+  },
+  {
+   "line": 15,
+   "start": 138.04,
+   "end": 146.28,
+   "heard": 0.9
+  },
+  {
+   "line": 16,
+   "start": 150.58,
+   "end": 155.86,
+   "heard": 0.74
+  },
+  {
+   "line": 17,
+   "start": 157.94,
+   "end": 167.56,
+   "heard": 0.91
+  },
+  {
+   "line": 18,
+   "start": 169.64,
+   "end": 173.9,
+   "heard": 0.96
+  }
+ ]
+}
