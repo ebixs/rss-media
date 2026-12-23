@@ -1537,5 +1537,35 @@
    1599
   ],
   "cut": "yt-handpiece"
+ },
+ {
+  "id": "concept-cover-bandage",
+  "prompt": "Photorealistic studio product photo of one single beige adhesive bandage strip, flat, with a white absorbent pad in the centre and two small tabs on the ends, lying slightly diagonally, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   5872,
+   240
+  ]
+ },
+ {
+  "id": "concept-cover-pad",
+  "prompt": "Photorealistic studio product photo of one square white sterile non-stick wound dressing pad with a thin soft border of adhesive film around a white absorbent centre, lying flat, and one transparent film dressing square beside it, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   6196,
+   951
+  ]
+ },
+ {
+  "id": "concept-cover-gauze",
+  "prompt": "Photorealistic studio product photo of a neat stack of white folded sterile gauze squares, a few corners fanned out, with a small white roll of medical tape beside the stack, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   9209,
+   7566
+  ]
  }
 ]
