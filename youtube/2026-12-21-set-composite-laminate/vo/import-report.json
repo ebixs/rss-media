@@ -87,9 +87,10 @@
   },
   {
    "line": 14,
-   "start": 124.32,
+   "start": 118.86,
    "end": 131.6,
-   "heard": 0.64
+   "heard": 0.64,
+   "note": "manual: first half (118.9-122.6) was left out by the matcher"
   },
   {
    "line": 15,
