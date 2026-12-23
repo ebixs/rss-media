@@ -1,4 +1,19 @@
-{"post_id": "481822491", "uuid": "6510484532516638471", "scheduled_for": "2026-12-23T18:00:00+03:30", "format": "concept", "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/6958e71981d253ef0c161934559256107f689efd/posts/2026-12-23-mafhoom-zakhm-poshesh/reel.mp4", "episode": 5,
+{
+ "post_id": "481822491",
+ "uuid": "6510484532516638471",
+ "scheduled_for": "2026-12-23T18:00:00+03:30",
+ "format": "concept",
+ "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/6958e71981d253ef0c161934559256107f689efd/posts/2026-12-23-mafhoom-zakhm-poshesh/reel.mp4",
+ "episode": 5,
  "experiment": "myth-busting do-not hook on bare household dressing objects, no drip motion, 34 s; hypothesis: keeps the 3-second hold and raises shares",
- "review": {"hookscore": 81.4, "caption_lint": "READY", "human_score": 70.5, "medical_review": "passed", "images_or_frames": "3 images accepted, 0 rejected; 7 frames checked on one contact sheet"},
- "result": "pending"}
+ "review": {
+  "hookscore": 81.4,
+  "caption_lint": "READY",
+  "human_score": 70.5,
+  "medical_review": "passed",
+  "images_or_frames": "3 images accepted, 0 rejected; 7 frames checked on one contact sheet"
+ },
+ "result": "PUBLISHED",
+ "instagram_url": "https://www.instagram.com/reel/DhS2OWDpYnw/",
+ "checked_at": "2026-12-23T20:57:44+03:30"
+}
