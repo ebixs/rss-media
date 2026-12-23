@@ -1,0 +1,19 @@
+{
+ "total": 34.0, "end_at": 30.5, "seed": 23,
+ "images": {"hero": "characters/out/concept-cover-bandage-5872.jpg", "pad": "characters/out/concept-cover-pad-6196.jpg", "gauze": "characters/out/concept-cover-gauze-7566.jpg"},
+ "anchors": {},
+ "beats": [
+  {"kind": "hero", "start": 0, "end": 3.4, "image": "hero", "text": "زخم رو باز نذارید تا خشک بشه!"},
+  {"kind": "focus", "start": 3.4, "end": 9.6, "image": "pad", "ring": [0.28, 0.46, 0.2], "label": "پد نچسب", "big": "هوا؟ نه.",
+   "text": "زخم برای خوب شدن هوا لازم نداره. زخم کوچیکِ تمیز و پوشیده معمولاً راحت‌تر جوش می‌خوره."},
+  {"kind": "focus", "start": 9.6, "end": 15.8, "image": "gauze", "ring": [0.47, 0.37, 0.22], "label": "گاز تمیز", "big": "نچسب.",
+   "text": "پانسمانی بذارید که به زخم نچسبه؛ پانسمان چسبیده موقع کندن، بافت تازه رو هم می‌کَنه."},
+  {"kind": "focus", "start": 15.8, "end": 22.0, "image": "hero", "ring": [0.5, 0.46, 0.14], "label": "پد وسط", "big": "خیس شد؟",
+   "text": "خیس، کثیف یا شل شد، همون روز عوضش کنید؛ قبلش دست‌ها رو بشورید."},
+  {"kind": "checklist", "start": 22.0, "end": 30.5, "title": "به پرستار یا پزشک بگید اگه:", "step": 1.4,
+   "items": ["دور زخم قرمزتر یا گرم‌تر شد", "چرک یا بوی بد داشت", "تب کردید"],
+   "alarm": "خونریزی با ۱۰ دقیقه فشار بند نیومد؟ فوراً ۱۱۵"},
+  {"kind": "takeaway", "start": 30.5, "end": 34.0, "text": "زخم رو تمیز بپوشونید، رها نکنید."}
+ ],
+ "end": {"tag": "پرستار در منزل", "phone": "۰۹۱۹۰۴۲۳۴۰۰"}
+}
