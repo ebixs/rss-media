@@ -46,12 +46,12 @@
   {
    "line": 7,
    "start": 32.8,
-   "end": 38.18,
+   "end": 36.65,
    "heard": 0.72
   },
   {
    "line": 8,
-   "start": 38.94,
+   "start": 37.19,
    "end": 40.24,
    "heard": 0.7
   },
@@ -82,12 +82,12 @@
   {
    "line": 13,
    "start": 58.42,
-   "end": 63.44,
+   "end": 62.03,
    "heard": 0.75
   },
   {
    "line": 14,
-   "start": 64.16,
+   "start": 62.53,
    "end": 68.04,
    "heard": 0.5
   },
@@ -97,5 +97,6 @@
    "end": 72.06,
    "heard": 0.93
   }
- ]
+ ],
+ "note": "lines 7/8 and 13/14 re-split by hand: the owner ran the start of the next line into the previous one"
 }
