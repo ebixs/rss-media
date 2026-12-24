@@ -54,6 +54,9 @@ Rules: no text in images; never a real patient; medical scenes stay safe (no nee
 - ebrahim-phone: smiling, talking on a mobile phone held to his ear, tablet in the other hand (call / booking scenes)
 - khonejan-pointing: pointing to the side with one glove, heart balloon in the other (presenting info; near-duplicate of khonejan-waving-goodbye in composition)
 - mahtab-listening: head tilted, one hand cupped at her ear, kind smile, no bag (listening scenes; hand is close to the hijab)
+- mahtab-relieved: eyes softly closed, gentle smile, hand on her chest, no bag (relief / reassurance lines)
+- ebrahim-listening: head tilted, hand cupped at his ear, kind smile, tablet under the other arm (listening scenes)
+- khonejan-laughing: eyes as joyful arcs, door open in a wide laugh, glove on its front, heart balloon (laughing / joke reactions; the window-eyes become arcs)
 
 Older versions of replaced cut-outs live in characters/cut/archive (not used by the reels).
 Quality notes per run: characters/quality-log.md.
