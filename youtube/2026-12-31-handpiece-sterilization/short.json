@@ -1,0 +1,788 @@
+{
+ "lang": "en",
+ "seed": 61,
+ "lead": 0.4,
+ "gap": 0.35,
+ "end_secs": 4.0,
+ "prefer": [
+  "marimba",
+  "lofi",
+  "guitar"
+ ],
+ "lines": [
+  {
+   "text": "Wiping a handpiece with disinfectant between patients? That's not enough. It has to be heat-sterilized.",
+   "scene": "h",
+   "hook": true
+  },
+  {
+   "text": "Here's dental handpiece sterilization, the way the CDC lays it out. Six steps.",
+   "scene": "h"
+  },
+  {
+   "text": "Step one. Before you take it off the hose, run it for twenty to thirty seconds. That flushes water and air through the lines.",
+   "scene": "s1"
+  },
+  {
+   "text": "Step two. Take out the bur, then disconnect the handpiece.",
+   "scene": "s2"
+  },
+  {
+   "text": "Step three. Clean the outside, so no blood or debris is left on it. Don't soak it, and don't put it in the ultrasonic, unless the maker's instructions say you can.",
+   "scene": "s3"
+  },
+  {
+   "text": "Step four. Lubricate it, if the instructions call for it. Some handpieces are lube-free. Then run it briefly, so extra oil comes out, not inside the pouch.",
+   "scene": "s4"
+  },
+  {
+   "text": "Step five. Seal it in a sterilization pouch, and run it through the steam autoclave, at the temperature the maker allows.",
+   "scene": "s5"
+  },
+  {
+   "text": "Step six. Let it dry completely, and keep it sealed in the pouch until it's used for the next patient.",
+   "scene": "s6"
+  },
+  {
+   "text": "And here's the rule behind all of it: the CDC says no surface disinfectant, and no liquid chemical sterilant, for handpieces.",
+   "scene": "rule"
+  },
+  {
+   "text": "Same idea for other removable parts that go in the mouth, like ultrasonic scaler tips. Heat-sterilize them, too.",
+   "scene": "tips"
+  },
+  {
+   "text": "The manufacturer's instructions always win. Every model's a little different.",
+   "scene": "maker"
+  },
+  {
+   "text": "Next up: how to load an autoclave the right way, or how to check that sterilization actually worked? Tell me in the comments.",
+   "scene": "maker"
+  },
+  {
+   "text": "Sepideh Shokouhi. Oral health, made simple.",
+   "scene": "end"
+  }
+ ],
+ "scenes": {
+  "h": {
+   "image": "characters/out/yt-hp-hook-1501.jpg",
+   "move": "push",
+   "strength": 1.1,
+   "elements": [
+    {
+     "type": "sweep",
+     "at": "S+0.1",
+     "dur": 1.2
+    },
+    {
+     "type": "title",
+     "text": "Just wipe it?",
+     "y": 230,
+     "size": 96,
+     "at": "S+0.1",
+     "until": "L1"
+    },
+    {
+     "type": "callout",
+     "text": "Disinfectant wipe",
+     "x": 300,
+     "y": 480,
+     "px": 440,
+     "py": 740,
+     "at": "L0+0.9",
+     "until": "L1"
+    },
+    {
+     "type": "ring",
+     "x": 450,
+     "y": 760,
+     "r": 150,
+     "color": "#FF5A5A",
+     "at": "L0+1.4",
+     "until": "L1"
+    },
+    {
+     "type": "stamp",
+     "text": "NOT ENOUGH",
+     "x": 560,
+     "y": 1080,
+     "rot": -10,
+     "size": 100,
+     "at": "L0+2.6",
+     "until": "L1"
+    },
+    {
+     "type": "particles",
+     "kind": "steam",
+     "motion": "rise",
+     "x": 540,
+     "y": 1200,
+     "w": 700,
+     "h": 260,
+     "count": 12,
+     "at": "L0+4.2",
+     "until": "L1+0.5"
+    },
+    {
+     "type": "label",
+     "text": "It must be heat-sterilized",
+     "x": 540,
+     "y": 1290,
+     "cls": "ok",
+     "at": "L0+4.4",
+     "until": "L1"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 6,
+     "suffix": " steps",
+     "x": 540,
+     "y": 300,
+     "size": 150,
+     "color": "#FFD84D",
+     "at": "L1+0.1",
+     "dur": 1.0
+    },
+    {
+     "type": "label",
+     "text": "Dental handpiece sterilization",
+     "x": 540,
+     "y": 520,
+     "cls": "blue",
+     "at": "L1+0.7"
+    },
+    {
+     "type": "cutout",
+     "image": "characters/cut/yt-handpiece.png",
+     "w": 560,
+     "path": [
+      [
+       1400,
+       1150,
+       -35
+      ],
+      [
+       640,
+       1150,
+       -28
+      ],
+      [
+       600,
+       1140,
+       -30
+      ]
+     ],
+     "dur": 1.5,
+     "at": "L1+1.2",
+     "dim": 0.35
+    },
+    {
+     "type": "label",
+     "text": "Source: CDC dental guidelines",
+     "x": 540,
+     "y": 680,
+     "cls": "dark",
+     "at": "L1+2.4"
+    }
+   ]
+  },
+  "s1": {
+   "image": "characters/out/yt-hp-flush-1512.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 1,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "1 · Flush it, still on the hose",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "size": 50,
+     "at": "S+0.2"
+    },
+    {
+     "type": "ring",
+     "x": 630,
+     "y": 630,
+     "r": 110,
+     "color": "#FFD84D",
+     "at": "L2+0.8"
+    },
+    {
+     "type": "timer",
+     "x": 820,
+     "y": 1080,
+     "r": 140,
+     "to": 30,
+     "suffix": "s",
+     "dur": 4.0,
+     "at": "L2+2.2"
+    },
+    {
+     "type": "callout",
+     "text": "Still connected",
+     "x": 250,
+     "y": 1220,
+     "px": 420,
+     "py": 1050,
+     "at": "L2+1.4"
+    },
+    {
+     "type": "particles",
+     "kind": "bubble",
+     "motion": "drift",
+     "x": 560,
+     "y": 600,
+     "w": 360,
+     "h": 280,
+     "count": 14,
+     "at": "L2+4.5"
+    },
+    {
+     "type": "label",
+     "text": "Water + air through the lines",
+     "x": 540,
+     "y": 470,
+     "cls": "dark",
+     "at": "L2+5.2"
+    }
+   ]
+  },
+  "s2": {
+   "image": "characters/out/yt-hp-bur-1523.jpg",
+   "move": "pull",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 2,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "2 · Bur out, then disconnect",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "size": 50,
+     "at": "S+0.2"
+    },
+    {
+     "type": "callout",
+     "text": "Bur",
+     "x": 200,
+     "y": 720,
+     "px": 370,
+     "py": 1060,
+     "at": "L3+0.6"
+    },
+    {
+     "type": "label",
+     "text": "Then unplug the handpiece",
+     "x": 540,
+     "y": 470,
+     "cls": "dark",
+     "at": "L3+2.4"
+    },
+    {
+     "type": "ring",
+     "x": 360,
+     "y": 1070,
+     "r": 80,
+     "color": "#FFD84D",
+     "at": "L3+1.0"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 420,
+     "y": 980,
+     "w": 300,
+     "h": 300,
+     "count": 8,
+     "at": "L3+1.2"
+    }
+   ]
+  },
+  "s3": {
+   "image": "characters/out/yt-hp-clean-1534.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 3,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "3 · Clean the outside",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "size": 52,
+     "at": "S+0.2"
+    },
+    {
+     "type": "ring",
+     "x": 330,
+     "y": 1240,
+     "r": 95,
+     "color": "#FFD84D",
+     "at": "L4+0.8",
+     "until": "L4+4.2"
+    },
+    {
+     "type": "callout",
+     "text": "No blood, no debris",
+     "x": 760,
+     "y": 560,
+     "px": 560,
+     "py": 880,
+     "at": "L4+1.4",
+     "until": "L4+4.2"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 520,
+     "y": 920,
+     "w": 420,
+     "h": 420,
+     "count": 12,
+     "at": "L4+2.0",
+     "until": "L4+4.2"
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "No soaking",
+      "ok": false
+     },
+     "right": {
+      "title": "No ultrasonic",
+      "ok": false
+     },
+     "y": 620,
+     "at": "L4+4.4"
+    },
+    {
+     "type": "label",
+     "text": "…unless the maker's instructions allow it",
+     "x": 540,
+     "y": 1060,
+     "cls": "dark",
+     "size": 38,
+     "at": "L4+6.2"
+    }
+   ]
+  },
+  "s4": {
+   "image": "characters/out/yt-hp-oil-1545.jpg",
+   "move": "orbit",
+   "strength": 0.9,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 4,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "4 · Lubricate, if required",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "size": 52,
+     "at": "S+0.2"
+    },
+    {
+     "type": "ring",
+     "x": 600,
+     "y": 850,
+     "r": 100,
+     "color": "#FFD84D",
+     "at": "L5+0.8"
+    },
+    {
+     "type": "callout",
+     "text": "Into the back end",
+     "x": 250,
+     "y": 600,
+     "px": 580,
+     "py": 850,
+     "at": "L5+1.2"
+    },
+    {
+     "type": "label",
+     "text": "Some are lube-free",
+     "x": 540,
+     "y": 470,
+     "cls": "dark",
+     "at": "L5+2.8"
+    },
+    {
+     "type": "arrow",
+     "x1": 470,
+     "y1": 1020,
+     "x2": 300,
+     "y2": 1300,
+     "curve": -0.2,
+     "color": "#FFD84D",
+     "at": "L5+5.0"
+    },
+    {
+     "type": "label",
+     "text": "Run it: extra oil out",
+     "x": 700,
+     "y": 1250,
+     "cls": "ok",
+     "at": "L5+5.4"
+    }
+   ]
+  },
+  "s5": {
+   "image": "characters/out/yt-hp-autoclave-1567.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 5,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "5 · Pouch + steam autoclave",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "size": 52,
+     "at": "S+0.2"
+    },
+    {
+     "type": "callout",
+     "text": "Sealed pouch",
+     "x": 820,
+     "y": 660,
+     "px": 600,
+     "py": 930,
+     "at": "L6+1.0"
+    },
+    {
+     "type": "cutout",
+     "image": "characters/cut/yt-handpiece.png",
+     "w": 380,
+     "path": [
+      [
+       -200,
+       1250,
+       -20
+      ],
+      [
+       300,
+       1250,
+       -10
+      ],
+      [
+       330,
+       1240,
+       -12
+      ]
+     ],
+     "dur": 1.3,
+     "at": "L6+0.6"
+    },
+    {
+     "type": "particles",
+     "kind": "steam",
+     "motion": "rise",
+     "x": 540,
+     "y": 900,
+     "w": 600,
+     "h": 420,
+     "count": 16,
+     "at": "L6+2.6"
+    },
+    {
+     "type": "sweep",
+     "at": "L6+2.8",
+     "dur": 1.1
+    },
+    {
+     "type": "label",
+     "text": "Temperature: as the maker allows",
+     "x": 540,
+     "y": 470,
+     "cls": "dark",
+     "size": 40,
+     "at": "L6+3.6"
+    }
+   ]
+  },
+  "s6": {
+   "image": "characters/out/yt-hp-pouch-1556.jpg",
+   "move": "pull",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 6,
+     "cur": 6,
+     "y": 130,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "6 · Dry, then keep it sealed",
+     "x": 540,
+     "y": 330,
+     "cls": "blue",
+     "size": 50,
+     "at": "S+0.2"
+    },
+    {
+     "type": "icon",
+     "name": "drop",
+     "x": 200,
+     "y": 620,
+     "size": 120,
+     "at": "L7+0.8"
+    },
+    {
+     "type": "icon",
+     "name": "cross",
+     "x": 270,
+     "y": 690,
+     "size": 80,
+     "at": "L7+1.4"
+    },
+    {
+     "type": "ring",
+     "x": 440,
+     "y": 1080,
+     "r": 210,
+     "color": "#FFD84D",
+     "at": "L7+2.0"
+    },
+    {
+     "type": "callout",
+     "text": "Sealed until next patient",
+     "x": 700,
+     "y": 560,
+     "px": 560,
+     "py": 960,
+     "at": "L7+2.8"
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 870,
+     "y": 1280,
+     "size": 120,
+     "at": "L7+3.8"
+    }
+   ]
+  },
+  "rule": {
+   "image": "characters/out/yt-hp-hook-1501.jpg",
+   "move": "orbit",
+   "strength": 0.9,
+   "elements": [
+    {
+     "type": "label",
+     "text": "The CDC rule",
+     "x": 540,
+     "y": 300,
+     "cls": "blue",
+     "size": 56,
+     "at": "S+0.1"
+    },
+    {
+     "type": "ring",
+     "x": 450,
+     "y": 760,
+     "r": 150,
+     "color": "#FF5A5A",
+     "at": "L8+0.8"
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "Wipe or liquid sterilant",
+      "ok": false
+     },
+     "right": {
+      "title": "Heat sterilize",
+      "ok": true
+     },
+     "y": 920,
+     "at": "L8+1.8"
+    },
+    {
+     "type": "stamp",
+     "text": "NEVER",
+     "x": 330,
+     "y": 470,
+     "rot": -14,
+     "size": 84,
+     "at": "L8+3.2"
+    },
+    {
+     "type": "particles",
+     "kind": "steam",
+     "motion": "rise",
+     "x": 800,
+     "y": 1100,
+     "w": 300,
+     "h": 260,
+     "count": 8,
+     "at": "L8+4.0"
+    }
+   ]
+  },
+  "tips": {
+   "image": "characters/out/yt-hp-autoclave-1567.jpg",
+   "move": "pull",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "label",
+     "text": "Same for removable parts",
+     "x": 540,
+     "y": 300,
+     "cls": "blue",
+     "size": 52,
+     "at": "S+0.1"
+    },
+    {
+     "type": "checklist",
+     "items": [
+      "Handpieces",
+      "Ultrasonic scaler tips",
+      "Other removable parts"
+     ],
+     "y": 470,
+     "at": "L9+0.8"
+    },
+    {
+     "type": "particles",
+     "kind": "steam",
+     "motion": "rise",
+     "x": 540,
+     "y": 1000,
+     "w": 600,
+     "h": 360,
+     "count": 14,
+     "at": "L9+1.5"
+    },
+    {
+     "type": "sweep",
+     "at": "L9+2.5",
+     "dur": 1.1
+    }
+   ]
+  },
+  "maker": {
+   "image": "characters/out/yt-hp-drawer-1578.jpg",
+   "move": "push",
+   "strength": 1.0,
+   "elements": [
+    {
+     "type": "label",
+     "text": "Maker's instructions win",
+     "x": 540,
+     "y": 300,
+     "cls": "ok",
+     "size": 54,
+     "at": "S+0.1",
+     "until": "L11"
+    },
+    {
+     "type": "icon",
+     "name": "shield",
+     "x": 540,
+     "y": 560,
+     "size": 160,
+     "at": "L10+0.6",
+     "until": "L11"
+    },
+    {
+     "type": "ring",
+     "x": 540,
+     "y": 1100,
+     "r": 240,
+     "color": "#FFD84D",
+     "at": "L10+1.4",
+     "until": "L11"
+    },
+    {
+     "type": "label",
+     "text": "Every model is different",
+     "x": 540,
+     "y": 770,
+     "cls": "dark",
+     "at": "L10+2.2",
+     "until": "L11"
+    },
+    {
+     "type": "title",
+     "text": "Which one next?",
+     "y": 230,
+     "size": 90,
+     "at": "L11+0.1"
+    },
+    {
+     "type": "label",
+     "text": "1 · Loading an autoclave",
+     "x": 540,
+     "y": 560,
+     "cls": "blue",
+     "at": "L11+1.0"
+    },
+    {
+     "type": "label",
+     "text": "2 · Did sterilization work?",
+     "x": 540,
+     "y": 700,
+     "cls": "blue",
+     "at": "L11+3.0"
+    },
+    {
+     "type": "icon",
+     "name": "tooth",
+     "x": 540,
+     "y": 1000,
+     "size": 150,
+     "at": "L11+4.6"
+    }
+   ]
+  }
+ },
+ "end": {
+  "name": "Sepideh Shokouhi",
+  "tag": "Oral health, made simple",
+  "extra": "General education. Follow the manufacturer's instructions.",
+  "from_line": 12,
+  "bg": "#0E6E78"
+ }
+}

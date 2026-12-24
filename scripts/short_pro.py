@@ -15,7 +15,7 @@ subtitles, human or TTS narration, music and whooshes. 1080x1920, 30 fps.
 }
 Times: "L3" = line 3 starts, "L3+0.5", "S+1" = scene start + 1 s, "E-1" = scene end - 1 s, or seconds.
 Element types: title, label, callout, arrow, ring, magnifier, particles, counter, icon, checklist,
-compare, cutout, sweep, number, steps (step tracker: n, cur, y), dial (clock-face zones: x, y, r, zones, hi) (see ELEMENTS below). Coordinates are in the 1080x1920 frame.
+compare, cutout, sweep, number, stamp (slam-in rubber stamp: text, x, y, color, rot, size), timer (ring filling over dur while counting 1..to: x, y, r, to, suffix), steps (step tracker: n, cur, y), dial (clock-face zones: x, y, r, zones, hi) (see ELEMENTS below). Coordinates are in the 1080x1920 frame.
 """
 from __future__ import annotations
 
@@ -271,6 +271,21 @@ def el_html(e, T, sid, sc, folder, rng):
             parts.append(f'<path d="M{x} {y} L{sx:.0f} {sy:.0f} A{r + 4} {r + 4} 0 {1 if (t - f) > 6 else 0} 1 {ex:.0f} {ey:.0f} Z" fill="none" stroke="#FFD84D" stroke-width="12" '
                          f'stroke-linejoin="round" style="{an("fadein", .3, a + .6 + len(e["zones"]) * step)}" filter="url(#sh)"/>')
         return win(f'<svg class="full" viewBox="0 0 {W} {H}">{"".join(parts)}</svg>', a, b)
+    if k == "stamp":
+        # rubber stamp that slams onto the frame: text, x, y, color, rot, size
+        col, rot, size = e.get("color", "#DC2626"), e.get("rot", -12), e.get("size", 92)
+        return win(f'<div class="anchor" style="left:{x}px; top:{y}px;"><p class="stamp" style="--r:{rot}deg; color:{col}; border-color:{col}; font-size:{size}px; {an("stampin", .45, a, ease="cubic-bezier(.3,1.4,.5,1)")}">{e["text"]}</p></div>', a, b)
+    if k == "timer":
+        # ring that fills clockwise over "dur" seconds while a number counts up to "to": x, y, r, to, suffix, color
+        r, dur, col = e.get("r", 120), e.get("dur", 3.0), e.get("color", "#FFD84D")
+        c = 2 * math.pi * (r - 14)
+        to, suf = int(e.get("to", 30)), e.get("suffix", "s")
+        nums = "".join(f'<span class="tnum" style="{an("cnt", dur / to, a + (i - 1) * dur / to, fill="none")}">{fa_num(i, sc)}<small>{suf}</small></span>' for i in range(1, to + 1))
+        last = f'<span class="tnum" style="{an("fadein", .01, a + dur)}">{fa_num(to, sc)}<small>{suf}</small></span>'
+        return win(f'<div class="timer" style="left:{x-r}px; top:{y-r}px; width:{2*r}px; height:{2*r}px; {an("pop", .4, a - .3)}">'
+                   f'<svg viewBox="0 0 {2*r} {2*r}" width="{2*r}" height="{2*r}"><circle cx="{r}" cy="{r}" r="{r-14}" fill="rgba(8,18,28,.72)" stroke="rgba(255,255,255,.25)" stroke-width="16"/>'
+                   f'<circle cx="{r}" cy="{r}" r="{r-14}" fill="none" stroke="{col}" stroke-width="16" stroke-linecap="round" transform="rotate(-90 {r} {r})" stroke-dasharray="{c:.1f}" stroke-dashoffset="{c:.1f}" style="{an("draw", dur, a, ease="linear")}"/></svg>'
+                   f'<div class="tnums" style="font-size:{int(r*.62)}px">{nums}{last}</div></div>', a, b)
     if k == "number":
         return win(f'<div class="bignum" style="top:{y}px; color:{e.get("color", "#fff")}; {an("iconpop", .6, a)}">{e["text"]}</div>', a, b)
     raise ValueError(f"unknown element {k}")
@@ -335,6 +350,12 @@ section {{ opacity: 0; }}
 .cmp p {{ margin-top: 18px; line-height: 1.4; }}
 .cut {{ position: absolute; left: 0; top: 0; filter: drop-shadow(0 24px 30px rgba(0,0,0,.45)); }}
 .sweep {{ position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.28) 50%, transparent 60%) no-repeat; background-size: 300% 100%; }}
+.stamp {{ position: absolute; transform: translate(-50%,-50%) rotate(var(--r)); white-space: nowrap; font-weight: 900; letter-spacing: 3px; padding: 6px 28px; border: 10px solid; border-radius: 18px; background: rgba(255,255,255,.88); box-shadow: 0 10px 30px rgba(0,0,0,.35); }}
+.timer {{ position: absolute; }}
+.timer svg {{ position: absolute; inset: 0; }}
+.tnums {{ position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 900; }}
+.tnums span {{ grid-area: 1 / 1; opacity: 0; }}
+.tnums small {{ font-size: .45em; margin-left: 4px; }}
 .bignum {{ position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 260px; text-shadow: 0 10px 40px rgba(0,0,0,.5); }}
 .steps {{ position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 22px; }}
 .sd {{ position: relative; width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 46px;
@@ -373,6 +394,7 @@ section {{ opacity: 0; }}
 @keyframes slider {{ from {{ opacity: 0; transform: translateX(200px) rotate(6deg); }} to {{ opacity: 1; transform: none; }} }}
 @keyframes sweep {{ from {{ background-position: 100% 0; }} to {{ background-position: 0% 0; }} }}
 @keyframes sub {{ 0% {{ opacity: 0; transform: translateY(16px); }} 5% {{ opacity: 1; transform: none; }} 95% {{ opacity: 1; }} 100% {{ opacity: 0; }} }}
+@keyframes stampin {{ 0% {{ opacity: 0; transform: translate(-50%,-50%) rotate(var(--r)) scale(2.6); }} 100% {{ opacity: 1; transform: translate(-50%,-50%) rotate(var(--r)) scale(1); }} }}
 @keyframes prog {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
 @keyframes endc {{ 0% {{ opacity: 0; }} 8% {{ opacity: 1; }} 100% {{ opacity: 1; }} }}
 </style></head><body>
