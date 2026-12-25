@@ -1,0 +1,10 @@
+{
+ "post_id": 485221796,
+ "uuid": "5613936010301886332",
+ "scheduled_for": "2026-12-25T18:00:00+03:30",
+ "format": "explain",
+ "voice": "owner",
+ "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/ceecbc5b3cc720ff3bfef7efd1b68326dc394b78/posts/2026-12-25-tozih-pulse-oximeter/reel.mp4",
+ "review": "AI self-review, two passes (GP accuracy + patient safety/advertising); vo-check: line 14 cer 0.379 (digits '115' vs spoken words + 'یا' merged), intelligible; line 8 cer 0.289",
+ "result": "pending"
+}
