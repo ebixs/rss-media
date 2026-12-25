@@ -1,0 +1,42 @@
+name: QC (objective review)
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "path to the rendered mp4 (or empty)"
+        default: ""
+      voice:
+        description: "path to the voice track wav (or empty)"
+        default: ""
+      platform:
+        description: "instagram | youtube"
+        default: "instagram"
+      dnsmos:
+        description: "space-separated wav/mp4 files to score with DNSMOS only (optional)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy onnxruntime
+      - name: DNSMOS compare
+        if: inputs.dnsmos != ''
+        run: python scripts/qc_media.py --dnsmos ${{ inputs.dnsmos }} | tee qc-dnsmos.json
+      - name: Full check
+        if: inputs.video != ''
+        run: |
+          OUT="$(dirname '${{ inputs.video }}')/qc.json"
+          ARGS="--platform ${{ inputs.platform }} --out $OUT"
+          [ -n "${{ inputs.voice }}" ] && ARGS="$ARGS --voice ${{ inputs.voice }}"
+          python scripts/qc_media.py "${{ inputs.video }}" $ARGS || echo "QC FAIL (see qc.json)"
+          git config user.name "rss-media-bot"; git config user.email "rss-media-bot@users.noreply.github.com"
+          git add "$OUT"; git commit -m "QC: ${{ inputs.video }}" && git pull --rebase --quiet && git push || true

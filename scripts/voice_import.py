@@ -31,16 +31,22 @@ def norm(s):
     return re.sub(r"[^\w]", "", s.lower())
 
 
-def load_audio(src, dst):
+def load_audio(src, dst, enhanced=False):
     if src.startswith("http"):
         raw = dst.with_suffix(".src")
         urllib.request.urlretrieve(src, raw)
         src = str(raw)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-ar", str(SR),
-                    "-af", "highpass=f=70,afftdn=nf=-30,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=120,loudnorm=I=-16:TP=-1.5",
+                    # owner 2026-12-25: the old chain (denoise twice + hard compression + per-file
+                    # loudnorm) damaged the voice. Now: a light touch only; loudness is set once on
+                    # the final mix (audio_master.master). afftdn only for recordings not enhanced.
+                    "-af", ("highpass=f=70,acompressor=threshold=-24dB:ratio=1.8:attack=15:release=250:makeup=2"
+                            if enhanced else
+                            "highpass=f=70,afftdn=nf=-40:nr=8,acompressor=threshold=-24dB:ratio=1.8:attack=15:release=250:makeup=2"),
                     str(dst)], check=True)
     with wave.open(str(dst)) as w:
-        return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    return x / (np.abs(x).max() + 1e-9) * .7   # peak -3 dBFS; final loudness is set on the mix
 
 
 def write(p, x):
@@ -161,6 +167,46 @@ def plausible(segs, lines):
     return all(.5 <= d / (c / rate) <= 1.9 for d, c in zip(durs, chars))
 
 
+def natural_track(x, lines, vo, pre=.22, post=.4, max_gap=1.3, pause=.45):
+    """vo/voice.wav: the chosen takes joined in order with the speaker's own pauses and room tone.
+    Consecutive lines said without a long gap are kept as one continuous piece of audio, so no word
+    is cut at a line boundary. Retakes and long gaps are skipped (joined with a short room-tone
+    pause and 15 ms crossfades). vo/voice.json: each line's start/end inside voice.wav."""
+    hop = int(.05 * SR)
+    e = np.array([np.sqrt((x[i:i + hop] ** 2).mean()) for i in range(0, len(x) - hop, hop)])
+    q = int(np.argmin(np.convolve(e, np.ones(10), "valid")))            # quietest 0.5 s = room tone
+    room = x[q * hop:q * hop + int(.5 * SR)].copy()
+    room = np.tile(room, 3)[:int(pause * SR)] if len(room) else np.zeros(int(pause * SR), np.float32)
+    out, meta, t = [], [], 0.0
+    prev_b, prev_joined = None, False
+    fade = int(.015 * SR)
+    L = sorted(lines, key=lambda r: r["line"])
+    for k, r in enumerate(L):
+        a = max(0.0, r["start"] - pre)
+        if k and prev_b is not None:
+            a = max(a, prev_b) if not prev_joined else prev_b       # continuous with the previous piece
+        nxt = L[k + 1] if k + 1 < len(L) else None
+        joined = nxt is not None and 0 <= nxt["start"] - r["end"] <= max_gap
+        b = (nxt["start"] - pre) if joined else min(len(x) / SR, r["end"] + post)
+        b = max(b, r["end"])
+        seg = x[int(a * SR):int(b * SR)].copy()
+        if len(seg) > 2 * fade:
+            if not (k and prev_joined):
+                seg[:fade] *= np.linspace(0, 1, fade)
+            if not joined:
+                seg[-fade:] *= np.linspace(1, 0, fade)
+        prev_b, prev_joined = b, joined
+        meta.append({"line": r["line"], "start": round(t + (r["start"] - a), 3), "end": round(t + (r["end"] - a), 3)})
+        out.append(seg)
+        t += len(seg) / SR
+        if not joined and nxt is not None:
+            out.append(room.copy())
+            t += len(room) / SR
+    y = np.concatenate(out) if out else x
+    write(vo / "voice.wav", y)
+    (vo / "voice.json").write_text(json.dumps({"lines": meta, "total": round(len(y) / SR, 3)}, indent=1), encoding="utf-8")
+
+
 def script_lines(folder):
     for name in ("short.json", "explain.json", "voice.json"):
         p = folder / name
@@ -176,7 +222,7 @@ def main():
     vo = folder / "vo"
     vo.mkdir(exist_ok=True)
     clean = vo / "narration.wav"
-    x = load_audio(sys.argv[2], clean)
+    x = load_audio(sys.argv[2], clean, enhanced="--enhanced" in sys.argv)
     segs = by_pauses(x, len(lines))
     if segs and not plausible(segs, lines):
         print("pause split matches the line count but not the line lengths -> transcribing instead")
@@ -204,6 +250,7 @@ def main():
         clip[-f:] *= np.linspace(1, 0, f)
         write(vo / f"{r['line']:02d}.wav", clip)
         t.append({"line": r["line"], "text": lines[r["line"]], "sec": round(len(clip) / SR, 3)})
+    natural_track(x, report["lines"], vo)
     (vo / "timings.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
     (vo / "import-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     weak = [r["line"] for r in report["lines"] if r.get("heard", 1) < .6]

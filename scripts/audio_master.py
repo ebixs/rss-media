@@ -1,0 +1,124 @@
+"""Shared audio helpers for every video engine (owner 2026-12-25: «کیفیت صدا فاجعه بود»).
+
+- load_voice(folder): the narration as ONE natural track (vo/voice.wav + vo/voice.json written by
+  voice_import.py), so words are never chopped and the speaker's own rhythm and pauses stay.
+- master(in_wav, out_wav): two-pass EBU R128 loudness normalisation (linear gain, no pumping).
+- mix_bed(voice, bed, ...): music under the voice with smooth sidechain-style ducking.
+- metrics(path): objective checks used by the review panel (qc/PANEL.md): integrated loudness,
+  true peak, loudness range, voice-to-music ratio (if stems given), clipping, longest silence.
+
+    python scripts/audio_master.py metrics <file.mp4|wav>
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import wave
+
+import numpy as np
+
+SR = 44100
+
+
+def read_wav(p) -> np.ndarray:
+    with wave.open(str(p)) as w:
+        assert w.getframerate() == SR, f"{p}: voice must be {SR} Hz"
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        if w.getnchannels() == 2:
+            x = x.reshape(-1, 2).mean(1)
+    return x
+
+
+def write_wav(p, x: np.ndarray):
+    x = np.asarray(x, np.float32)
+    ch = 1 if x.ndim == 1 else x.shape[1]
+    with wave.open(str(p), "wb") as w:
+        w.setnchannels(ch)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
+
+
+def load_voice(folder: pathlib.Path):
+    """Return (voice samples, [(start, end) per line in seconds]) or None if not imported this way."""
+    vj = folder / "vo" / "voice.json"
+    if not vj.exists() or not (folder / "vo" / "voice.wav").exists():
+        return None
+    meta = json.loads(vj.read_text(encoding="utf-8"))
+    x = read_wav(folder / "vo" / "voice.wav")
+    return x, [(l["start"], l["end"]) for l in meta["lines"]]
+
+
+def mix_bed(voice: np.ndarray, bed: np.ndarray, under_db: float = -22.0, pause_db: float = -16.0,
+            attack: float = .12, release: float = .6) -> np.ndarray:
+    """Music `under_db` below the voice while it speaks, rising only to `pause_db` in pauses.
+    Gains glide (no pumping). Returns bed scaled; add it to the voice yourself."""
+    n = min(len(voice), len(bed))
+    v = np.abs(voice[:n])
+    hop = int(.02 * SR)
+    env = np.array([v[i:i + hop].mean() for i in range(0, n, hop)])
+    speaking = env > max(1e-4, np.percentile(env, 70) * .15)
+    # smooth on/off with attack/release
+    g = np.zeros(len(speaking))
+    a, r = hop / SR / attack, hop / SR / release
+    cur = 0.0
+    for i, s in enumerate(speaking):
+        cur = min(1.0, cur + a) if s else max(0.0, cur - r)
+        g[i] = cur
+    vrms = np.sqrt(np.mean(voice[:n][np.repeat(speaking, hop)[:n]] ** 2) + 1e-12)
+    b = bed[:n] if bed.ndim == 1 else bed[:n].mean(1)
+    brms = np.sqrt(np.mean(b ** 2) + 1e-12)
+    lv_speech = vrms * 10 ** (under_db / 20) / brms
+    lv_pause = vrms * 10 ** (pause_db / 20) / brms
+    gain = np.repeat(lv_pause + (lv_speech - lv_pause) * g, hop)[:n]
+    out = bed[:n] * (gain if bed.ndim == 1 else gain[:, None])
+    return out
+
+
+def _loudnorm_json(path: str) -> dict:
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af",
+                        "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = re.findall(r"\{[^{}]*\}", p.stderr, re.S)
+    return json.loads(m[-1])
+
+
+def master(in_wav: str, out_wav: str, target: float = -16.0, tp: float = -1.5):
+    """Two-pass loudnorm with linear gain: same sound, right loudness, no pumping."""
+    j = _loudnorm_json(in_wav)
+    af = (f"loudnorm=I={target}:TP={tp}:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
+          f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", in_wav, "-af", af, "-ar", str(SR), out_wav], check=True)
+
+
+def metrics(path: str) -> dict:
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af",
+                        "ebur128=peak=true:framelog=quiet,astats=metadata=0:measure_perchannel=none",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    def f(rx):
+        m = re.findall(rx, p)
+        return float(m[-1]) if m else None
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32)            # interleaved channels, no downmix gain
+    hop = 320
+    k = len(x) // hop
+    rms = 20 * np.log10(np.sqrt((x[:k * hop].reshape(k, hop) ** 2).mean(1)) + 1e-9)
+    quiet = rms < -50
+    longest, run = 0, 0
+    for q in quiet:
+        run = run + 1 if q else 0
+        longest = max(longest, run)
+    return {"integrated_lufs": f(r"I:\s+(-?[\d.]+) LUFS"), "lra_lu": f(r"LRA:\s+(-?[\d.]+) LU"),
+            "true_peak_dbtp": f(r"Peak:\s+(-?[\d.]+) dBFS"),
+            "clipped_samples": int((np.abs(x) > .999).sum()),
+            "longest_silence_s": round(longest * hop / 16000, 2),
+            "duration_s": round(len(x) / 16000, 2)}
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "metrics":
+        print(json.dumps(metrics(sys.argv[2]), indent=1))

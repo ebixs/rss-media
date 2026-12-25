@@ -35,7 +35,8 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-import music  # noqa: E402
+import music
+import audio_master  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 FONTS = ROOT / "assets" / "fonts"
@@ -66,6 +67,12 @@ def clip(folder: pathlib.Path, i: int) -> np.ndarray:
 
 
 def timeline(sc: dict, folder: pathlib.Path) -> dict:
+    nat = None if sc.get("silent") else audio_master.load_voice(folder)
+    if nat:                                     # owner's voice as one natural track: keep his rhythm
+        lead = sc.get("lead", 0.5)
+        L = [(round(lead + a, 3), round(lead + b, 3)) for a, b in nat[1]]
+        assert len(L) == len(sc["lines"]), "voice lines != explain lines"
+        return _finish(sc, L)
     n_vo = len(list((folder / "vo").glob("[0-9][0-9].wav")))
     assert n_vo == len(sc["lines"]), "voice lines != explain lines"
     t, L = sc.get("lead", 0.5), []
@@ -75,6 +82,10 @@ def timeline(sc: dict, folder: pathlib.Path) -> dict:
             sec = sec * 1.15 + 0.2
         L.append((round(t, 3), round(t + sec, 3)))
         t += sec + sc.get("gap", 0.35) + sc["lines"][i].get("pause", 0)
+    return _finish(sc, L)
+
+
+def _finish(sc: dict, L: list) -> dict:
     end_line = sc["end"].get("from_line", len(L))
     end_at = L[end_line][0] - 0.2 if end_line < len(L) else L[-1][1] + sc.get("tail", 0.5)
     total = max(L[-1][1] + 0.8, end_at + sc.get("end_secs", 3.2))
@@ -144,9 +155,27 @@ section svg {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px;
 
 
 def soundtrack(sc: dict, T: dict, folder: pathlib.Path, style: str) -> np.ndarray:
+    """Owner 2026-12-25: no more code-synthesised music. Instagram music is added by Instagram itself
+    from its licensed catalog at publish time (music = "platform", the default), so the file carries
+    only the voice. music = "library:<path>" mixes a licensed track softly under the voice."""
     n = int(T["total"] * music.SR)
-    vo = np.zeros(n)
-    for i in range(len(sc["lines"])):
+    mode = sc.get("music", "platform")
+    nat = None if sc.get("silent") else audio_master.load_voice(folder)
+    vo = np.zeros(n, np.float32)
+    if nat:
+        s0 = int(sc.get("lead", 0.5) * music.SR)
+        m = min(len(nat[0]), n - s0)
+        vo[s0:s0 + m] = nat[0][:m]
+    if mode != "synth":
+        mix = vo.copy()
+        if mode.startswith("library:"):
+            bed = audio_master.read_wav(mode.split(":", 1)[1])
+            bed = np.tile(bed, int(np.ceil(n / max(1, len(bed)))))[:n]
+            f = int(2.0 * music.SR)
+            bed[-f:] *= np.linspace(1, 0, f)
+            mix = vo + (audio_master.mix_bed(vo, bed) if nat else bed * 0.2)
+        return np.repeat(mix[:, None], 2, 1)
+    for i in range(len(sc["lines"]) if not nat else 0):
         x = clip(folder, i)
         s = int(T["L"][i][0] * music.SR)
         m = min(len(x), n - s)
@@ -175,13 +204,17 @@ def build(folder: pathlib.Path, out: pathlib.Path) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         t = pathlib.Path(tmp)
         (t / "reel.html").write_text(page(sc, T, mod.html(T)), encoding="utf-8")
-        music.save(str(t / "audio.wav"), soundtrack(sc, T, folder, style))
+        music.save(str(t / "raw.wav"), soundtrack(sc, T, folder, style))
+        if np.abs(audio_master.read_wav(t / "raw.wav")).max() > 1e-4:
+            audio_master.master(str(t / "raw.wav"), str(t / "audio.wav"))   # two-pass, linear, -16 LUFS
+        else:
+            (t / "raw.wav").rename(t / "audio.wav")                          # silent: Instagram adds music
         part = out.with_name(out.stem + ".part.mp4")
         enc = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
              "-i", str(t / "audio.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
              "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(FPS), "-b:v", "7M", "-maxrate", "9M", "-bufsize", "14M",
-             "-af", ("loudnorm=I=-26:TP=-8:LRA=11" if sc.get("silent") else "loudnorm=I=-16:TP=-1.5:LRA=11"), "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(part)], stdin=subprocess.PIPE)
+             "-ar", "44100", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(part)], stdin=subprocess.PIPE)
         with sync_playwright() as p:
             browser = p.chromium.launch()
             pg = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
