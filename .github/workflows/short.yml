@@ -42,4 +42,4 @@ jobs:
           git add "${{ inputs.folder }}" music-log.json 2>/dev/null || git add "${{ inputs.folder }}"
           git diff --cached --quiet && exit 0
           git commit -m "Short Pro render: ${{ inputs.folder }}"
-          git pull --rebase --quiet && git push
+          git pull --rebase -X theirs --quiet && git push
