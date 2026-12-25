@@ -122,7 +122,7 @@ def main(out):
                         if len(x) < 22050 * 40:
                             raise ValueError("too short")
                         ft = features(x)
-                        if ft["centroid_hz"] > 2600 or ft["dyn_db"] > 26 or ft["flux"] > .35:
+                        if ft["centroid_hz"] > 2300 or ft["dyn_db"] > 24 or ft["flux"] > .56:
                             raise ValueError(f"not calm: {ft}")
                         if has_vocals(tmp, model):
                             raise ValueError("vocals")
