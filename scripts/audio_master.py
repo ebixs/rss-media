@@ -146,10 +146,14 @@ def metrics(path: str) -> dict:
         return float(m[-1]) if m else None
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-ar", "16000", "-f", "f32le", "-"],
                          capture_output=True).stdout
+    ch = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=channels",
+                             "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip() or 1)
     x = np.frombuffer(raw, np.float32)            # interleaved channels, no downmix gain
+    n = len(x) // ch
+    m = np.abs(x[:n * ch].reshape(n, ch)).max(1)  # per-frame peak across channels
     hop = 320
-    k = len(x) // hop
-    rms = 20 * np.log10(np.sqrt((x[:k * hop].reshape(k, hop) ** 2).mean(1)) + 1e-9)
+    k = n // hop
+    rms = 20 * np.log10(np.sqrt((m[:k * hop].reshape(k, hop) ** 2).mean(1)) + 1e-9)
     quiet = rms < -50
     longest, run = 0, 0
     for q in quiet:
@@ -159,7 +163,7 @@ def metrics(path: str) -> dict:
             "true_peak_dbtp": f(r"Peak:\s+(-?[\d.]+) dBFS"),
             "clipped_samples": int((np.abs(x) > .999).sum()),
             "longest_silence_s": round(longest * hop / 16000, 2),
-            "duration_s": round(len(x) / 16000, 2)}
+            "duration_s": round(n / 16000, 2)}
 
 
 if __name__ == "__main__":
