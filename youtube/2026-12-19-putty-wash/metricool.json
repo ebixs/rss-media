@@ -1,1 +1,11 @@
-{"post_id": 482207898, "uuid": "8773149016893049116", "network": "youtube", "type": "short", "publish_at": "2026-12-28T20:00:00+03:30", "duration": 133.6, "voice": "owner recording (enhanced, DeepFilterNet)", "result": "pending"}
+{
+ "post_id": 486128895,
+ "uuid": "8773149016893049116",
+ "network": "youtube",
+ "type": "short",
+ "publish_at": "2026-12-28T20:00:00+03:30",
+ "duration": 133.6,
+ "voice": "owner recording (enhanced, DeepFilterNet)",
+ "result": "pending",
+ "rerender": "2026-12-26 natural voice chain + library bed (CC BY credit in description)"
+}
