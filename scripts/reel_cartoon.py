@@ -30,14 +30,15 @@ import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from compose import BRAND_FA, HANDLE, LOGO, PHONE  # noqa: E402
-import music  # noqa: E402
+import music
+import audio_master  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
 CUT = ROOT / "characters" / "cut"
 W, H, FPS = 1080, 1920, 30
 # owner (2026-12-09): background music was too loud and annoying -> music-only reels sit at -26 LUFS
-MUSIC_ONLY_AF = "loudnorm=I=-26:TP=-8:LRA=11"
+MUSIC_ONLY_AF = "loudnorm=I=-24:TP=-6:LRA=11"   # music-only reels: gentle, never loud
 FLOOR = 1520            # feet line, clear of Instagram's caption area
 
 BACKGROUNDS = {
@@ -282,7 +283,12 @@ def sfx(kind: str) -> np.ndarray:
 
 def soundtrack(script: dict) -> np.ndarray:
     total = script["total"]
-    bed = music.make(total, script.get("seed", 3), script["end_at"], script.get("music") or music.pick_style(seed=script.get("seed", 3), prefer=["lofi", "marimba", "guitar", "santur"])) * 0.55     # music under the dialogue
+    # owner 2026-12-25: licensed calm track instead of code-synthesised music (credit -> music.json)
+    n = int(total * SR)
+    path, meta = audio_master.pick_track(script.get("mood", "hopeful"), script.get("seed", 3))
+    b = audio_master.load_bed(path, n) * 0.5 if path else np.zeros(n, np.float32)
+    bed = np.repeat(b[:, None], 2, 1)
+    script["_music_meta"] = meta
     events = []
     for sc in script["scenes"]:
         if sc["start"] > 0:
@@ -300,7 +306,7 @@ def soundtrack(script: dict) -> np.ndarray:
         i = int(max(0, at) * SR)
         j = min(len(bed), i + len(s))
         bed[i:j] += s[: j - i, None]
-    return np.tanh(bed * 1.1) / max(1e-9, np.abs(np.tanh(bed * 1.1)).max()) * 0.9
+    return bed / max(1e-9, np.abs(bed).max()) * 0.9
 
 
 def build(script: dict, out: pathlib.Path, stills: dict | None = None) -> pathlib.Path:
@@ -312,6 +318,8 @@ def build(script: dict, out: pathlib.Path, stills: dict | None = None) -> pathli
         t = pathlib.Path(tmp)
         (t / "reel.html").write_text(page(script), encoding="utf-8")
         music.save(str(t / "audio.wav"), soundtrack(script))
+        if script.get("_music_meta"):
+            (out.parent / "music.json").write_text(json.dumps(script["_music_meta"], ensure_ascii=False, indent=1), encoding="utf-8")
         part = out.with_name(out.stem + ".part.mp4")
         enc = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",

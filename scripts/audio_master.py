@@ -78,6 +78,49 @@ def mix_bed(voice: np.ndarray, bed: np.ndarray, under_db: float = -22.0, pause_d
     return out
 
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+LIB = ROOT / "music" / "library"
+
+
+def pick_track(mood: str | None = None, seed: int = 0, avoid: list[str] | None = None, extra_dirs=()):
+    """A licensed calm instrumental for the bed. Libraries (in order): extra_dirs (e.g. the private
+    YouTube Audio Library folder from rss-marketing), then music/library (Openverse CC0/CC BY).
+    Returns (path, track_meta) — meta['credit'] must go into the caption/description when set."""
+    pool = []
+    for d in [*map(pathlib.Path, extra_dirs), LIB]:
+        j = d / "library.json"
+        if j.exists():
+            for t in json.loads(j.read_text(encoding="utf-8")).get("tracks", []):
+                if (d / t["file"]).exists():
+                    pool.append((d / t["file"], t))
+        if pool:
+            break                                   # first library that has tracks wins
+    if not pool:
+        return None, None
+    avoid = set(avoid or [])
+    cand = [p for p in pool if (not mood or p[1].get("mood") == mood) and p[1]["file"] not in avoid] or \
+           [p for p in pool if p[1]["file"] not in avoid] or pool
+    path, t = cand[seed % len(cand)]
+    lic = (t.get("license") or "").lower()
+    t = dict(t)
+    t["credit"] = (f"موسیقی: {t.get('title')} — {t.get('creator')} (CC BY {t.get('license_version') or ''})".strip()
+                   if lic == "by" else (t.get("credit") or ""))
+    return path, t
+
+
+def load_bed(path, n: int) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True).stdout
+    b = np.frombuffer(raw, np.float32).copy()
+    if len(b) < n:
+        b = np.tile(b, int(np.ceil(n / max(1, len(b)))))
+    b = b[:n]
+    f = min(n // 4, int(2.5 * SR))
+    b[:int(.8 * SR)] *= np.linspace(0, 1, int(.8 * SR))
+    b[-f:] *= np.linspace(1, 0, f)
+    return b
+
+
 def _loudnorm_json(path: str) -> dict:
     p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af",
                         "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],

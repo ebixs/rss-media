@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import math
 import pathlib
 import random
@@ -34,6 +35,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import music  # noqa: E402
+import audio_master  # noqa: E402
 from reel_explain import clip  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
@@ -44,11 +46,20 @@ DARK_TITLES = (INK, "#0F2D4A", "#B91C1C")  # dark titles on bright stills get a 
 
 # ---------------- timeline ----------------
 def timeline(sc, folder):
+    nat = audio_master.load_voice(folder)
+    if nat:                                   # narrator's voice as one natural track (no chopped words)
+        lead = sc.get("lead", 0.6)
+        L = [(round(lead + a, 3), round(lead + b, 3)) for a, b in nat[1]]
+        return _spans(sc, L)
     t, L = sc.get("lead", 0.6), []
     for i, ln in enumerate(sc["lines"]):
         sec = len(clip(folder, i)) / music.SR
         L.append((round(t, 3), round(t + sec, 3)))
         t += sec + sc.get("gap", 0.5) + ln.get("pause", 0)
+    return _spans(sc, L)
+
+
+def _spans(sc, L):
     end_line = sc["end"].get("from_line", len(L))
     end_at = L[end_line][0] - 0.2 if end_line < len(L) else L[-1][1] + 0.5
     total = max(L[-1][1] + 0.8, end_at + sc.get("end_secs", 5))
@@ -417,21 +428,41 @@ def whoosh(dur=.5, seed=0):
 
 
 def soundtrack(sc, T, folder, style):
+    """Owner 2026-12-25: no code-synthesised music; a licensed calm track sits ~22 dB under the voice.
+    sc["bed"]: "auto" (default: library pick by sc["mood"]), "none", "synth" (legacy) or a file path."""
     n = int(T["total"] * music.SR)
-    vo = np.zeros(n)
-    for i in range(len(sc["lines"])):
-        x = clip(folder, i)
-        s = int(T["L"][i][0] * music.SR)
-        m = min(len(x), n - s)
-        vo[s:s + m] += x[:m]
-    vo = vo / (np.abs(vo).max() + 1e-9) * .92
-    bed = music.make(T["total"], sc.get("seed", 7), T["end_at"], style)
-    bed = music.duck(bed, vo, .65) * .28
+    vo = np.zeros(n, np.float32)
+    nat = audio_master.load_voice(folder)
+    if nat:
+        s0 = int(sc.get("lead", 0.6) * music.SR)
+        m = min(len(nat[0]), n - s0)
+        vo[s0:s0 + m] = nat[0][:m]
+    else:
+        for i in range(len(sc["lines"])):
+            x = clip(folder, i)
+            s = int(T["L"][i][0] * music.SR)
+            m = min(len(x), n - s)
+            vo[s:s + m] += x[:m]
+    vo = vo / (np.abs(vo).max() + 1e-9) * .7
+    mode = sc.get("bed", "auto")
+    if mode == "synth":
+        bed = music.duck(music.make(T["total"], sc.get("seed", 7), T["end_at"], style), vo, .65) * .28
+    elif mode == "none":
+        bed = np.zeros((n, 2), np.float32)
+    else:
+        path = mode if mode != "auto" else None
+        if path is None:
+            extra = [os.environ["YT_MUSIC_DIR"]] if os.environ.get("YT_MUSIC_DIR") else []
+            path, meta = audio_master.pick_track(sc.get("mood"), sc.get("seed", 7), extra_dirs=extra)
+            if meta:
+                (folder / "music.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        b = audio_master.load_bed(path, n) if path else np.zeros(n, np.float32)
+        bed = np.repeat(audio_master.mix_bed(vo, b)[:, None], 2, 1)
     fx = np.zeros(n)
     for k, sid in enumerate(T["order"][1:], 1):
         s = int(max(0, T["scene"][sid][0] - .25) * music.SR)
         w = whoosh(.5, k)
-        fx[s:s + len(w)] += w[:max(0, n - s)] * .35
+        fx[s:s + len(w)] += w[:max(0, n - s)] * .12
     mix = bed + (vo + fx)[:, None]
     return mix / max(1.0, np.abs(mix).max() / .95)
 
@@ -456,13 +487,14 @@ def build(folder, out):
         (t / "shots.json").write_text(json.dumps(shots))
         subprocess.run([sys.executable, str(ROOT / "scripts" / "parallax.py"), str(t / "shots.json"), str(t / "bg.mp4")], check=True)
         (t / "overlay.html").write_text(page(sc, T, folder), encoding="utf-8")
-        music.save(str(t / "audio.wav"), soundtrack(sc, T, folder, style))
+        music.save(str(t / "raw.wav"), soundtrack(sc, T, folder, style))
+        audio_master.master(str(t / "raw.wav"), str(t / "audio.wav"))
         nf = int(round(T["total"] * FPS))
         enc = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-i", str(t / "bg.mp4"), "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "png", "-i", "-",
              "-i", str(t / "audio.wav"), "-filter_complex", "[0:v]tpad=stop_mode=clone:stop_duration=5[b];[b][1:v]overlay=0:0:shortest=1[v]",
              "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS),
-             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)],
+             "-ar", "44100", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(out)],
             stdin=subprocess.PIPE)
         with sync_playwright() as p:
             br = p.chromium.launch()

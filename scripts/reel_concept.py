@@ -28,11 +28,13 @@ import base64, json, pathlib, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import numpy as np
 import music  # noqa: E402
+import audio_master  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 # owner (2026-12-09): background music was too loud and annoying -> music-only reels sit at -26 LUFS
-MUSIC_ONLY_AF = "loudnorm=I=-26:TP=-8:LRA=11"
+MUSIC_ONLY_AF = "loudnorm=I=-24:TP=-6:LRA=11"   # music-only reels: gentle, never loud
 FONTS = ROOT / "assets" / "fonts"
 INK, MUTED, OK, BAD, NAVY = "#1B2430", "#5B6675", "#15803D", "#C62828", "#0F2D4A"
 
@@ -192,10 +194,13 @@ def build(sc: dict, out: pathlib.Path, stills: dict | None = None) -> pathlib.Pa
     with tempfile.TemporaryDirectory() as tmp:
         t = pathlib.Path(tmp)
         (t / "reel.html").write_text(page(sc), encoding="utf-8")
-        style = sc.get("music") or music.pick_style(seed=sc.get("seed", 11), prefer=["marimba", "lofi", "guitar", "cinematic"])
-        audio = music.make(total, sc.get("seed", 11), sc["end_at"], style) * 0.8
-        music.log_style(out.parent.name, style, sc.get("seed", 11))
-        music.save(str(t / "audio.wav"), audio)
+        # owner 2026-12-25: licensed calm track (Openverse CC0/CC BY) instead of code-synthesised music
+        path, meta = audio_master.pick_track(sc.get("mood", "calm-piano"), sc.get("seed", 11))
+        n = int(total * music.SR)
+        b = audio_master.load_bed(path, n) if path else np.zeros(n, np.float32)
+        if meta:
+            (out.parent / "music.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        music.save(str(t / "audio.wav"), np.repeat(b[:, None], 2, 1) * 0.8)
         part = out.with_name(out.stem + ".part.mp4")
         enc = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
