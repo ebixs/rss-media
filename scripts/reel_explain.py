@@ -155,11 +155,17 @@ section svg {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px;
 
 
 def soundtrack(sc: dict, T: dict, folder: pathlib.Path, style: str) -> np.ndarray:
-    """Owner 2026-12-25: no more code-synthesised music. Instagram music is added by Instagram itself
-    from its licensed catalog at publish time (music = "platform", the default), so the file carries
-    only the voice. music = "library:<path>" mixes a licensed track softly under the voice."""
+    """Owner 2026-12-25: no more code-synthesised music. music = "auto" (default): a licensed calm
+    instrumental from music/library (by sc["mood"]) ~22 dB under the voice; "library:<path>": that file;
+    "platform": no music in the file (Instagram adds it from its own catalog — needs the account linked
+    to a Facebook Page); "synth": the old generator (banned for new posts)."""
     n = int(T["total"] * music.SR)
-    mode = sc.get("music", "platform")
+    mode = sc.get("music", "auto")
+    if mode == "auto":
+        path, meta = audio_master.pick_track(sc.get("mood"), sc.get("seed", 21))
+        if meta:
+            (folder / "music.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        mode = f"library:{path}" if path else "platform"
     nat = None if sc.get("silent") else audio_master.load_voice(folder)
     vo = np.zeros(n, np.float32)
     if nat:
@@ -169,11 +175,8 @@ def soundtrack(sc: dict, T: dict, folder: pathlib.Path, style: str) -> np.ndarra
     if mode != "synth":
         mix = vo.copy()
         if mode.startswith("library:"):
-            bed = audio_master.read_wav(mode.split(":", 1)[1])
-            bed = np.tile(bed, int(np.ceil(n / max(1, len(bed)))))[:n]
-            f = int(2.0 * music.SR)
-            bed[-f:] *= np.linspace(1, 0, f)
-            mix = vo + (audio_master.mix_bed(vo, bed) if nat else bed * 0.2)
+            bed = audio_master.load_bed(mode.split(":", 1)[1], n)
+            mix = vo + (audio_master.mix_bed(vo, bed) if nat else bed * 0.25)
         return np.repeat(mix[:, None], 2, 1)
     for i in range(len(sc["lines"]) if not nat else 0):
         x = clip(folder, i)
