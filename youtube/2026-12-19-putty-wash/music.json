@@ -1,0 +1,19 @@
+{
+ "id": "150e8d3f-5e77-4108-8dd6-69321873e025",
+ "file": "calm-piano-150e8d3f.mp3",
+ "mood": "calm-piano",
+ "query": "soft piano",
+ "title": "Un petit poème",
+ "creator": "Lena Selyanina",
+ "source": "jamendo",
+ "license": "by",
+ "license_version": "3.0",
+ "license_url": "https://creativecommons.org/licenses/by/3.0/",
+ "landing_url": "https://www.jamendo.com/track/341396",
+ "attribution": "\"Un petit poème\" by Lena Selyanina is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+ "duration_s": 283.0,
+ "centroid_hz": 666,
+ "flux": 0.39,
+ "dyn_db": 16.3,
+ "credit": "موسیقی: Un petit poème — Lena Selyanina (CC BY 3.0)"
+}
