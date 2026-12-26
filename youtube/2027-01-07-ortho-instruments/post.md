@@ -6,7 +6,7 @@ playlist: English Shorts (+ proposed "Dental Assistant Training | English Shorts
 format: short_pro
 episode: 11
 voice: edge:en-US-AvaMultilingualNeural (TTS, English only; fallback edge:en-US-AvaNeural)
-mood: hopeful
+mood: calm-piano
 topic_source: youtube/requests.md («دستیار بخش ارتودنسی دندانپزشکی: وظایف و وسایل», 2026-12-23) + lesson 2026-12-26 (HVE myth-hook Short 992 views at 37 h)
 search_phrase: orthodontic instruments (TubeAlfred out of credits on 2026-12-26 — re-check suggest before scheduling)
 title: "Orthodontic Instruments: 7 Tools That Only Look the Same #Shorts"

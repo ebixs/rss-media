@@ -1,0 +1,834 @@
+{
+ "lang": "en",
+ "seed": 71,
+ "lead": 0.4,
+ "gap": 0.35,
+ "end_secs": 2.5,
+ "bed": "auto",
+ "mood": "calm-piano",
+ "lines": [
+  {
+   "text": "Think all orthodontic pliers look the same? They don't. Hand over the wrong one, and the wire won't go in.",
+   "scene": "h",
+   "hook": true
+  },
+  {
+   "text": "Here are the seven tools an ortho assistant hands over most, and what each one does.",
+   "scene": "h2"
+  },
+  {
+   "text": "One. Mirror and explorer. Most ortho trays start with these two.",
+   "scene": "s1"
+  },
+  {
+   "text": "Two. The cheek retractor. It holds the lips and cheeks back, so the teeth are easier to see and keep dry.",
+   "scene": "s2"
+  },
+  {
+   "text": "Three. The Weingart plier. Its thin, tapered tips guide the archwire into the brackets and molar tubes.",
+   "scene": "s3"
+  },
+  {
+   "text": "Four. The ligature cutter. It snips the thin steel ties that hold the wire in place.",
+   "scene": "s4"
+  },
+  {
+   "text": "Five. The distal end cutter. It trims the wire behind the last tooth.",
+   "scene": "s5"
+  },
+  {
+   "text": "And many hold on to the cut piece, so it doesn't fall into the mouth.",
+   "scene": "s5b"
+  },
+  {
+   "text": "Six. The ligature tucker. It tucks the twisted end of a steel tie under the wire, so it doesn't poke the cheek.",
+   "scene": "s6"
+  },
+  {
+   "text": "Seven. The band pusher and the bite stick. They seat a molar band firmly on the tooth.",
+   "scene": "s7"
+  },
+  {
+   "text": "Bonus: those tiny colored rings are elastic ligatures. They're often placed with a small locking plier.",
+   "scene": "s8"
+  },
+  {
+   "text": "Your job: lay the tray out in the order it's used, pass each instrument handle first, and keep the field clear and dry.",
+   "scene": "s9"
+  },
+  {
+   "text": "After the visit, reusable instruments are cleaned and heat-sterilized. Single-use items, like the ties and rings, are thrown away.",
+   "scene": "s10"
+  },
+  {
+   "text": "Wearing braces? Please don't cut or bend a wire at home. If something pokes, call your orthodontist.",
+   "scene": "s11"
+  },
+  {
+   "text": "Next: the full tray setup for a wire change, or for bonding brackets? Type one or two below, and subscribe so you catch it.",
+   "scene": "q"
+  },
+  {
+   "text": "Sepideh Shokouhi. Oral health, made simple.",
+   "scene": "end"
+  }
+ ],
+ "scenes": {
+  "h": {
+   "image": "characters/out/yt-or-hook-1301.jpg",
+   "move": "push",
+   "strength": 1.2,
+   "elements": [
+    {
+     "type": "sweep",
+     "at": "S+0.1",
+     "dur": 1.2
+    },
+    {
+     "type": "title",
+     "text": "Same pliers?",
+     "y": 230,
+     "size": 100,
+     "at": "S+0.1",
+     "until": "L1"
+    },
+    {
+     "type": "ring",
+     "x": 560,
+     "y": 500,
+     "r": 120,
+     "color": "#FFD84D",
+     "at": "L0+1.0",
+     "until": "L1"
+    },
+    {
+     "type": "ring",
+     "x": 250,
+     "y": 1180,
+     "r": 120,
+     "color": "#5AD1FF",
+     "at": "L0+1.5",
+     "until": "L1"
+    },
+    {
+     "type": "stamp",
+     "text": "NOT THE SAME",
+     "x": 560,
+     "y": 860,
+     "rot": -8,
+     "size": 96,
+     "at": "L0+2.2",
+     "until": "L1"
+    },
+    {
+     "type": "icon",
+     "name": "cross",
+     "x": 820,
+     "y": 1150,
+     "size": 140,
+     "at": "L0+4.0",
+     "until": "L1"
+    },
+    {
+     "type": "label",
+     "text": "Wrong one = wire won't go in",
+     "x": 540,
+     "y": 1140,
+     "cls": "bad",
+     "at": "L0+4.6",
+     "until": "L1"
+    }
+   ]
+  },
+  "h2": {
+   "image": "characters/out/yt-or-tray-1311.jpg",
+   "move": "pan_left",
+   "elements": [
+    {
+     "type": "label",
+     "text": "Orthodontic instruments",
+     "x": 540,
+     "y": 340,
+     "cls": "blue",
+     "at": "L1+0.2"
+    },
+    {
+     "type": "counter",
+     "from": 1,
+     "to": 7,
+     "suffix": " tools",
+     "x": 540,
+     "y": 560,
+     "size": 140,
+     "color": "#FFD84D",
+     "at": "L1+0.9",
+     "dur": 1.0
+    },
+    {
+     "type": "cutout",
+     "image": "characters/cut/yt-or-plier.png",
+     "w": 420,
+     "path": [
+      [
+       1400,
+       1150,
+       -25
+      ],
+      [
+       760,
+       1150,
+       -18
+      ],
+      [
+       730,
+       1140,
+       -20
+      ]
+     ],
+     "dur": 1.4,
+     "at": "L1+2.4",
+     "dim": 0.3
+    }
+   ]
+  },
+  "s1": {
+   "image": "characters/out/yt-or-tray-1311.jpg",
+   "move": "push",
+   "elements": [
+    {
+     "type": "steps",
+     "n": 7,
+     "cur": 1,
+     "y": 200,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "1) Mirror + explorer",
+     "x": 540,
+     "y": 340,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "callout",
+     "text": "Mirror",
+     "x": 230,
+     "y": 480,
+     "px": 150,
+     "py": 650,
+     "cls": "ok",
+     "at": "L2+0.7"
+    },
+    {
+     "type": "callout",
+     "text": "Explorer",
+     "x": 330,
+     "y": 1140,
+     "px": 378,
+     "py": 860,
+     "cls": "ok",
+     "at": "L2+1.4"
+    },
+    {
+     "type": "ring",
+     "x": 150,
+     "y": 650,
+     "r": 110,
+     "color": "#FFD84D",
+     "at": "L2+2.6"
+    }
+   ]
+  },
+  "s2": {
+   "image": "characters/out/yt-or-retractor-1381.jpg",
+   "move": "push",
+   "elements": [
+    {
+     "type": "steps",
+     "n": 7,
+     "cur": 2,
+     "y": 200,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "2) Cheek retractor",
+     "x": 540,
+     "y": 340,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "callout",
+     "text": "Retractor",
+     "x": 820,
+     "y": 700,
+     "px": 965,
+     "py": 1010,
+     "cls": "ok",
+     "at": "L3+1.0"
+    },
+    {
+     "type": "ring",
+     "x": 540,
+     "y": 950,
+     "r": 200,
+     "color": "#FFD84D",
+     "at": "L3+2.4"
+    },
+    {
+     "type": "label",
+     "text": "Easier to see + keep dry",
+     "x": 540,
+     "y": 1140,
+     "cls": "ok",
+     "at": "L3+3.6"
+    }
+   ]
+  },
+  "s3": {
+   "image": "characters/out/yt-or-weingart-1321.jpg",
+   "move": "push",
+   "strength": 1.1,
+   "elements": [
+    {
+     "type": "steps",
+     "n": 7,
+     "cur": 3,
+     "y": 200,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "3) Weingart plier",
+     "x": 540,
+     "y": 340,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "magnifier",
+     "x": 830,
+     "y": 620,
+     "cx": 535,
+     "cy": 925,
+     "r": 140,
+     "zoom": 2.0,
+     "at": "L4+1.0"
+    },
+    {
+     "type": "callout",
+     "text": "Thin, tapered tips",
+     "x": 300,
+     "y": 620,
+     "px": 520,
+     "py": 900,
+     "cls": "ok",
+     "at": "L4+2.0"
+    },
+    {
+     "type": "arrow",
+     "x1": 310,
+     "y1": 1175,
+     "x2": 760,
+     "y2": 1275,
+     "curve": -0.2,
+     "color": "#FFD84D",
+     "at": "L4+3.4"
+    },
+    {
+     "type": "label",
+     "text": "Wire into brackets + tubes",
+     "x": 540,
+     "y": 1140,
+     "cls": "dark",
+     "at": "L4+4.4"
+    }
+   ]
+  },
+  "s4": {
+   "image": "characters/out/yt-or-cutters-1331.jpg",
+   "move": "push",
+   "elements": [
+    {
+     "type": "steps",
+     "n": 7,
+     "cur": 4,
+     "y": 200,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "4) Ligature cutter",
+     "x": 540,
+     "y": 340,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "ring",
+     "x": 190,
+     "y": 1055,
+     "r": 110,
+     "color": "#FFD84D",
+     "at": "L5+1.0"
+    },
+    {
+     "type": "callout",
+     "text": "Pointed cutting tips",
+     "x": 330,
+     "y": 720,
+     "px": 200,
+     "py": 1030,
+     "cls": "ok",
+     "at": "L5+1.8"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 190,
+     "y": 1055,
+     "w": 200,
+     "h": 200,
+     "count": 10,
+     "at": "L5+3.0"
+    }
+   ]
+  },
+  "s5": {
+   "image": "characters/out/yt-or-cutters-1331.jpg",
+   "move": "pan_right",
+   "elements": [
+    {
+     "type": "steps",
+     "n": 7,
+     "cur": 5,
+     "y": 200,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "5) Distal end cutter",
+     "x": 540,
+     "y": 340,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "ring",
+     "x": 475,
+     "y": 1155,
+     "r": 110,
+     "color": "#FFD84D",
+     "at": "L6+0.9"
+    },
+    {
+     "type": "callout",
+     "text": "Flush cutting jaws",
+     "x": 760,
+     "y": 800,
+     "px": 490,
+     "py": 1130,
+     "cls": "ok",
+     "at": "L6+1.8"
+    },
+    {
+     "type": "label",
+     "text": "Behind the last tooth",
+     "x": 540,
+     "y": 1140,
+     "cls": "dark",
+     "at": "L6+3.0"
+    }
+   ]
+  },
+  "s5b": {
+   "image": "characters/out/yt-or-typodont-1341.jpg",
+   "move": "rise",
+   "elements": [
+    {
+     "type": "steps",
+     "n": 7,
+     "cur": 5,
+     "y": 200,
+     "at": "S+0.1"
+    },
+    {
+     "type": "cutout",
+     "image": "characters/cut/yt-or-cutter.png",
+     "w": 420,
+     "path": [
+      [
+       1400,
+       620,
+       -20
+      ],
+      [
+       760,
+       620,
+       -12
+      ],
+      [
+       740,
+       610,
+       -14
+      ]
+     ],
+     "dur": 1.2,
+     "at": "L7+0.2",
+     "dim": 0.3
+    },
+    {
+     "type": "label",
+     "text": "Many hold the cut piece",
+     "x": 540,
+     "y": 340,
+     "cls": "ok",
+     "at": "L7+0.8"
+    },
+    {
+     "type": "icon",
+     "name": "check",
+     "x": 300,
+     "y": 620,
+     "size": 130,
+     "at": "L7+2.6"
+    }
+   ]
+  },
+  "s6": {
+   "image": "characters/out/yt-or-typodont-1341.jpg",
+   "move": "push",
+   "elements": [
+    {
+     "type": "steps",
+     "n": 7,
+     "cur": 6,
+     "y": 200,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "6) Ligature tucker",
+     "x": 540,
+     "y": 340,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "cutout",
+     "image": "characters/cut/yt-or-tucker.png",
+     "w": 380,
+     "path": [
+      [
+       -300,
+       600,
+       30
+      ],
+      [
+       300,
+       600,
+       20
+      ],
+      [
+       320,
+       610,
+       22
+      ]
+     ],
+     "dur": 1.2,
+     "at": "L8+0.8",
+     "dim": 0.3
+    },
+    {
+     "type": "magnifier",
+     "x": 800,
+     "y": 600,
+     "cx": 670,
+     "cy": 930,
+     "r": 130,
+     "zoom": 2.0,
+     "at": "L8+2.4"
+    },
+    {
+     "type": "arrow",
+     "x1": 540,
+     "y1": 1300,
+     "x2": 660,
+     "y2": 980,
+     "curve": 0.2,
+     "color": "#FFD84D",
+     "at": "L8+3.6"
+    },
+    {
+     "type": "label",
+     "text": "Tuck it under the wire",
+     "x": 540,
+     "y": 1140,
+     "cls": "ok",
+     "at": "L8+4.6"
+    }
+   ]
+  },
+  "s7": {
+   "image": "characters/out/yt-or-bands-1351.jpg",
+   "move": "push",
+   "elements": [
+    {
+     "type": "steps",
+     "n": 7,
+     "cur": 7,
+     "y": 200,
+     "at": "S+0.1"
+    },
+    {
+     "type": "label",
+     "text": "7) Band pusher + bite stick",
+     "x": 540,
+     "y": 340,
+     "cls": "blue",
+     "at": "S+0.2"
+    },
+    {
+     "type": "callout",
+     "text": "Band pusher",
+     "x": 820,
+     "y": 440,
+     "px": 840,
+     "py": 600,
+     "cls": "ok",
+     "at": "L9+0.9"
+    },
+    {
+     "type": "callout",
+     "text": "Bite stick",
+     "x": 560,
+     "y": 1180,
+     "px": 780,
+     "py": 1240,
+     "cls": "ok",
+     "at": "L9+1.8"
+    },
+    {
+     "type": "callout",
+     "text": "Molar band",
+     "x": 250,
+     "y": 620,
+     "px": 315,
+     "py": 890,
+     "cls": "dark",
+     "at": "L9+3.0"
+    }
+   ]
+  },
+  "s8": {
+   "image": "characters/out/yt-or-typodont-1341.jpg",
+   "move": "pan_left",
+   "elements": [
+    {
+     "type": "stamp",
+     "text": "BONUS",
+     "x": 540,
+     "y": 520,
+     "rot": -6,
+     "size": 96,
+     "color": "#5458DA",
+     "at": "L10+0.2"
+    },
+    {
+     "type": "particles",
+     "kind": "sparkle",
+     "motion": "drift",
+     "x": 920,
+     "y": 855,
+     "w": 220,
+     "h": 220,
+     "count": 12,
+     "at": "L10+1.4"
+    },
+    {
+     "type": "callout",
+     "text": "Elastic ligatures",
+     "x": 780,
+     "y": 1140,
+     "px": 910,
+     "py": 880,
+     "cls": "ok",
+     "at": "L10+1.8"
+    },
+    {
+     "type": "label",
+     "text": "Placed with a small locking plier",
+     "x": 540,
+     "y": 340,
+     "cls": "dark",
+     "size": 44,
+     "at": "L10+3.8"
+    }
+   ]
+  },
+  "s9": {
+   "image": "characters/out/yt-or-tray-1311.jpg",
+   "move": "orbit",
+   "elements": [
+    {
+     "type": "label",
+     "text": "Your job",
+     "x": 540,
+     "y": 340,
+     "cls": "blue",
+     "at": "L11+0.1"
+    },
+    {
+     "type": "checklist",
+     "items": [
+      "In order of use",
+      "Handle first",
+      "Clear + dry field"
+     ],
+     "y": 560,
+     "at": "L11+1.0",
+     "step": 1.6
+    }
+   ]
+  },
+  "s10": {
+   "image": "characters/out/yt-or-sterile-1361.jpg",
+   "move": "push",
+   "elements": [
+    {
+     "type": "label",
+     "text": "Reusables: clean + heat-sterilize",
+     "x": 540,
+     "y": 340,
+     "cls": "ok",
+     "size": 46,
+     "at": "L12+0.2"
+    },
+    {
+     "type": "callout",
+     "text": "Sealed pouches",
+     "x": 330,
+     "y": 900,
+     "px": 335,
+     "py": 1250,
+     "cls": "dark",
+     "at": "L12+1.2"
+    },
+    {
+     "type": "callout",
+     "text": "Steam autoclave",
+     "x": 760,
+     "y": 620,
+     "px": 760,
+     "py": 900,
+     "cls": "dark",
+     "at": "L12+2.2"
+    },
+    {
+     "type": "label",
+     "text": "Single-use ties + rings: trash",
+     "x": 540,
+     "y": 1140,
+     "cls": "bad",
+     "at": "L12+4.0"
+    },
+    {
+     "type": "label",
+     "text": "Source: CDC",
+     "x": 540,
+     "y": 480,
+     "cls": "blue",
+     "size": 40,
+     "at": "L12+5.2"
+    }
+   ]
+  },
+  "s11": {
+   "image": "characters/out/yt-or-retractor-1381.jpg",
+   "move": "rise",
+   "elements": [
+    {
+     "type": "icon",
+     "name": "warning",
+     "x": 540,
+     "y": 560,
+     "size": 150,
+     "at": "L13+0.2"
+    },
+    {
+     "type": "stamp",
+     "text": "NO DIY FIXES",
+     "x": 540,
+     "y": 1100,
+     "rot": -6,
+     "size": 88,
+     "at": "L13+1.6"
+    },
+    {
+     "type": "label",
+     "text": "Call your orthodontist",
+     "x": 540,
+     "y": 340,
+     "cls": "ok",
+     "at": "L13+3.6"
+    }
+   ]
+  },
+  "q": {
+   "image": "characters/out/yt-or-hook-1301.jpg",
+   "move": "orbit",
+   "elements": [
+    {
+     "type": "label",
+     "text": "You pick the next one",
+     "x": 540,
+     "y": 340,
+     "cls": "dark",
+     "at": "L14+0.1"
+    },
+    {
+     "type": "compare",
+     "y": 580,
+     "left": {
+      "title": "1) Wire change",
+      "ok": true
+     },
+     "right": {
+      "title": "2) Bracket bonding",
+      "ok": true
+     },
+     "at": "L14+0.6"
+    },
+    {
+     "type": "stamp",
+     "text": "1 or 2?",
+     "x": 540,
+     "y": 1080,
+     "rot": -6,
+     "size": 100,
+     "color": "#5458DA",
+     "at": "L14+3.4"
+    },
+    {
+     "type": "icon",
+     "name": "chat",
+     "x": 820,
+     "y": 1000,
+     "size": 120,
+     "at": "L14+5.4"
+    }
+   ]
+  }
+ },
+ "end": {
+  "name": "Sepideh Shokouhi",
+  "tag": "Oral health, made simple",
+  "extra": "General education. Local rules decide what assistants may do.<br>Home nursing in Tehran: Raman Salamat Soheil",
+  "from_line": 15,
+  "bg": "#0E6E78"
+ },
+ "todo": "after TTS (Thursday run): add lines[].parts so no English caption exceeds 2 lines (lines 0,3,4,6,8,10,11,12,13,14 wrap to 3), rerun short_preview, then STAGE 2"
+}

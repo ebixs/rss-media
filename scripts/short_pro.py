@@ -218,7 +218,7 @@ def el_html(e, T, sid, sc, folder, rng):
         size = e.get("size", 140)
         return win(f'<div class="anchor" style="left:{x}px; top:{y}px;"><svg viewBox="0 0 100 100" width="{size}" height="{size}" style="{an("iconpop", .6, a, ease="cubic-bezier(.2,.9,.3,1.4)")}; overflow:visible; filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));">{ICONS[e["name"]]}</svg></div>', a, b)
     if k == "checklist":
-        rows = "".join(f'<div class="ck" style="{an("slidein", .5, a + i * .45)}"><svg viewBox="0 0 100 100" width="64" height="64">{ICONS["check"]}</svg><span>{t}</span></div>' for i, t in enumerate(e["items"]))
+        rows = "".join(f'<div class="ck" style="{an("slidein", .5, a + i * e.get("step", .45))}"><svg viewBox="0 0 100 100" width="64" height="64">{ICONS["check"]}</svg><span>{t}</span></div>' for i, t in enumerate(e["items"]))
         return win(f'<div class="checklist" style="top:{y}px;">{rows}</div>', a, b)
     if k == "compare":
         L_, R_ = e["left"], e["right"]
