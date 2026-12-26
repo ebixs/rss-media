@@ -1,0 +1,80 @@
+{
+ "stage": 2,
+ "date": "2026-12-26",
+ "rounds": [
+  {
+   "round": 1,
+   "render": "2026-12-25 22:34 (pre-panel)",
+   "qc": {
+    "lufs": -16.0,
+    "tp": -2.4,
+    "dnsmos": {
+     "sig": 3.5,
+     "bak": 3.88,
+     "ovrl": 3.15
+    },
+    "verdict": "PASS"
+   },
+   "scores": {
+    "audio engineer": 5,
+    "music supervisor": 6,
+    "director": 6,
+    "motion": 7,
+    "typographer": 6,
+    "animation": 4,
+    "seo": 7
+   },
+   "mean": 5.86,
+   "verdict": "FIX",
+   "main": [
+    "HF safety clause (line 14) missing from the voice",
+    "3 stills with wrong instrument anatomy; hero still 37% of runtime",
+    "3-line subtitles in the YouTube UI zone; hook subtitle ≠ voice",
+    "music credit missing in post.md"
+   ]
+  },
+  {
+   "round": 2,
+   "render": "b4212b3 (2026-12-26)",
+   "qc": {
+    "lufs": -16.0,
+    "tp": -2.4,
+    "dnsmos": {
+     "sig": 3.49,
+     "bak": 3.88,
+     "ovrl": 3.14
+    },
+    "verdict": "PASS"
+   },
+   "scores": {
+    "audio engineer": 6,
+    "music supervisor": 5,
+    "director": 7,
+    "motion": 6,
+    "typographer": 6,
+    "animation": 6,
+    "seo": 8
+   },
+   "mean": 6.29,
+   "verdict": "FIX (director PASS only)",
+   "main": [
+    "music bed climbs ~14 dB mid-reel (dynamic track, fixed gain) and turns dance-like",
+    "line 14 end clipped, splice holes",
+    "'·' next to Persian digits reads as ۰ (۱۰ جلسه)",
+    "matrix band/veneer/cord stills still not accurate; hero used 3x; labels on items not in frame"
+   ]
+  }
+ ],
+ "decision": "postponed: gate failed after the 2 allowed rounds; Metricool post 3766341897277686778 kept as draft, moved to Sat 2027-01-02 20:00 Tehran",
+ "already_fixed_after_round_2": [
+  "audio_master.level_bed + calm-track filter (dyn_db<=14)",
+  "digit/dot labels, counters pop, caption breaks",
+  "post.md first lines, tags, credit"
+ ],
+ "todo_next_run": [
+  "use yt-cl3-* stills (queued) for m1/m2, v2, k, t1/t3, t2, b2; retarget callouts",
+  "re-cut line 14 tail (+0.2 s) and fill splice holes with room tone",
+  "motion: overlays above subtitle top (~1360), step tracker y>=180, polish scene <=6 elements, CTA chat icon",
+  "re-render, qc, panel round 3 (owner OK needed for a 3rd round or accept as new episode cycle)"
+ ]
+}

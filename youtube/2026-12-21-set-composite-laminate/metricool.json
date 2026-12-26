@@ -1,11 +1,11 @@
 {
- "post_id": 486103264,
+ "post_id": 486419216,
  "uuid": "3766341897277686778",
  "network": "youtube",
  "type": "short",
- "publish_at": "2026-12-26T20:00:00+03:30",
+ "publish_at": "2027-01-02T20:00:00+03:30",
  "duration": 144.4,
  "voice": "owner recording (enhanced, DeepFilterNet)",
- "result": "pending",
+ "result": "draft (postponed: stage-2 gate failed 2026-12-26)",
  "rerender": "2026-12-26 natural voice chain + library bed (CC BY credit in description)"
 }
