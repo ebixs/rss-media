@@ -1837,5 +1837,59 @@
    1392
   ],
   "cut": "yt-or-cutter"
+ },
+ {
+  "id": "yt-cl3-matrix",
+  "prompt": "Close-up on a sterile dental tray: a thin flat shiny stainless steel sectional matrix band, curved like a short ribbon, held in a small metal retainer, three small tapered wooden interdental wedges at realistic tiny size, and a slim composite placement spatula and a ball condenser with both working tips fully in frame. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1601
+  ]
+ },
+ {
+  "id": "yt-cl3-lab",
+  "prompt": "On a dental laboratory bench: thin tooth-shaped translucent porcelain veneers, each the outline of an upper front tooth and paper-thin, sitting on a stone plaster dental model, beside a small porcelain brush and a lab furnace in soft focus. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1611
+  ]
+ },
+ {
+  "id": "yt-cl3-cord",
+  "prompt": "On a sterile dental tray: a small bur block with thin tapered diamond burs with depth-cutting grooves, a small bottle with very thin braided gingival retraction cord coiled inside, a slim cord packing instrument with a thin serrated blade tip, and a two-colour silicone putty in a small tub. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1621
+  ]
+ },
+ {
+  "id": "yt-cl3-tryin",
+  "prompt": "Close-up of three paper-thin tooth-shaped translucent ceramic veneer shells, each the outline of an upper front tooth, on a small dark holder, next to a small syringe of try-in paste and a tiny amber bottle of silane with a white microbrush. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1631
+  ]
+ },
+ {
+  "id": "yt-cl3-hf",
+  "prompt": "A single paper-thin tooth-shaped porcelain veneer shell lying inner side up on a small dark pad, a thin line of red etching gel on its inner surface from a small syringe, blue nitrile gloves and clear safety glasses on the sterile tray. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1641
+  ]
+ },
+ {
+  "id": "yt-cl3-cement",
+  "prompt": "On a sterile dental tray for veneer cementation: a small syringe of tooth-coloured resin cement with a mixing tip, a small syringe of blue etching gel, a roll of dental floss, and a cordless LED curing light with a small orange shield near its tip. Photorealistic, ultra detailed, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1651
+  ]
  }
 ]

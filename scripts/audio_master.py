@@ -52,6 +52,23 @@ def load_voice(folder: pathlib.Path):
     return x, [(l["start"], l["end"]) for l in meta["lines"]]
 
 
+def level_bed(bed: np.ndarray, win: float = 3.0) -> np.ndarray:
+    """Even out a dynamic track (panel 2026-12-26: a library track climbed 14 dB mid-reel): divide by its
+    own slow 3 s RMS envelope so the music keeps a constant short-term level before ducking.
+    Fades at the head/tail are kept (the envelope is floored at 10% of the median level)."""
+    b = bed if bed.ndim == 1 else bed.mean(1)
+    hop = int(.1 * SR)
+    w = max(1, int(win / .1))
+    e = np.array([np.sqrt(np.mean(b[i:i + hop] ** 2) + 1e-12) for i in range(0, len(b), hop)])
+    k = np.ones(w) / w
+    e = np.sqrt(np.convolve(e ** 2, k, "same"))
+    med = np.median(e)
+    e = np.maximum(e, med * .1)
+    g = np.repeat(med / e, hop)[:len(b)]
+    g = np.minimum(g, 4.0)                      # never lift quiet passages by more than 12 dB
+    return bed * (g if bed.ndim == 1 else g[:, None])
+
+
 def mix_bed(voice: np.ndarray, bed: np.ndarray, under_db: float = -22.0, pause_db: float = -16.0,
             attack: float = .12, release: float = .6) -> np.ndarray:
     """Music `under_db` below the voice while it speaks, rising only to `pause_db` in pauses.
@@ -69,7 +86,8 @@ def mix_bed(voice: np.ndarray, bed: np.ndarray, under_db: float = -22.0, pause_d
         cur = min(1.0, cur + a) if s else max(0.0, cur - r)
         g[i] = cur
     vrms = np.sqrt(np.mean(voice[:n][np.repeat(speaking, hop)[:n]] ** 2) + 1e-12)
-    b = bed[:n] if bed.ndim == 1 else bed[:n].mean(1)
+    bed = level_bed(bed[:n])
+    b = bed if bed.ndim == 1 else bed.mean(1)
     brms = np.sqrt(np.mean(b ** 2) + 1e-12)
     lv_speech = vrms * 10 ** (under_db / 20) / brms
     lv_pause = vrms * 10 ** (pause_db / 20) / brms
@@ -98,6 +116,8 @@ def pick_track(mood: str | None = None, seed: int = 0, avoid: list[str] | None =
     if not pool:
         return None, None
     avoid = set(avoid or [])
+    calm = [p for p in pool if (p[1].get("dyn_db") or 0) <= 14] or pool   # panel: no dance-like/dynamic beds
+    pool = calm
     cand = [p for p in pool if (not mood or p[1].get("mood") == mood) and p[1]["file"] not in avoid] or \
            [p for p in pool if p[1]["file"] not in avoid] or pool
     path, t = cand[seed % len(cand)]
