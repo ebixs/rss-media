@@ -1,0 +1,97 @@
+{
+ "video": "youtube/2026-12-21-set-composite-laminate/reel.mp4",
+ "probe": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "vcodec": "h264",
+  "pix_fmt": "yuv420p",
+  "v_bitrate_mbps": 4.04,
+  "acodec": "aac",
+  "a_bitrate_kbps": 228,
+  "duration_s": 149.5
+ },
+ "audio": {
+  "integrated_lufs": -16.0,
+  "lra_lu": 4.1,
+  "true_peak_dbtp": -2.4,
+  "clipped_samples": 0,
+  "longest_silence_s": 0.62,
+  "duration_s": 149.49
+ },
+ "checks": [
+  {
+   "check": "frame size",
+   "pass": true,
+   "value": "1080x1920",
+   "target": "1080x1920"
+  },
+  {
+   "check": "fps",
+   "pass": true,
+   "value": 30.0,
+   "target": "30"
+  },
+  {
+   "check": "codec",
+   "pass": true,
+   "value": "h264/yuv420p",
+   "target": "h264/yuv420p"
+  },
+  {
+   "check": "video bitrate",
+   "pass": true,
+   "value": 4.04,
+   "target": ">= 2.5 Mb/s (static scenes compress well)"
+  },
+  {
+   "check": "duration",
+   "pass": true,
+   "value": 149.5,
+   "target": "15-179 s"
+  },
+  {
+   "check": "loudness",
+   "pass": true,
+   "value": -16.0,
+   "target": "-16 LUFS"
+  },
+  {
+   "check": "true peak",
+   "pass": true,
+   "value": -2.4,
+   "target": "<= -1 dBTP"
+  },
+  {
+   "check": "clipping",
+   "pass": true,
+   "value": 0,
+   "target": "0 samples"
+  },
+  {
+   "check": "longest silence inside the voice",
+   "pass": true,
+   "value": 1.22,
+   "target": "< 2.5 s"
+  },
+  {
+   "check": "DNSMOS SIG (voice clarity)",
+   "pass": true,
+   "value": 3.5,
+   "target": ">= 3.3"
+  },
+  {
+   "check": "DNSMOS BAK (no noise/artefacts)",
+   "pass": true,
+   "value": 3.88,
+   "target": ">= 3.6"
+  },
+  {
+   "check": "DNSMOS OVRL",
+   "pass": true,
+   "value": 3.15,
+   "target": ">= 3.0"
+  }
+ ],
+ "verdict": "PASS"
+}
