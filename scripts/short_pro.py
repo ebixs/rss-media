@@ -118,6 +118,8 @@ ICONS = {
     "drop": '<path d="M50 6 Q80 46 80 64 A30 30 0 0 1 20 64 Q20 46 50 6 Z" fill="#5AB0E8" stroke="#fff" stroke-width="5"/>',
     "moon": '<path d="M62 10 A42 42 0 1 0 90 66 A34 34 0 1 1 62 10 Z" fill="#F4D35E"/>',
     "tooth": '<path d="M20 22 Q20 6 38 8 Q50 12 62 8 Q80 6 80 22 Q82 40 74 54 L68 90 Q64 96 60 88 L54 64 Q50 58 46 64 L40 88 Q36 96 32 90 L26 54 Q18 40 20 22 Z" fill="#FBF8F0" stroke="#C9C0AC" stroke-width="5"/>',
+    "chat": '<path d="M12 18 Q12 8 22 8 L78 8 Q88 8 88 18 L88 58 Q88 68 78 68 L44 68 L24 88 L26 68 L22 68 Q12 68 12 58 Z" fill="#fff" stroke="#5458DA" stroke-width="6"/><circle cx="34" cy="38" r="6" fill="#5458DA"/><circle cx="50" cy="38" r="6" fill="#5458DA"/><circle cx="66" cy="38" r="6" fill="#5458DA"/>',
+    "goggles": '<path d="M8 40 Q8 28 20 28 L80 28 Q92 28 92 40 L92 56 Q92 70 78 70 L62 70 Q56 70 54 62 L52 56 Q50 52 48 56 L46 62 Q44 70 38 70 L22 70 Q8 70 8 56 Z" fill="#BFE3FF" stroke="#13202B" stroke-width="5"/>',
     "dentist": '<circle cx="50" cy="32" r="18" fill="#fff"/><path d="M18 94 Q18 58 50 58 Q82 58 82 94 Z" fill="#fff"/><path d="M40 62 L50 76 L60 62" fill="#2F86C8"/>',
 }
 
@@ -323,7 +325,14 @@ def page(sc, T, folder):
         a, b = T["L"][i]
         b = min(b + sc.get("gap", .5) * .8, T["end_at"])
         cls = "sub hook" if ln.get("hook") else "sub"
-        subs.append(f'<p class="{cls}" style="{an("sub", b - a, a, ease="linear")}"><span>{ln["text"]}</span></p>')
+        # "parts": [["first half", 0], ["second half", 3.4]] = one caption per spoken phrase (offset s from line start),
+        # so no caption needs more than 2 lines; "\n" in a text forces a line break at a natural place.
+        parts = ln.get("parts") or [[ln["text"], 0]]
+        for k, (txt, off) in enumerate(parts):
+            pa = a + off
+            pb = (a + parts[k + 1][1]) if k + 1 < len(parts) else b
+            txt = txt.replace("\n", "<br>")
+            subs.append(f'<p class="{cls}" style="{an("sub", pb - pa, pa, ease="linear")}"><span>{txt}</span></p>')
     end = sc["end"]
     e0 = T["end_at"]
     prog = f'<div class="prog" style="{an("prog", e0, 0, ease="linear")}"></div>'
@@ -361,7 +370,7 @@ section {{ opacity: 0; }}
 .cmp p {{ margin-top: 18px; line-height: 1.4; }}
 .cut {{ position: absolute; left: 0; top: 0; filter: drop-shadow(0 24px 30px rgba(0,0,0,.45)); }}
 .sweep {{ position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.28) 50%, transparent 60%) no-repeat; background-size: 300% 100%; }}
-.stamp {{ position: absolute; transform: translate(-50%,-50%) rotate(var(--r)); white-space: nowrap; font-weight: 900; letter-spacing: 3px; padding: 6px 28px; border: 10px solid; border-radius: 18px; background: rgba(255,255,255,.88); box-shadow: 0 10px 30px rgba(0,0,0,.35); }}
+.stamp {{ position: absolute; left: 0; top: 0; transform: translate(-50%,-50%) rotate(var(--r)); white-space: nowrap; font-weight: 900; letter-spacing: 3px; padding: 6px 28px; border: 10px solid; border-radius: 18px; background: rgba(255,255,255,.88); box-shadow: 0 10px 30px rgba(0,0,0,.35); }}
 .timer {{ position: absolute; }}
 .timer svg {{ position: absolute; inset: 0; }}
 .tnums {{ position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 900; }}
@@ -375,7 +384,7 @@ section {{ opacity: 0; }}
 .sd.cur {{ background: #FFD84D; color: {INK}; width: 112px; height: 112px; font-size: 56px; }}
 .spulse {{ position: absolute; inset: 0; border-radius: 50%; border: 5px solid #FFD84D; }}
 .flash {{ position: absolute; inset: 0; background: #fff; opacity: 0; }}
-.sub {{ position: absolute; left: 60px; right: 60px; top: 1470px; text-align: center; opacity: 0; }}
+.sub {{ position: absolute; left: 60px; right: 60px; bottom: 330px; text-align: center; opacity: 0; }}
 .sub span {{ display: inline-block; background: rgba(255,255,255,.96); color: {INK}; font-weight: 800; font-size: 50px; line-height: 1.55; padding: 22px 40px;
   border-radius: 34px; box-shadow: 0 12px 34px rgba(0,0,0,.35); text-wrap: balance; }}
 .sub.hook span {{ background: {INK}; color: #fff; font-weight: 900; font-size: 60px; }}
