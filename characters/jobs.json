@@ -1891,44 +1891,5 @@
   "seeds": [
    1651
   ]
- },
- {
-  "id": "pose-mahtab-sleepy",
-  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, sleepy and tired, a small gentle yawn covered by one hand, half-closed eyes, no bag. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
-  "refs": [
-   "characters/ref/mahtab.jpg"
-  ],
-  "width": 1024,
-  "height": 1024,
-  "seeds": [
-   409
-  ],
-  "cut": "mahtab-sleepy"
- },
- {
-  "id": "pose-ebrahim-chair",
-  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, sitting on a simple wooden chair, tablet resting on his knees held with both hands, kind attentive smile, no patient. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
-  "refs": [
-   "characters/ref/ebrahim.jpg"
-  ],
-  "width": 1024,
-  "height": 1024,
-  "seeds": [
-   936
-  ],
-  "cut": "ebrahim-chair"
- },
- {
-  "id": "pose-mahtab-prescription",
-  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, holding a blank white prescription sheet in one hand and showing it to the viewer, other hand relaxed, friendly explaining smile, no writing on the sheet, no bag. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
-  "refs": [
-   "characters/ref/mahtab.jpg"
-  ],
-  "width": 1024,
-  "height": 1024,
-  "seeds": [
-   124
-  ],
-  "cut": "mahtab-prescription"
  }
 ]
