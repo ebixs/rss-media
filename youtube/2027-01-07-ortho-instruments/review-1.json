@@ -1,0 +1,60 @@
+{
+ "stage": 1,
+ "date": "2026-12-26",
+ "reviewers": [
+  {
+   "role": "director",
+   "score": 7,
+   "verdict": "FIX",
+   "applied": [
+    "hook line shortened",
+    "line 1 says 'seven' to anchor the 0→7 counter",
+    "line 6 split in two",
+    "bonus badge for elastic ligatures (not 8/7)",
+    "L3 new still: typodont with retractor in place",
+    "cut-outs: tucker, distal end cutter",
+    "step counter on every numbered item",
+    "no shot >3 s without a new overlay (to do in short.json once stills exist)"
+   ]
+  },
+  {
+   "role": "dental accuracy",
+   "score": 8,
+   "verdict": "FIX",
+   "applied": [
+    "sterilization line limited to reusable instruments; single-use ties/rings thrown away",
+    "'many' distal end cutters hold the cut piece",
+    "Weingart: brackets and molar tubes",
+    "tucker tucks the end under the wire",
+    "field 'clear and dry'"
+   ]
+  },
+  {
+   "role": "patient safety + content editor",
+   "score": 7,
+   "verdict": "FIX",
+   "applied": [
+    "spoken patient line: no DIY wire fixes, call your orthodontist",
+    "softened absolutes (most trays, many cutters)",
+    "retractor: lips and cheeks, easier to see and keep dry",
+    "description list matches spoken numbering",
+    "dropped '90 seconds'",
+    "end card adds RSS line and #0E6E78"
+   ]
+  },
+  {
+   "role": "seo + marketing",
+   "score": 7,
+   "verdict": "FIX",
+   "applied": [
+    "title: 'Orthodontic Instruments: 7 Tools That Only Look the Same #Shorts' (64)",
+    "CTA 'type 1 or 2' + subscribe ask in voice and description",
+    "Persian tags swapped for English variants",
+    "proposed playlist 'Dental Assistant Training | English Shorts'",
+    "suggest re-check pending (TubeAlfred 0 credits; free autocomplete host blocked by proxy)"
+   ]
+  }
+ ],
+ "mean_before": 7.25,
+ "note": "Hashtags kept at 4 (#orthodontics #dentalassistant #braces #Shorts)."
+}
