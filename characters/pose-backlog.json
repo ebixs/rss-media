@@ -193,5 +193,15 @@
   "name": "mahtab-sleepy",
   "ref": "mahtab",
   "pose": "sleepy and tired, a small gentle yawn covered by one hand, half-closed eyes, no bag"
+ },
+ {
+  "name": "ebrahim-chair",
+  "ref": "ebrahim",
+  "pose": "sitting on a simple wooden chair, tablet resting on his knees held with both hands, kind attentive smile, no patient"
+ },
+ {
+  "name": "mahtab-prescription",
+  "ref": "mahtab",
+  "pose": "holding a blank white prescription sheet in one hand and showing it to the viewer, other hand relaxed, friendly explaining smile, no writing on the sheet, no bag"
  }
 ]
