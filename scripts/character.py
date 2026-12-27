@@ -23,15 +23,37 @@ def small_png(path: pathlib.Path) -> bytes:
     return buf.getvalue()
 
 
+def accounts() -> list[tuple[str, str]]:
+    """Free Workers AI accounts in the order they are tried (reel, main, third)."""
+    out = []
+    for a, t in [("CF_REEL_ACCOUNT_ID", "CF_REEL_API_TOKEN"), ("CF_ACCOUNT_ID", "CF_API_TOKEN"),
+                 ("CF3_ACCOUNT_ID", "CF3_API_TOKEN")]:
+        acc, tok = (os.environ.get(a) or "").strip(), (os.environ.get(t) or "").strip()
+        if acc and tok and (acc, tok) not in out:
+            out.append((acc, tok))
+    return out
+
+
+_EXHAUSTED: set[int] = set()
+
+
 def run(prompt: str, refs: list[pathlib.Path], w: int, h: int, seed: int) -> bytes:
-    try:
-        return run_on(prompt, refs, w, h, seed, os.environ.get("CF_REEL_ACCOUNT_ID") or os.environ["CF_ACCOUNT_ID"],
-                      os.environ.get("CF_REEL_API_TOKEN") or os.environ["CF_API_TOKEN"])
-    except RuntimeError as err:
-        if "429" not in str(err) or not os.environ.get("CF_REEL_ACCOUNT_ID"):
-            raise
-        print("reel account quota used up; using the main account")
-        return run_on(prompt, refs, w, h, seed, os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"])
+    accs = accounts()
+    if not accs:
+        raise RuntimeError("no Cloudflare account configured")
+    last = None
+    for i, (acc, tok) in enumerate(accs):
+        if i in _EXHAUSTED:
+            continue
+        try:
+            return run_on(prompt, refs, w, h, seed, acc, tok)
+        except RuntimeError as err:
+            if "429" not in str(err):
+                raise
+            _EXHAUSTED.add(i)
+            last = err
+            print(f"account {i + 1}/{len(accs)} daily quota used up; trying the next one")
+    raise last or RuntimeError("HTTP 429: all accounts used up")
 
 
 def run_on(prompt, refs, w, h, seed, acc, tok) -> bytes:
