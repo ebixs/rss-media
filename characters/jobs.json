@@ -1891,5 +1891,35 @@
   "seeds": [
    1651
   ]
+ },
+ {
+  "id": "concept-pills-boxes-hero",
+  "prompt": "Photorealistic studio product photo of three plain blank white cardboard medicine boxes standing in a row with two silver foil blister strips of round white tablets lying in front of them, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   5588,
+   2101
+  ]
+ },
+ {
+  "id": "concept-pills-bowl-loose",
+  "prompt": "Photorealistic studio product photo of a white ceramic bowl heaped with loose mixed pills and capsules of different colours and shapes, a few spilling onto the surface, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   6820,
+   8385
+  ]
+ },
+ {
+  "id": "concept-pills-blister-box",
+  "prompt": "Photorealistic studio product photo of one plain blank white cardboard medicine box with a silver foil blister strip of round white tablets half pulled out of it, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   4020,
+   7475
+  ]
  }
 ]
