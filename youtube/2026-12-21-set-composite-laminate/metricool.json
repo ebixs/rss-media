@@ -1,11 +1,14 @@
 {
- "post_id": 486419216,
- "uuid": "3766341897277686778",
+ "post_id": 487688621,
+ "uuid": "8489197222639321385",
  "network": "youtube",
  "type": "short",
- "publish_at": "2027-01-02T20:00:00+03:30",
+ "publish_at": "2026-12-27T20:00:00+03:30",
  "duration": 144.4,
  "voice": "owner recording (enhanced, DeepFilterNet)",
- "result": "draft (postponed: stage-2 gate failed 2026-12-26)",
- "rerender": "2026-12-26 natural voice chain + library bed (CC BY credit in description)"
+ "result": "published",
+ "rerender": "2026-12-26 natural voice chain + library bed (CC BY credit in description)",
+ "youtube_id": "QzvAB_mpWiY",
+ "url": "https://www.youtube.com/shorts/QzvAB_mpWiY",
+ "verified_by": "publish watchdog 2026-12-27"
 }
