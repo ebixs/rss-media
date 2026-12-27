@@ -1,1 +1,9 @@
-{"result":"not_published","reason":"Character images workflow failed: Cloudflare Workers AI daily free allocation (10,000 neurons) exhausted, HTTP 429 code 4006 on all 6 renders (run 52067928261). No photoreal object images available; using paid image tools is outside the no-credits rule. Sunday rule: do not publish.","episode":6,"hookscore":80.0,"caption_lint":"READY","human_score":69.3}
+{
+ "result": "NOT_SCHEDULED",
+ "reason": "Character images workflow failed: Cloudflare Workers AI daily free allocation (10,000 neurons) exhausted, HTTP 429 code 4006 on all 6 renders (run 52067928261). No photoreal object images available; using paid image tools is outside the no-credits rule. Sunday rule: do not publish.",
+ "episode": 6,
+ "hookscore": 80.0,
+ "caption_lint": "READY",
+ "human_score": 69.3,
+ "checked_at": "2026-12-27T20:59:03+03:30"
+}
