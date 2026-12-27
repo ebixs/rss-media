@@ -195,7 +195,11 @@ def build(sc: dict, out: pathlib.Path, stills: dict | None = None) -> pathlib.Pa
         t = pathlib.Path(tmp)
         (t / "reel.html").write_text(page(sc), encoding="utf-8")
         # owner 2026-12-25: licensed calm track (Openverse CC0/CC BY) instead of code-synthesised music
-        path, meta = audio_master.pick_track(sc.get("mood", "calm-piano"), sc.get("seed", 11))
+        # "music": "platform" (owner 2026-12-26) = no baked bed; Instagram catalog music is attached at scheduling
+        if sc.get("music") == "platform":
+            path, meta = None, None
+        else:
+            path, meta = audio_master.pick_track(sc.get("mood", "calm-piano"), sc.get("seed", 11))
         n = int(total * music.SR)
         b = audio_master.load_bed(path, n) if path else np.zeros(n, np.float32)
         if meta:

@@ -1,0 +1,61 @@
+{
+ "video": "posts/2026-12-27-mafhoom-daroo-basteh/reel.mp4",
+ "probe": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "vcodec": "h264",
+  "pix_fmt": "yuv420p",
+  "v_bitrate_mbps": 3.62,
+  "acodec": "aac",
+  "a_bitrate_kbps": 2,
+  "duration_s": 34.5
+ },
+ "audio": {
+  "integrated_lufs": -70.0,
+  "lra_lu": 0.0,
+  "true_peak_dbtp": null,
+  "clipped_samples": 0,
+  "longest_silence_s": 34.5,
+  "duration_s": 34.5
+ },
+ "checks": [
+  {
+   "check": "frame size",
+   "pass": true,
+   "value": "1080x1920",
+   "target": "1080x1920"
+  },
+  {
+   "check": "fps",
+   "pass": true,
+   "value": 30.0,
+   "target": "30"
+  },
+  {
+   "check": "codec",
+   "pass": true,
+   "value": "h264/yuv420p",
+   "target": "h264/yuv420p"
+  },
+  {
+   "check": "video bitrate",
+   "pass": true,
+   "value": 3.62,
+   "target": ">= 2.5 Mb/s (static scenes compress well)"
+  },
+  {
+   "check": "duration",
+   "pass": true,
+   "value": 34.5,
+   "target": "15-90 s"
+  },
+  {
+   "check": "audio",
+   "pass": true,
+   "value": "silent track",
+   "target": "silent only if Instagram adds licensed music at publish"
+  }
+ ],
+ "verdict": "PASS"
+}

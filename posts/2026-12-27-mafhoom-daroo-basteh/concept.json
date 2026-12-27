@@ -1,0 +1,86 @@
+{
+ "total": 34.5,
+ "end_at": 31.0,
+ "seed": 27,
+ "music": "platform",
+ "images": {
+  "bowl": "characters/out/concept-pills-bowl-loose-6820.jpg",
+  "blister": "characters/out/concept-pills-blister-box-4020.jpg",
+  "boxes": "characters/out/concept-pills-boxes-hero-5588.jpg"
+ },
+ "anchors": {},
+ "beats": [
+  {
+   "kind": "hero",
+   "start": 0,
+   "end": 3.4,
+   "image": "bowl",
+   "text": "قرص‌ها رو تو ظرف یا کیسه نریزید!"
+  },
+  {
+   "kind": "focus",
+   "start": 3.4,
+   "end": 9.4,
+   "image": "bowl",
+   "ring": [
+    0.5,
+    0.71,
+    0.19
+   ],
+   "label": "قرص بی‌نام",
+   "big": "کدومه؟",
+   "text": "بیرون از بسته، اسم دارو و تاریخ انقضا معلوم نیست و ممکنه قرص اشتباه بخورید."
+  },
+  {
+   "kind": "focus",
+   "start": 9.4,
+   "end": 15.4,
+   "image": "blister",
+   "ring": [
+    0.66,
+    0.55,
+    0.19
+   ],
+   "label": "بستهٔ خودش",
+   "big": "تو بسته.",
+   "text": "دارو رو تو بستهٔ خودش نگه دارید؛ مگر اینکه داروساز جعبهٔ قرص آماده کرده باشه."
+  },
+  {
+   "kind": "focus",
+   "start": 15.4,
+   "end": 21.4,
+   "image": "boxes",
+   "ring": [
+    0.5,
+    0.47,
+    0.42
+   ],
+   "label": "همه یه جا",
+   "big": "نشون بدید.",
+   "text": "همهٔ داروها، حتی گیاهی و بدون‌نسخه، رو یه جا بذارید، فهرستشون رو بنویسید و به پزشک یا پرستار نشون بدید."
+  },
+  {
+   "kind": "checklist",
+   "start": 21.4,
+   "end": 28.0,
+   "title": "بعد از خوردن دارو اگه:",
+   "step": 1.1,
+   "items": [
+    "تنگی نفس ناگهانی",
+    "تورم صورت، لب یا زبان",
+    "غش یا کهیر گسترده"
+   ],
+   "alarm": "فوراً با ۱۱۵ تماس بگیرید"
+  },
+  {
+   "kind": "takeaway",
+   "start": 28.0,
+   "end": 31.0,
+   "text": "دارو تو بستهٔ خودش، فهرستش روی کاغذ."
+  }
+ ],
+ "end": {
+  "tag": "پرستار در منزل",
+  "phone": "۰۹۱۹۰۴۲۳۴۰۰"
+ }
+}
