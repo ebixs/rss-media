@@ -1,9 +1,1 @@
-{
-  "ok": false,
-  "format": "concept",
-  "engine": "prebuilt",
-  "candidates": [
-    "reel.mp4",
-    "cover.jpg"
-  ]
-}
+{"ok": true, "format": "concept", "engine": "prebuilt", "scheduled": "2026-12-28T18:00"}
