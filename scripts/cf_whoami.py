@@ -23,3 +23,23 @@ if ra and rt:
     r = get(f"https://api.cloudflare.com/client/v4/accounts/{ra}/tokens/verify")
     u2 = get("https://api.cloudflare.com/client/v4/user/tokens/verify")
     print("reel token verify (account / user):", r.get("success") or r.get("http"), "/", u2.get("success") or u2.get("http"))
+
+# third free account (owner 2026-12-27): only presence + token check, nothing secret printed
+import os as _os, json as _json, urllib.request as _u, urllib.error as _e
+_a, _t = (_os.environ.get("CF3_ACCOUNT_ID") or "").strip(), (_os.environ.get("CF3_API_TOKEN") or "").strip()
+print("CF3 account set:", bool(_a), "| token set:", bool(_t))
+if _a and _t:
+    for _url in (f"https://api.cloudflare.com/client/v4/accounts/{_a}/tokens/verify",
+                 "https://api.cloudflare.com/client/v4/user/tokens/verify"):
+        try:
+            with _u.urlopen(_u.Request(_url, headers={"Authorization": f"Bearer {_t}"}), timeout=30) as r:
+                print("CF3 token verify:", _json.loads(r.read()).get("result", {}).get("status")); break
+        except _e.HTTPError as x:
+            print("CF3 token verify http", x.code)
+    try:
+        _req = _u.Request(f"https://api.cloudflare.com/client/v4/accounts/{_a}/ai/models/search?per_page=1",
+                          headers={"Authorization": f"Bearer {_t}"})
+        with _u.urlopen(_req, timeout=30) as r:
+            print("CF3 Workers AI access:", _json.loads(r.read()).get("success"))
+    except _e.HTTPError as x:
+        print("CF3 Workers AI access http", x.code)
