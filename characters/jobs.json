@@ -1948,5 +1948,72 @@
   "seeds": [
    1523
   ]
+ },
+ {
+  "id": "yt-pw5-set",
+  "prompt": "Flat lay on a clean white clinic counter, neatly arranged dental impression kit: a black handheld impression dispensing gun loaded with a two-barrel side-by-side plastic cartridge of light green material, three spare white-and-green helical static mixing tips, a few small clear intraoral tips, one U-shaped perforated metal stock impression tray with a straight handle and raised walls, and two small round white tubs of putty with blue scoops, one white and one light blue. Photorealistic, ultra detailed, sharp focus, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1601,
+   1602
+  ]
+ },
+ {
+  "id": "yt-pw5-load",
+  "prompt": "A hand in a blue nitrile glove holding by its straight handle a U-shaped perforated metal stock dental impression tray with raised side walls and holes over the whole floor, the horseshoe-shaped channel evenly filled with smooth light blue silicone putty, clean white clinic counter behind. Photorealistic, ultra detailed, sharp focus, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1611
+  ]
+ },
+ {
+  "id": "yt-pw5-seat",
+  "prompt": "A hand in a blue nitrile glove pressing one U-shaped perforated metal stock impression tray with a straight handle, filled with light blue putty, down onto the upper teeth of a white plastic dental training model (typodont) with pink gums, tray fully seated over the teeth, clinic counter, side view. Photorealistic, ultra detailed, sharp focus, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1621,
+   1622
+  ]
+ },
+ {
+  "id": "yt-pw5-cartridge",
+  "prompt": "Close-up of a two-barrel side-by-side plastic dental cartridge of light green impression material held upright in a blue nitrile gloved hand, no mixing tip attached, two small round outlets at the top, each with a tiny equal bead of light green material, a white gauze pad below. Photorealistic, ultra detailed, sharp focus, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1631,
+   1632
+  ]
+ },
+ {
+  "id": "yt-pw5-prep",
+  "prompt": "Close-up on a white plastic dental training model (typodont) with pink gums: one molar is prepared for a crown, its crown reduced to a smaller tapered stump with a clear margin, and a clear plastic intraoral tip on a white helical mixing tip is syringing a thin bead of light green wash material around the margin of the prepared tooth. Photorealistic, ultra detailed, sharp focus, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1641,
+   1642
+  ]
+ },
+ {
+  "id": "yt-pw5-rinse",
+  "prompt": "A hand in a blue nitrile glove holding a set two-layer dental impression in a U-shaped perforated metal stock tray under running tap water in a stainless steel sink: light blue putty with a thin smooth light green wash layer showing sharp negative tooth imprints. Photorealistic, ultra detailed, sharp focus, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1651
+  ]
+ },
+ {
+  "id": "yt-pw5-bag",
+  "prompt": "A set two-layer dental impression, light blue putty with a light green wash layer in a U-shaped perforated metal stock tray, sealed inside a clear zip-lock plastic bag lying on a clean white clinic counter, a blank white sticker label on the bag, a white spray bottle in soft focus behind. Photorealistic, ultra detailed, sharp focus, natural soft light, realistic colors, shallow depth of field, cinematic medical photography, vertical composition. No text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1661
+  ]
  }
 ]
