@@ -6,10 +6,10 @@
   "fps": 30.0,
   "vcodec": "h264",
   "pix_fmt": "yuv420p",
-  "v_bitrate_mbps": 4.57,
+  "v_bitrate_mbps": 2.6,
   "acodec": "aac",
-  "a_bitrate_kbps": 227,
-  "duration_s": 144.7
+  "a_bitrate_kbps": 128,
+  "duration_s": 144.71
  },
  "audio": {
   "integrated_lufs": -16.0,
@@ -41,13 +41,13 @@
   {
    "check": "video bitrate",
    "pass": true,
-   "value": 4.57,
+   "value": 2.6,
    "target": ">= 2.5 Mb/s (static scenes compress well)"
   },
   {
    "check": "duration",
    "pass": true,
-   "value": 144.7,
+   "value": 144.71,
    "target": "15-179 s"
   },
   {
@@ -75,10 +75,22 @@
    "target": "< 2.5 s"
   },
   {
-   "check": "DNSMOS",
+   "check": "DNSMOS SIG (voice clarity)",
    "pass": true,
-   "value": "DNSMOS unavailable: HTTP Error 403: Forbidden",
-   "target": "skipped"
+   "value": 3.59,
+   "target": ">= 3.3"
+  },
+  {
+   "check": "DNSMOS BAK (no noise/artefacts)",
+   "pass": true,
+   "value": 3.85,
+   "target": ">= 3.6"
+  },
+  {
+   "check": "DNSMOS OVRL",
+   "pass": true,
+   "value": 3.2,
+   "target": ">= 3.0"
   }
  ],
  "verdict": "PASS"
