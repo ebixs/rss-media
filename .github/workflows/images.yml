@@ -44,6 +44,10 @@ jobs:
           CF_REEL_API_TOKEN: ${{ secrets.CF_REEL_API_TOKEN }}
           CF3_ACCOUNT_ID: ${{ secrets.CF3_ACCOUNT_ID }}
           CF3_API_TOKEN: ${{ secrets.CF3_API_TOKEN }}
+          CF4_ACCOUNT_ID: ${{ secrets.CF4_ACCOUNT_ID }}
+          CF4_API_TOKEN: ${{ secrets.CF4_API_TOKEN }}
+          CF5_ACCOUNT_ID: ${{ secrets.CF5_ACCOUNT_ID }}
+          CF5_API_TOKEN: ${{ secrets.CF5_API_TOKEN }}
         run: python scripts/generate.py
 
       - name: Commit images

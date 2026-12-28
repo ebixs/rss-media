@@ -27,7 +27,8 @@ def accounts() -> list[tuple[str, str]]:
     """Free Workers AI accounts in the order they are tried (reel, main, third)."""
     out = []
     for a, t in [("CF_REEL_ACCOUNT_ID", "CF_REEL_API_TOKEN"), ("CF_ACCOUNT_ID", "CF_API_TOKEN"),
-                 ("CF3_ACCOUNT_ID", "CF3_API_TOKEN")]:
+                 ("CF3_ACCOUNT_ID", "CF3_API_TOKEN"), ("CF4_ACCOUNT_ID", "CF4_API_TOKEN"),
+                 ("CF5_ACCOUNT_ID", "CF5_API_TOKEN")]:
         acc, tok = (os.environ.get(a) or "").strip(), (os.environ.get(t) or "").strip()
         if acc and tok and (acc, tok) not in out:
             out.append((acc, tok))
