@@ -3,7 +3,7 @@
  "seed": 53,
  "lead": 0.5,
  "gap": 0.4,
- "end_secs": 4.5,
+ "end_secs": 8,
  "lines": [
   {
    "text": "چرا قالب پوتی گاهی اصلاً سفت نمی‌شه؟ مقصرش می‌تونه دستکش شما باشه!",
@@ -317,8 +317,8 @@
     {
      "type": "stamp",
      "text": "مقصر: لاتکس!",
-     "x": 600,
-     "y": 560,
+     "x": 580,
+     "y": 600,
      "color": "#DC2626",
      "rot": -8,
      "size": 80,
@@ -335,15 +335,15 @@
     {
      "type": "icon",
      "name": "warning",
-     "x": 240,
-     "y": 560,
+     "x": 150,
+     "y": 420,
      "size": 150,
      "at": "L0+4.2"
     }
    ]
   },
   "s1": {
-   "image": "characters/out/yt-pw4-seat-1512.jpg",
+   "image": "characters/out/yt-pw5-seat-1622.jpg",
    "move": "orbit",
    "strength": 1.0,
    "elements": [
@@ -365,9 +365,9 @@
     },
     {
      "type": "ring",
-     "x": 620,
-     "y": 820,
-     "r": 270,
+     "x": 600,
+     "y": 980,
+     "r": 250,
      "color": "#5AD1FF",
      "at": "L1+1.4"
     },
@@ -375,9 +375,9 @@
      "type": "callout",
      "text": "تری",
      "x": 220,
-     "y": 1000,
-     "px": 520,
-     "py": 900,
+     "y": 700,
+     "px": 540,
+     "py": 930,
      "cls": "dark",
      "at": "L1+2.4"
     },
@@ -385,14 +385,14 @@
      "type": "icon",
      "name": "check",
      "x": 880,
-     "y": 1250,
+     "y": 1200,
      "size": 130,
      "at": "L1+3.6"
     }
    ]
   },
   "s2": {
-   "image": "characters/out/yt-pw-set-811.jpg",
+   "image": "characters/out/yt-pw5-set-1601.jpg",
    "move": "push",
    "strength": 1.0,
    "elements": [
@@ -413,50 +413,57 @@
     },
     {
      "type": "callout",
-     "text": "بیس",
-     "x": 200,
-     "y": 1080,
-     "px": 380,
-     "py": 900,
+     "text": "بیس و کاتالیست",
+     "x": 700,
+     "y": 460,
+     "px": 880,
+     "py": 620,
      "cls": "dark",
      "at": "L2+3.1"
     },
     {
-     "type": "callout",
-     "text": "کاتالیست",
-     "x": 880,
-     "y": 880,
-     "px": 660,
-     "py": 720,
-     "cls": "dark",
-     "at": "L2+3.8"
+     "type": "ring",
+     "x": 900,
+     "y": 920,
+     "r": 110,
+     "color": "#5AD1FF",
+     "at": "L2+3.6"
     },
     {
      "type": "callout",
      "text": "تفنگ واش",
-     "x": 880,
-     "y": 1320,
-     "px": 860,
-     "py": 1150,
+     "x": 700,
+     "y": 1180,
+     "px": 470,
+     "py": 950,
      "cls": "dark",
-     "at": "L2+5.5"
+     "at": "L2+5.4"
+    },
+    {
+     "type": "callout",
+     "text": "سر میکس",
+     "x": 300,
+     "y": 1000,
+     "px": 180,
+     "py": 1150,
+     "cls": "ok",
+     "at": "L2+6.6"
     },
     {
      "type": "ring",
-     "x": 860,
-     "y": 1150,
-     "r": 150,
+     "x": 160,
+     "y": 1330,
+     "r": 90,
      "color": "#FFD84D",
-     "at": "L2+6.4"
+     "at": "L2+8.0"
     },
     {
-     "type": "checklist",
-     "items": [
-      "سر میکس",
-      "سر داخل دهانی"
-     ],
-     "y": 460,
-     "at": "L2+7.4"
+     "type": "label",
+     "text": "سر داخل دهانی",
+     "x": 290,
+     "y": 1240,
+     "cls": "ok",
+     "at": "L2+8.0"
     }
    ]
   },
@@ -659,10 +666,10 @@
     },
     {
      "type": "arrow",
-     "x1": 200,
-     "y1": 1250,
-     "x2": 620,
-     "y2": 1250,
+     "x1": 180,
+     "y1": 1150,
+     "x2": 420,
+     "y2": 1020,
      "curve": 0.35,
      "at": "L6+0.6"
     },
@@ -680,9 +687,10 @@
      "type": "label",
      "text": "رگه دارد: هنوز زود است",
      "x": 540,
-     "y": 1320,
+     "y": 1250,
      "cls": "bad",
-     "at": "L6+3.0"
+     "at": "L6+3.0",
+     "until": "L6+5.0"
     },
     {
      "type": "icon",
@@ -695,7 +703,7 @@
    ]
   },
   "s7": {
-   "image": "characters/out/yt-pw3-load-1412.jpg",
+   "image": "characters/out/yt-pw5-load-1611.jpg",
    "move": "push",
    "strength": 1.1,
    "elements": [
@@ -716,34 +724,34 @@
     },
     {
      "type": "ring",
-     "x": 820,
-     "y": 1060,
-     "r": 250,
+     "x": 520,
+     "y": 980,
+     "r": 240,
      "color": "#5AD1FF",
      "at": "L7+0.6"
     },
     {
      "type": "callout",
      "text": "پخش یکنواخت",
-     "x": 300,
-     "y": 1150,
-     "px": 700,
-     "py": 1050,
+     "x": 280,
+     "y": 620,
+     "px": 480,
+     "py": 920,
      "cls": "ok",
      "at": "L7+1.2"
     },
     {
      "type": "icon",
      "name": "dentist",
-     "x": 250,
-     "y": 760,
-     "size": 170,
+     "x": 860,
+     "y": 560,
+     "size": 160,
      "at": "L7+2.6"
     }
    ]
   },
   "s8": {
-   "image": "characters/out/yt-pw3-load-1412.jpg",
+   "image": "characters/out/yt-pw5-load-1611.jpg",
    "move": "rise",
    "strength": 1.0,
    "elements": [
@@ -763,54 +771,54 @@
      "at": "L8+0.1"
     },
     {
-     "type": "title",
-     "text": "جا برای واش",
-     "y": 520,
-     "size": 92,
-     "color": "#fff",
-     "at": "L8+1.0"
-    },
-    {
      "type": "icon",
      "name": "clock",
-     "x": 280,
-     "y": 900,
-     "size": 170,
+     "x": 200,
+     "y": 560,
+     "size": 160,
      "at": "L8+0.5",
      "until": "L8+3.8"
     },
     {
      "type": "label",
      "text": "اول: سفت شدن پوتی",
-     "x": 330,
-     "y": 1100,
+     "x": 540,
+     "y": 560,
      "cls": "dark",
-     "at": "L8+1.6",
+     "at": "L8+1.4",
      "until": "L8+3.8"
     },
     {
-     "type": "ring",
-     "x": 820,
-     "y": 1060,
-     "r": 230,
-     "color": "#A7F3C0",
+     "type": "title",
+     "text": "جا برای واش",
+     "y": 520,
+     "size": 92,
+     "color": "#fff",
      "at": "L8+4.0"
+    },
+    {
+     "type": "ring",
+     "x": 520,
+     "y": 960,
+     "r": 200,
+     "color": "#A7F3C0",
+     "at": "L8+4.4"
     },
     {
      "type": "particles",
      "kind": "sparkle",
      "motion": "drift",
-     "x": 820,
-     "y": 1060,
-     "w": 360,
-     "h": 300,
+     "x": 520,
+     "y": 960,
+     "w": 320,
+     "h": 240,
      "count": 10,
-     "at": "L8+5.0"
+     "at": "L8+5.2"
     }
    ]
   },
   "s9": {
-   "image": "characters/out/yt-pw-gun-844.jpg",
+   "image": "characters/out/yt-pw5-cartridge-1631.jpg",
    "move": "rise",
    "strength": 1.0,
    "elements": [
@@ -831,37 +839,45 @@
     },
     {
      "type": "callout",
-     "text": "کارتریج",
-     "x": 200,
-     "y": 560,
-     "px": 480,
-     "py": 700,
+     "text": "کارتریج دوقلو",
+     "x": 820,
+     "y": 900,
+     "px": 620,
+     "py": 900,
      "cls": "dark",
      "at": "L9+0.6"
     },
     {
      "type": "ring",
-     "x": 520,
-     "y": 1200,
-     "r": 130,
+     "x": 400,
+     "y": 560,
+     "r": 80,
      "color": "#FFD84D",
-     "at": "L9+2.8"
+     "at": "L9+3.0"
+    },
+    {
+     "type": "ring",
+     "x": 640,
+     "y": 560,
+     "r": 80,
+     "color": "#FFD84D",
+     "at": "L9+3.3"
     },
     {
      "type": "label",
      "text": "هر دو خروجی هم‌سطح",
      "x": 540,
-     "y": 1320,
+     "y": 1250,
      "cls": "ok",
-     "at": "L9+3.6"
+     "at": "L9+4.6"
     },
     {
      "type": "icon",
      "name": "check",
-     "x": 860,
-     "y": 900,
+     "x": 870,
+     "y": 620,
      "size": 130,
-     "at": "L9+5.2"
+     "at": "L9+5.6"
     }
    ]
   },
@@ -880,8 +896,8 @@
     {
      "type": "callout",
      "text": "سر میکس",
-     "x": 860,
-     "y": 1050,
+     "x": 820,
+     "y": 930,
      "px": 540,
      "py": 1250,
      "cls": "dark",
@@ -899,10 +915,10 @@
     },
     {
      "type": "arrow",
-     "x1": 860,
-     "y1": 800,
-     "x2": 620,
-     "y2": 1300,
+     "x1": 880,
+     "y1": 1120,
+     "x2": 600,
+     "y2": 1330,
      "curve": -0.3,
      "at": "L10+3.4"
     },
@@ -910,7 +926,7 @@
      "type": "label",
      "text": "فقط مادهٔ یکدست",
      "x": 540,
-     "y": 1320,
+     "y": 1250,
      "cls": "ok",
      "at": "L10+6.2"
     }
@@ -974,7 +990,7 @@
    ]
   },
   "s12": {
-   "image": "characters/out/yt-pw-model-855.jpg",
+   "image": "characters/out/yt-pw5-prep-1641.jpg",
    "move": "push",
    "strength": 1.1,
    "elements": [
@@ -988,54 +1004,54 @@
     {
      "type": "callout",
      "text": "دندان تراش‌خورده",
-     "x": 300,
-     "y": 420,
-     "px": 540,
-     "py": 760,
+     "x": 280,
+     "y": 1150,
+     "px": 470,
+     "py": 960,
      "cls": "dark",
      "at": "L12+0.4"
     },
     {
-     "type": "ring",
-     "x": 620,
-     "y": 1000,
-     "r": 180,
-     "color": "#A7F3C0",
-     "at": "L12+1.6"
+     "type": "callout",
+     "text": "سر داخل دهانی",
+     "x": 820,
+     "y": 800,
+     "px": 560,
+     "py": 700,
+     "cls": "blue",
+     "at": "L12+1.2"
     },
     {
-     "type": "callout",
-     "text": "واش",
-     "x": 880,
-     "y": 1200,
-     "px": 680,
-     "py": 1050,
-     "cls": "ok",
-     "at": "L12+2.2"
+     "type": "ring",
+     "x": 480,
+     "y": 930,
+     "r": 150,
+     "color": "#A7F3C0",
+     "at": "L12+1.8"
     },
     {
      "type": "particles",
      "kind": "sparkle",
      "motion": "drift",
-     "x": 620,
-     "y": 1000,
-     "w": 360,
-     "h": 260,
+     "x": 480,
+     "y": 930,
+     "w": 300,
+     "h": 200,
      "count": 10,
-     "at": "L12+3.0"
+     "at": "L12+2.6"
     },
     {
      "type": "label",
      "text": "بقیه: داخل قالب پوتی",
      "x": 540,
-     "y": 1320,
+     "y": 1250,
      "cls": "blue",
      "at": "L12+4.6"
     }
    ]
   },
   "s13": {
-   "image": "characters/out/yt-pw4-seat-1512.jpg",
+   "image": "characters/out/yt-pw5-seat-1621.jpg",
    "move": "push",
    "strength": 1.1,
    "elements": [
@@ -1057,16 +1073,16 @@
     {
      "type": "icon",
      "name": "clock",
-     "x": 220,
-     "y": 620,
-     "size": 200,
+     "x": 170,
+     "y": 600,
+     "size": 190,
      "at": "L13+0.5"
     },
     {
      "type": "ring",
-     "x": 620,
-     "y": 900,
-     "r": 260,
+     "x": 470,
+     "y": 950,
+     "r": 220,
      "color": "#5AD1FF",
      "at": "L13+1.0"
     },
@@ -1074,14 +1090,14 @@
      "type": "label",
      "text": "زمان: طبق دستور سازنده",
      "x": 540,
-     "y": 1320,
+     "y": 1250,
      "cls": "dark",
      "at": "L13+2.9"
     }
    ]
   },
   "s14": {
-   "image": "characters/out/yt-pw2-impression-1245.jpg",
+   "image": "characters/out/yt-pw5-rinse-1651.jpg",
    "move": "push",
    "strength": 1.0,
    "elements": [
@@ -1096,9 +1112,9 @@
     {
      "type": "callout",
      "text": "آب روان",
-     "x": 220,
-     "y": 380,
-     "px": 510,
+     "x": 820,
+     "y": 420,
+     "px": 550,
      "py": 420,
      "cls": "blue",
      "at": "L14+0.5"
@@ -1107,8 +1123,8 @@
      "type": "particles",
      "kind": "bubble",
      "motion": "fall",
-     "x": 540,
-     "y": 700,
+     "x": 500,
+     "y": 800,
      "w": 260,
      "h": 300,
      "count": 14,
@@ -1122,43 +1138,37 @@
      "type": "particles",
      "kind": "germ",
      "motion": "fall",
-     "x": 620,
-     "y": 1000,
+     "x": 450,
+     "y": 1050,
      "w": 420,
-     "h": 360,
+     "h": 320,
      "count": 10,
      "at": "L14+2.0"
     },
     {
-     "type": "label",
-     "text": "بزاق و خون پاک شود",
-     "x": 540,
-     "y": 1320,
+     "type": "callout",
+     "text": "لایهٔ واش",
+     "x": 820,
+     "y": 1150,
+     "px": 520,
+     "py": 1020,
      "cls": "ok",
-     "at": "L14+3.4"
+     "at": "L14+3.2"
     }
    ]
   },
   "s15": {
-   "image": "characters/out/yt-pw-bag-877.jpg",
+   "image": "characters/out/yt-pw5-bag-1661.jpg",
    "move": "push",
    "strength": 1.0,
    "elements": [
     {
      "type": "title",
-     "text": "ضدعفونی",
-     "y": 200,
+     "text": "ضدعفونی قالب",
+     "y": 230,
      "size": 96,
      "color": "#0F2D4A",
      "at": "S+0.1"
-    },
-    {
-     "type": "ring",
-     "x": 820,
-     "y": 640,
-     "r": 200,
-     "color": "#5AD1FF",
-     "at": "L15+0.6"
     },
     {
      "type": "checklist",
@@ -1167,65 +1177,73 @@
       "مدت: دستور سازنده",
       "آبکشی دوباره"
      ],
-     "y": 380,
-     "at": "L15+1.2"
+     "y": 400,
+     "at": "L15+1.0"
+    },
+    {
+     "type": "ring",
+     "x": 420,
+     "y": 1100,
+     "r": 220,
+     "color": "#5AD1FF",
+     "at": "L15+0.6"
     },
     {
      "type": "icon",
      "name": "shield",
-     "x": 250,
-     "y": 1250,
+     "x": 860,
+     "y": 1150,
      "size": 150,
      "at": "L15+5.8"
     }
    ]
   },
   "s16": {
-   "image": "characters/out/yt-pw2-bag-1256.jpg",
-   "move": "push",
+   "image": "characters/out/yt-pw5-bag-1661.jpg",
+   "move": "pan_right",
    "strength": 1.0,
    "elements": [
     {
      "type": "title",
      "text": "آمادهٔ لابراتوار",
-     "y": 200,
+     "y": 230,
      "size": 90,
      "color": "#0F2D4A",
      "at": "S+0.1"
     },
     {
-     "type": "ring",
-     "x": 600,
-     "y": 1150,
-     "r": 300,
-     "color": "#5AD1FF",
-     "at": "L16+0.5"
-    },
-    {
      "type": "callout",
      "text": "کیسهٔ دربسته",
-     "x": 260,
-     "y": 560,
-     "px": 420,
-     "py": 900,
+     "x": 820,
+     "y": 780,
+     "px": 600,
+     "py": 1000,
      "cls": "dark",
-     "at": "L16+1.0"
+     "at": "L16+0.8"
     },
     {
      "type": "stamp",
      "text": "ضدعفونی شد",
-     "x": 620,
-     "y": 760,
+     "x": 540,
+     "y": 560,
      "color": "#16A34A",
      "rot": -6,
-     "size": 70,
+     "size": 72,
      "at": "L16+3.9"
+    },
+    {
+     "type": "ring",
+     "x": 420,
+     "y": 1100,
+     "r": 250,
+     "color": "#A7F3C0",
+     "at": "L16+1.4"
     },
     {
      "type": "icon",
      "name": "check",
-     "x": 880,
-     "y": 1300,
+     "x": 860,
+     "y": 1200,
      "size": 140,
      "at": "L16+5.8"
     }
