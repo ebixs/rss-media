@@ -1,0 +1,75 @@
+{
+ "stage": 2,
+ "date": "2026-12-28",
+ "rounds": [
+  {
+   "round": 1,
+   "render": "d7b7516 (18 scenes, 3 new stills)",
+   "qc": {
+    "lufs": -16.0,
+    "tp": -1.5,
+    "dnsmos": {
+     "sig": 3.59,
+     "bak": 3.85,
+     "ovrl": 3.2
+    },
+    "verdict": "PASS"
+   },
+   "scores": {
+    "audio engineer": 8,
+    "music supervisor": 7,
+    "director": 7,
+    "motion": 7,
+    "typographer": 7,
+    "animation": 4,
+    "seo": 7
+   },
+   "mean": 6.71,
+   "verdict": "FIX",
+   "main": [
+    "wrong instruments in old stills: syringe labelled wash gun, strainer as tray, single-barrel cartridge, unprepared tooth",
+    "arrow over «سر میکس», labels touching subtitle card",
+    "music cut at the end (fade under last word)",
+    "description first lines did not answer intent; 5 points vs 6 on-screen steps; vague sources"
+   ]
+  },
+  {
+   "round": 2,
+   "render": "2eff110 (7 corrected stills yt-pw5-*, layout fixes, +3 s tail, new metadata)",
+   "qc": {
+    "lufs": -16.0,
+    "tp": -1.4,
+    "dnsmos": {
+     "sig": 3.59,
+     "bak": 3.85,
+     "ovrl": 3.2
+    },
+    "verdict": "PASS"
+   },
+   "scores": {
+    "audio engineer": 8,
+    "music supervisor": 8,
+    "director": 8,
+    "motion": 7,
+    "typographer": 8,
+    "animation": 4,
+    "seo": 8
+   },
+   "mean": 7.29,
+   "verdict": "FIX (animation, motion)",
+   "main": [
+    "animation: seat stills show a flat paddle tray with a central handle, not seated over the arch (s1,s13); mixing tip in yt-pw2-gun-1223 drawn as wide cone with external spring (s10,s11); pw3-set tray has no flanges and handle at the back (s5,s17); kit still s2 has a strainer basket; putty glossy not doughy (s7,s8)",
+    "motion: static end card 6.5 s, label sits on callout dot s10, stacked chips s12, s2 label over ring, s11 chip on arrow, blank bag label above subtitles s15/16",
+    "director: s4 blames blue (nitrile-looking) gloves; s8 shows no relief space"
+   ]
+  }
+ ],
+ "decision": "postponed: gate failed after the 2 allowed rounds (mean 7.29 < 8, animation 4). Metricool post 8773149016893049116 (new id 489444158) set to draft and moved to Sat 2027-01-02 20:00 Tehran; its media is still the old 2026-12-26 render — replace with a NEW post after the gate passes (never swap media <24 h before).",
+ "todo_next_run": [
+  "one correct stock-tray still (U-shaped, flanges, handle at the front, seated over the typodont arch) for s1/s5/s13/s17 — AI has failed 3 times; ask the owner for a real photo of the clinic's tray/gun",
+  "new gun still: thin mixing tip with internal helix (s10/s11) + handover",
+  "kit still without the strainer; matte doughy putty in tray",
+  "s4: use the latex-glove still for the sulfur half; end card motion + subscribe chip; motion fixes listed above",
+  "typographer: s3 manual break before «با»; match دندون/دندان in labels"
+ ]
+}
