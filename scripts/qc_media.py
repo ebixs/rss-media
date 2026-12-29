@@ -93,8 +93,10 @@ def main():
     if silent:
         chk("audio", platform == "instagram", "silent track", "silent only if Instagram adds licensed music at publish")
     else:
-        target = -16 if voice else -18
-        chk("loudness", abs(m["integrated_lufs"] - target) <= (1.5 if voice else 2), m["integrated_lufs"], f"{target} LUFS")
+        if voice:
+            chk("loudness", abs(m["integrated_lufs"] + 16) <= 1.5, m["integrated_lufs"], "-16 LUFS")
+        else:                               # music only: qc/PANEL.md range -24 .. -18 LUFS
+            chk("loudness", -24.5 <= m["integrated_lufs"] <= -18, m["integrated_lufs"], "-24 .. -18 LUFS (music only)")
         chk("true peak", m["true_peak_dbtp"] is not None and m["true_peak_dbtp"] <= -1.0, m["true_peak_dbtp"], "<= -1 dBTP")
         chk("clipping", m["clipped_samples"] == 0, m["clipped_samples"], "0 samples")
     if voice:

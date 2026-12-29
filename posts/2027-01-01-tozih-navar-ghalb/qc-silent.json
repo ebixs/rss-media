@@ -1,0 +1,73 @@
+{
+ "video": "posts/2027-01-01-tozih-navar-ghalb/reel-silent.mp4",
+ "probe": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "vcodec": "h264",
+  "pix_fmt": "yuv420p",
+  "v_bitrate_mbps": 3.89,
+  "acodec": "aac",
+  "a_bitrate_kbps": 225,
+  "duration_s": 79.87
+ },
+ "audio": {
+  "integrated_lufs": -23.9,
+  "lra_lu": 2.3,
+  "true_peak_dbtp": -9.5,
+  "clipped_samples": 0,
+  "longest_silence_s": 0.32,
+  "duration_s": 79.85
+ },
+ "checks": [
+  {
+   "check": "frame size",
+   "pass": true,
+   "value": "1080x1920",
+   "target": "1080x1920"
+  },
+  {
+   "check": "fps",
+   "pass": true,
+   "value": 30.0,
+   "target": "30"
+  },
+  {
+   "check": "codec",
+   "pass": true,
+   "value": "h264/yuv420p",
+   "target": "h264/yuv420p"
+  },
+  {
+   "check": "video bitrate",
+   "pass": true,
+   "value": 3.89,
+   "target": ">= 2.5 Mb/s (static scenes compress well)"
+  },
+  {
+   "check": "duration",
+   "pass": true,
+   "value": 79.87,
+   "target": "15-90 s"
+  },
+  {
+   "check": "loudness",
+   "pass": true,
+   "value": -23.9,
+   "target": "-24 .. -18 LUFS (music only)"
+  },
+  {
+   "check": "true peak",
+   "pass": true,
+   "value": -9.5,
+   "target": "<= -1 dBTP"
+  },
+  {
+   "check": "clipping",
+   "pass": true,
+   "value": 0,
+   "target": "0 samples"
+  }
+ ],
+ "verdict": "PASS"
+}

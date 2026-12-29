@@ -1,0 +1,84 @@
+{
+ "stage": 1,
+ "date": "2026-12-29",
+ "reviewers": [
+  {
+   "role": "GP accuracy",
+   "score": 8,
+   "verdict": "FIX",
+   "applied": [
+    "line 7 limb leads: 6 views, hexaxial arrows (I, aVL, II, aVF, III, aVR), none from straight above",
+    "IEC lead colours in count scene",
+    "line 3: SA node shown as on-screen label, upper right atrium",
+    "QRS = 'خط تیز' not 'tall peak'; lead-II-like strip"
+   ]
+  },
+  {
+   "role": "Patient safety / advertising",
+   "score": 8,
+   "verdict": "FIX",
+   "applied": [
+    "fainting added on screen; arm/jaw pain in caption",
+    "caption: ECG records only those minutes; symptoms return -> 115",
+    "disclaimer exact wording in caption and on end card",
+    "new line 12: reading the strip is the doctor's job",
+    "limb wording no 'from above'"
+   ]
+  },
+  {
+   "role": "Director",
+   "score": 7,
+   "verdict": "FIX",
+   "applied": [
+    "hook: 10 dots by 1.2 s, 12 panels by 2.5 s + stamp; subtitle lead 0.25 s; title from frame 0",
+    "6+6=12 counters (lines 7-9)",
+    "plain words for chambers with scientific term as label",
+    "doctor line added",
+    "noise: three causes shown one after another",
+    "checklist ticks in still scene",
+    "end card: disclaimer + share ask",
+    "reassurance moved to line 2"
+   ]
+  },
+  {
+   "role": "Content editor",
+   "score": 7,
+   "verdict": "FIX",
+   "applied": [
+    "shorter lines, colloquial یه",
+    "P and QRS split into two lines",
+    "emergency line ≤45 chars subtitle",
+    "last line repeats 'نوار قلب'",
+    "caption wording fixes; hours ۷ صبح تا ۱۱ شب"
+   ],
+   "not_applied": [
+    "fixed ending without 'تماس': kept 'تماس 📞' because the bare emoji line is flagged by humanize.py as an emoji-bullet tell (same as ep.4)",
+    "caption emergency line kept as 'فوراً ۱۱۵' because 'تماس بگیرید' makes caption.py count a second ask (ep.4 precedent); subtitle/voice say 'فوراً با ۱۱۵ تماس بگیرید'"
+   ]
+  },
+  {
+   "role": "SEO",
+   "score": 8,
+   "verdict": "PASS",
+   "applied": [
+    "on-screen title «نوار قلب در منزل چطور کار می‌کنه؟» 0-6 s",
+    "end card tag 'پرستار در منزل'",
+    "alt text"
+   ]
+  },
+  {
+   "role": "Marketing",
+   "score": 8,
+   "verdict": "PASS",
+   "applied": [
+    "share ask on screen (end card) and same in caption",
+    "reassurance in first 6 s",
+    "variable/hypothesis recorded"
+   ],
+   "not_applied": [
+    "prep tip about lotion: no source found"
+   ]
+  }
+ ],
+ "mean": 7.67
+}

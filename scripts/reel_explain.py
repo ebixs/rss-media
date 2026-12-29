@@ -209,7 +209,7 @@ def build(folder: pathlib.Path, out: pathlib.Path) -> dict:
         (t / "reel.html").write_text(page(sc, T, mod.html(T)), encoding="utf-8")
         music.save(str(t / "raw.wav"), soundtrack(sc, T, folder, style))
         if np.abs(audio_master.read_wav(t / "raw.wav")).max() > 1e-4:
-            audio_master.master(str(t / "raw.wav"), str(t / "audio.wav"))   # two-pass, linear, -16 LUFS
+            audio_master.master(str(t / "raw.wav"), str(t / "audio.wav"), -24.0 if sc.get("silent") else -16.0)   # two-pass, linear; music-only reels stay gentle (-24 LUFS, panel rule)
         else:
             (t / "raw.wav").rename(t / "audio.wav")                          # silent: Instagram adds music
         part = out.with_name(out.stem + ".part.mp4")
