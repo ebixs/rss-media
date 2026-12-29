@@ -1,0 +1,7 @@
+{"stage":1,"director":{"score":6,"verdict":"FIX","fixes":["hero text to <=6 words (done: 4 words)","split checklist into two cards, own 115 card >=2.5 s (apply in concept.json)","one visual change every 2-3 s"]},
+"gp":{"score":6,"verdict":"FIX","fixes":["men: lower abdomen (done)","bag below bladder when moving (done)","same-day wording for no-urine/pain, leakage (done)"]},
+"safety":{"score":8,"verdict":"PASS","fixes":["115 grammar kept as house style"]},
+"content_editor":{"score":8,"verdict":"FIX","fixes":["removed 'ساده', register fixed (done)"]},
+"seo":{"score":7,"verdict":"FIX","fixes":["first line carries «سوند ادراری در خونه» (done); alt text: پرستار لولهٔ سوند ادراری را با ثابت‌کننده روی بدن بیمار در منزل ثابت می‌کند"]},
+"marketing":{"score":8,"verdict":"FIX","fixes":["share line named relatives and moved up (done)"]},
+"note":"Director flagged project drafts 05/22 as treating no-urine+abdominal pain as urgent; caption uses same-day contact. Publish-day GP review must confirm tier."}
