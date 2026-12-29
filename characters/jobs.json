@@ -2015,5 +2015,35 @@
   "seeds": [
    1661
   ]
+ },
+ {
+  "id": "concept-sond2-foley",
+  "prompt": "Photorealistic studio product photo of a sterile two-way Foley urinary catheter, a flexible translucent silicone tube loosely coiled, with a rounded tip with two drainage eyes, a small inflated retention balloon near the tip, and a funnel-shaped end with a small side inflation port valve and a plain light green connector, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   895,
+   1
+  ]
+ },
+ {
+  "id": "concept-sond2-strap",
+  "prompt": "Photorealistic studio product photo of a white elastic leg strap with a hook-and-loop closure and a small clip holding a clear flexible catheter tube, laid flat, next to a roll of white medical adhesive tape, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   968,
+   613
+  ]
+ },
+ {
+  "id": "concept-sond2-legbag",
+  "prompt": "Photorealistic studio product photo of a clear medical urinary leg drainage bag with a graduated scale, half filled with pale yellow liquid, two white fabric straps, a short clear tube at the top and a small white drain tap at the bottom, on a seamless pure white background, soft even light, gentle shadow, ultra sharp, high detail, vertical composition, object in the upper two thirds. No text, no letters, no labels, no logos, no watermark, no people.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   31,
+   815
+  ]
  }
 ]
