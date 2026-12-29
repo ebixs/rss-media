@@ -1,0 +1,16 @@
+{
+ "stage": "prepped",
+ "images": "ok",
+ "failed_jobs": [],
+ "accepted": {
+  "hero": "characters/out/concept-sond2-foley-1.jpg",
+  "strap": "characters/out/concept-sond2-strap-968.jpg",
+  "legbag": "characters/out/concept-sond2-legbag-31.jpg"
+ },
+ "rejected": {
+  "concept-sond2-foley-895": "plain tube, no recognisable tip/balloon",
+  "concept-sond2-strap-613": "cluttered, peeled tape",
+  "concept-sond2-legbag-815": "straps look like carry handles"
+ },
+ "note": "foley-1 reads as a Foley (tip bulb, green two-port junction) but is the weakest; on publish day anchor rings on the junction/tip and have the GP reviewer confirm, else drop the balloon beat"
+}

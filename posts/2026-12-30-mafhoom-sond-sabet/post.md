@@ -9,7 +9,7 @@ service: سونداژ ادراری
 headline: لولهٔ سوند رو رها نکنید!
 hook_formula: Negative Command (full line hookscore 55.8; on-screen short form «لولهٔ سوند رو رها نکنید!»)
 experiment: "variable: angle within the catheter topic (securement/not pulling instead of bag height, ep4) and hero text cut to 4 words; hypothesis: a shorter on-screen hook raises 3-second hold above ep6 (65.5%) and the named-relative share line (مادر، پدر یا همسر) raises shares above ep6 (8)"
-images: pending (jobs concept-sond2-foley, concept-sond2-strap, concept-sond2-legbag)
+images: accepted concept-sond2-foley-1, concept-sond2-strap-968, concept-sond2-legbag-31; rejected foley-895 (plain tube), strap-613 (cluttered), legbag-815 (straps look like handles)
 review: stage 1 done (Director 6 FIX, GP 6 FIX, safety 8 PASS, editor 8, SEO 7, marketing 8); fixes applied (men: lower abdomen; bag below bladder; same-day wording; hero shortened; share line moved up; SEO first line). caption.py READY, human 62.5, slop 100. Sources to check at render: CDC CAUTI guideline, NHS catheter care. Director asked: checklist split in two cards, own 115 card >=2.5 s.
 ---
 سوند ادراری در خونه: لوله رو بدون ثابت‌کننده رها نکنید؛ یه کشش ناگهانی آسیب می‌زنه.
