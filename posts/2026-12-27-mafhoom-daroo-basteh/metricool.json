@@ -1,25 +1,27 @@
 {
- "post_id": 488791686,
- "uuid": "-95403341081130455",
- "scheduled_for": "2026-12-28T18:00:00+03:30",
- "format": "concept",
- "episode": 6,
- "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/ba8af91a9539efe0e082f4aebfa3c446fe233b17/posts/2026-12-27-mafhoom-daroo-basteh/reel.mp4",
- "music": {
-  "source": "instagram_catalog",
-  "audioId": "1945352069623138",
-  "title": "Drift Away",
-  "artist": "Giulio Cercato",
-  "audioVolume": 15
- },
- "review": {
-  "hookscore": 80.0,
-  "caption_lint": "READY",
-  "human_score": 69.3,
-  "medical_review": "passed",
-  "panel": "round 2 all PASS, mean 7.93",
-  "qc": "PASS"
- },
- "note": "owner approved publishing a day late (2026-12-28) after the 2026-12-27 image-quota failure",
- "result": "pending"
+  "post_id": 488791686,
+  "uuid": "-95403341081130455",
+  "scheduled_for": "2026-12-28T18:00:00+03:30",
+  "format": "concept",
+  "episode": 6,
+  "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/ba8af91a9539efe0e082f4aebfa3c446fe233b17/posts/2026-12-27-mafhoom-daroo-basteh/reel.mp4",
+  "music": {
+    "source": "instagram_catalog",
+    "audioId": "1945352069623138",
+    "title": "Drift Away",
+    "artist": "Giulio Cercato",
+    "audioVolume": 15
+  },
+  "review": {
+    "hookscore": 80.0,
+    "caption_lint": "READY",
+    "human_score": 69.3,
+    "medical_review": "passed",
+    "panel": "round 2 all PASS, mean 7.93",
+    "qc": "PASS"
+  },
+  "note": "owner approved publishing a day late (2026-12-28) after the 2026-12-27 image-quota failure",
+  "result": "PUBLISHED",
+  "instagram_url": "https://www.instagram.com/reel/DhfuMDfsxLk/",
+  "checked_at": "2026-12-30T20:58:00+03:30"
 }
