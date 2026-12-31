@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-31",
+ "stage": 1,
+ "note": "script rewritten 2026-12-21 before the panel; stage 1 run now, before recording",
+ "scores": {
+  "Dental accuracy": 8,
+  "Patient safety": 8,
+  "Director": 6,
+  "Content editor": 8,
+  "SEO": 8,
+  "Marketing": 7
+ },
+ "mean": 7.5,
+ "applied": [
+  "L1 myth framed as mistake + correct cause (untreated decay -> early loss -> space)",
+  "L2 says the viewer request aloud in first 5 s",
+  "L4 diagnosis sometimes confirmed during treatment",
+  "L6 'سالم بمونه' not 'زنده'",
+  "L7 severely inflamed or infected",
+  "L8 resorbs with the root",
+  "L9 rubber dam as the standard, explained",
+  "L10 'از جمله'-style list, spoken form",
+  "L11 paper points added",
+  "L14 split into urgent (same day: swelling/pus/fever) + emergency (eye/neck swelling, breathing/swallowing -> 115)",
+  "L16 comment CTA; next topic fissure sealant vs fluoride (handpiece postponed)",
+  "L17 spoken follow CTA",
+  "short.json: stamp «اشتباه!» at L0+1.8, request label at L1+0.2, crown-pulp callout neutral, next/follow label on q, line indices remapped",
+  "post.md: warning + emergency tiers, comment + follow CTA, hashtags 4, keyword پالپوتومی اطفال"
+ ],
+ "open": [
+  "image yt-pp-section-1278 used in 3 scenes (a, po, pe) — new still for pe when quota allows",
+  "po/pe element order vs words, steps indicator -> labels; scene t extra callouts (check at stage 2)",
+  "series playlist «دندانپزشکی کودکان» (nightly comments task)",
+  "title could repeat the myth angle — kept search-first title"
+ ]
+}

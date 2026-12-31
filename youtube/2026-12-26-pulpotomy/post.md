@@ -13,7 +13,7 @@ tags: عصب کشی دندان شیری, پالپوتومی دندان شیری,
 images: characters/out/yt-pp-*.jpg, characters/cut/yt-babymolar.png (jobs queued 2026-12-17)
 review: AAPD «Pulp Therapy for Primary and Immature Permanent Teeth» — pulpotomy = coronal pulp removed, vital radicular pulp covered with medicament; pulpectomy = irreversibly inflamed/necrotic pulp, canals debrided and filled with resorbable material so the successor can erupt; both sealed against microleakage; rubber dam = gold standard; indication decided by exam + radiograph. Cleveland Clinic «Pulpotomy vs. Pulpectomy» — early loss lets neighbours shift and leaves no room for the adult tooth; pus on the gum. Guy's and St Thomas' NHS «Stainless steel crowns for children» — crown normally stays until the baby tooth falls out. NHS «Dental abscess» — urgent dentist; emergency signs. No medicament names, brands or doses.
 ---
-عصب‌کشی دندان شیری لازم است یا چون می‌افتد، درمان نمی‌خواهد؟ در این ویدیو فرق پالپوتومی و پالپکتومی دندان شیری را ساده می‌بینید: کدام فقط پالپ تاج را برمی‌دارد و کدام کل پالپ را.
+عصب‌کشی دندان شیری لازم است یا چون می‌افتد، درمان نمی‌خواهد؟ در این ویدیو فرق پالپوتومی و پالپکتومی دندان شیری (پالپوتومی اطفال) را ساده می‌بینید: کدام فقط پالپ تاج را برمی‌دارد و کدام کل پالپ را.
 
 در این ویدیو:
 ۱. چرا دندان شیری مهم است (جای دندان دائمی)
@@ -24,13 +24,15 @@ review: AAPD «Pulp Therapy for Primary and Immature Permanent Teeth» — pulpo
 ۶. روکش استیل دندان کودک
 ۷. نشانه‌های هشدار
 
-نشانهٔ اورژانسی: ورم چشم یا ورم زیاد داخل دهان، یا سختی در نفس کشیدن، حرف زدن یا بلع؛ فوراً ۱۱۵.
+نشانه‌های هشدار: ورم یا چرک لثه، تب، یا ورم صورت؛ همان روز به دندان‌پزشک مراجعه کنید.
+نشانهٔ اورژانسی: ورمی که به چشم یا گردن برسد، ورم زیاد داخل دهان، یا سختی در نفس کشیدن، حرف زدن یا بلع؛ فوراً با ۱۱۵ تماس بگیرید.
 
 منابع: راهنمای درمان پالپ دندان شیری، آکادمی دندانپزشکی کودکان آمریکا (AAPD)؛ کلینیک کلیولند؛ سرویس سلامت ملی بریتانیا (NHS).
 این ویدیو آموزش عمومی است و جای معاینه و نظر دندانپزشک را نمی‌گیرد.
 
 پرستار در منزل در تهران: رامان سلامت سهیل · ۰۹۱۹۰۴۲۳۴۰۰
 
-قسمت بعد را شما انتخاب کنید: فیشورسیلانت بچه‌ها، یا استریل هندپیس و توربین؟
+قسمت بعد را شما انتخاب کنید: فیشور سیلانت بچه‌ها، یا فلوراید تراپی بچه‌ها؟ در کامنت‌ها بنویسید.
+برای آموزش‌های کوتاه دندانپزشکی و دستیاری، کانال را دنبال کنید.
 
-#دندان_شیری #پالپوتومی #دندانپزشکی_کودکان #دستیار_دندانپزشک #Shorts
+#دندان_شیری #پالپوتومی #دندانپزشکی_کودکان #دستیار_دندانپزشک
