@@ -2106,5 +2106,44 @@
    3701,
    3702
   ]
+ },
+ {
+  "id": "pose-mahtab-sleepy",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, sleepy and tired, a small gentle yawn covered by one hand, half-closed eyes, no bag. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/mahtab.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "cut": "mahtab-sleepy"
+ },
+ {
+  "id": "pose-ebrahim-chair",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, sitting on a simple wooden chair, tablet resting on his knees held with both hands, kind attentive smile, no patient. High-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/ebrahim.jpg"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   349
+  ],
+  "cut": "ebrahim-chair"
+ },
+ {
+  "id": "q-khonejan-proud-1",
+  "prompt": "The character from image 0, exactly the same character, face, proportions, outfit and colours as in image 0, full body, proud and confident, chest puffed out, both small white-gloved hands placed firmly on its hips with elbows bent outward, big happy smile, heart balloon floating above on a string, silver stethoscope around it. Crisp detailed 3D render, clean silhouette, even studio light, high-quality 3D animated feature film style, soft global illumination, gentle rim light, centered, standing on a plain soft ivory-to-mint studio background with a soft floor shadow, nothing else in the frame, no text, no letters, no logo",
+  "refs": [
+   "characters/ref/khonejan.jpg"
+  ],
+  "width": 1280,
+  "height": 1280,
+  "seeds": [
+   90
+  ],
+  "cut": "khonejan-proud-q1"
  }
 ]
