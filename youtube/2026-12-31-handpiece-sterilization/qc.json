@@ -81,5 +81,13 @@
    "target": "skipped"
   }
  ],
- "verdict": "PASS"
+ "verdict": "PASS",
+ "dnsmos_ci": {
+  "run": 52911913925,
+  "file": "vo/voice.wav",
+  "sig": 3.65,
+  "bak": 4.18,
+  "ovrl": 3.43,
+  "pass": true
+ }
 }

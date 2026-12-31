@@ -1,12 +1,13 @@
 {
- "post_id": 488704254,
+ "post_id": 495587368,
  "uuid": "-4556607567892493744",
  "network": "youtube",
  "type": "short",
- "publish_at": "2026-12-31T20:00:00+03:30",
+ "publish_at": null,
  "duration": 97.2,
  "voice": "edge:en-US-AvaMultilingualNeural",
  "scheduled_by": "run 2026-12-24 (rendered a week early; preview + 15 frames checked; new stamp + timer elements)",
- "result": "pending",
- "rerender": "2026-12-27 new audio chain + library bed (CC BY credit), re-encoded 33.7 MB"
+ "result": "postponed",
+ "rerender": "2026-12-27 new audio chain + library bed (CC BY credit), re-encoded 33.7 MB",
+ "postponed": "2026-12-31 stage-2 gate failed (mean 5.86); Metricool draft dated 2027-01-14 placeholder"
 }

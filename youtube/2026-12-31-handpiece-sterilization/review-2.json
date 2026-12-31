@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-31",
+ "stage": 2,
+ "round": 1,
+ "video": "youtube/2026-12-31-handpiece-sterilization/reel.mp4",
+ "qc": "PASS (-16.0 LUFS, TP -2.0 dBTP, 0 clip; DNSMOS SIG 3.65 BAK 4.18 OVRL 3.43)",
+ "scores": {
+  "Audio engineer": 8,
+  "Music supervisor": 6,
+  "Director": 6,
+  "Motion": 6,
+  "Typographer": 4,
+  "Animation": 4,
+  "SEO": 7
+ },
+ "mean": 5.86,
+ "verdicts": {
+  "Audio engineer": "PASS",
+  "Music supervisor": "FIX",
+  "Director": "FIX",
+  "Motion": "FIX",
+  "Typographer": "FIX",
+  "Animation": "FIX",
+  "SEO": "FIX"
+ },
+ "decision": "postponed",
+ "why": "Gate failed (mean 5.86 < 8, 6 FIX). AI stills draw the handpiece as a pen/engraving tool in hook, bur, clean, oil, pouch and the cut-out; captions 3-5 lines; overlays hidden behind captions; counter shows '1 steps'. Needs new images -> no second round possible today; media swap <24 h before publish is forbidden.",
+ "metricool": {
+  "old_id": 488704254,
+  "new_id": 495587368,
+  "uuid": "-4556607567892493744",
+  "state": "draft, dated 2027-01-14 20:00 (placeholder)"
+ },
+ "fixes_todo": [
+  "Images: regenerate hook/bur/clean/oil/pouch + cut-out with explicit handpiece anatomy (queued as yt-hp2-*, yt-handpiece2 in characters/jobs.json); reject any still that is not a real contra-angle/air-turbine handpiece",
+  "Hook: say 'not enough' by ~1.8 s; NOT ENOUGH stamp at 1.8-2.2 s, above y 1000; ring/callout on the wipe, not the knuckle",
+  "Counter: animate the number only, show 'steps' when it lands on 6",
+  "Captions: max 2 lines (split long lines into timed parts), box bottom y<=1560",
+  "Overlays: nothing in the caption zone (y>=1150): Still connected, s3 ring, s4 arrow + 'Run it: extra oil out', rule compare cards, maker ring; 'Into the back end' x>=80",
+  "Rule scene and removable-parts scene: new images, not the hook and autoclave reused",
+  "Autoclave: pouches in one loose layer; pouch = paper + film, single indicator",
+  "Subscribe ask in VO + animated subscribe button at ~90-93 s; end card with next-episode pills and motion, no static hold > 2 s; remove empty dissolve frames at ~12.8 s and ~93 s",
+  "Music: fade-in 0.6-1.2 s, fade-out 1.2-2.3 s after last word, bed ~1.5-2 dB lower (~22 dB under voice); update music-log.json entry (still says synth guitar seed 61)",
+  "SEO: credit line + subscribe CTA in post.md (done 2026-12-31), tag 'dental autoclave' (done)"
+ ],
+ "reviewers": "7 independent sub-agents, contact sheet of 8 frames + extra frames each extracted"
+}

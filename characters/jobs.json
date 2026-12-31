@@ -2045,5 +2045,66 @@
    31,
    815
   ]
+ },
+ {
+  "id": "yt-hp2-hook",
+  "prompt": "Photorealistic photo, natural soft window light, modern clean dental clinic, shallow depth of field, ultra sharp, vertical composition, subject in the upper two thirds. Close-up of a gloved hand in a blue nitrile glove wiping the body of a real high-speed dental air-turbine handpiece: small round head with a push-button chuck and a short bur at the working end, slim angled neck, straight ribbed grip body, round coupler end at the back with a white disinfectant wipe sheet, over a steel counter. Not a pen, not a stylus, not an engraving tool, no needle tip, no cone tip, no brush tip. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1701,
+   2702
+  ]
+ },
+ {
+  "id": "yt-hp2-bur",
+  "prompt": "Photorealistic photo, natural soft window light, modern clean dental clinic, shallow depth of field, ultra sharp, vertical composition, subject in the upper two thirds. Close-up of a gloved thumb pressing the push-button on the head of a real high-speed dental air-turbine handpiece: small round head with a push-button chuck and a short bur at the working end, slim angled neck, straight ribbed grip body, round coupler end at the back while the other gloved hand pulls a short thin bur straight out of the head; the smooth dental unit hose is still attached at the back. Not a pen, not a stylus, not an engraving tool, no needle tip, no cone tip, no brush tip. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1702,
+   2703
+  ]
+ },
+ {
+  "id": "yt-hp2-clean",
+  "prompt": "Photorealistic photo, natural soft window light, modern clean dental clinic, shallow depth of field, ultra sharp, vertical composition, subject in the upper two thirds. Gloved hands cleaning the outside of a real high-speed dental air-turbine handpiece: small round head with a push-button chuck and a short bur at the working end, slim angled neck, straight ribbed grip body, round coupler end at the back with a separate small soft nylon brush over a steel clinic sink, a few water droplets. Not a pen, not a stylus, not an engraving tool, no needle tip, no cone tip, no brush tip. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1703,
+   2704
+  ]
+ },
+ {
+  "id": "yt-hp2-oil",
+  "prompt": "Photorealistic photo, natural soft window light, modern clean dental clinic, shallow depth of field, ultra sharp, vertical composition, subject in the upper two thirds. Gloved hand holding a small aerosol lubricant spray can whose thin nozzle adapter is pushed into the back coupler end of a real high-speed dental air-turbine handpiece: small round head with a push-button chuck and a short bur at the working end, slim angled neck, straight ribbed grip body, round coupler end at the back, the head wrapped in a white gauze to catch oil. Not a pen, not a stylus, not an engraving tool, no needle tip, no cone tip, no brush tip. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1704,
+   2705
+  ]
+ },
+ {
+  "id": "yt-hp2-pouch",
+  "prompt": "Photorealistic photo, natural soft window light, modern clean dental clinic, shallow depth of field, ultra sharp, vertical composition, subject in the upper two thirds. Flat lay of a real high-speed dental air-turbine handpiece: small round head with a push-button chuck and a short bur at the working end, slim angled neck, straight ribbed grip body, round coupler end at the back sealed inside a sterilization peel pouch made of white medical paper on one side and clear blue-tinted plastic film on the other, one small printed process indicator square, on a steel tray. Not a pen, not a stylus, not an engraving tool, no needle tip, no cone tip, no brush tip. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   1705,
+   2706
+  ]
+ },
+ {
+  "id": "yt-handpiece2",
+  "cut": "yt-handpiece2",
+  "prompt": "Photorealistic studio product photo of a real high-speed dental air-turbine handpiece: small round head with a push-button chuck and a short bur at the working end, slim angled neck, straight ribbed grip body, round coupler end at the back, whole instrument visible, lying diagonally, on a plain light-grey background, soft even light. Not a pen, not a stylus, not an engraving tool, no needle tip, no cone tip, no brush tip. No text, no letters, no labels, no logos, no watermark, no faces.",
+  "width": 864,
+  "height": 1536,
+  "seeds": [
+   3701,
+   3702
+  ]
  }
 ]
