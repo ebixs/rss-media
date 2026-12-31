@@ -57,6 +57,8 @@ Rules: no text in images; never a real patient; medical scenes stay safe (no nee
 - mahtab-relieved: eyes softly closed, gentle smile, hand on her chest, no bag (relief / reassurance lines)
 - ebrahim-listening: head tilted, hand cupped at his ear, kind smile, tablet under the other arm (listening scenes)
 - khonejan-laughing: eyes as joyful arcs, door open in a wide laugh, glove on its front, heart balloon (laughing / joke reactions; the window-eyes become arcs)
+- mahtab-sleepy: eyes half-closed, one hand covering a yawn, no bag (sleepy / late-night lines; slightly jagged trouser edges in the cut)
+- ebrahim-chair: sitting on a wooden chair, holding a tablet in both hands, no bag (sitting / waiting / reading scenes)
 
 Older versions of replaced cut-outs live in characters/cut/archive (not used by the reels).
 Quality notes per run: characters/quality-log.md.

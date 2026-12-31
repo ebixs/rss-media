@@ -203,5 +203,25 @@
   "name": "mahtab-prescription",
   "ref": "mahtab",
   "pose": "holding a blank white prescription sheet in one hand and showing it to the viewer, other hand relaxed, friendly explaining smile, no writing on the sheet, no bag"
+ },
+ {
+  "name": "mahtab-pharmacy-bag",
+  "ref": "mahtab",
+  "pose": "carrying a plain white paper pharmacy bag in one hand, other hand relaxed, friendly smile, no text on the bag, no medical bag"
+ },
+ {
+  "name": "ebrahim-clipboard",
+  "ref": "ebrahim",
+  "pose": "holding a plain clipboard with a blank sheet against his chest, reassuring friendly smile, no tablet"
+ },
+ {
+  "name": "khonejan-welcome",
+  "ref": "khonejan",
+  "pose": "welcoming with both gloved arms open wide, warm smile, door closed, heart balloon floating beside it"
+ },
+ {
+  "name": "ebrahim-thinking",
+  "ref": "ebrahim",
+  "pose": "thinking, one finger resting on his chin, eyes looking up to the side, curious expression, tablet under his other arm"
  }
 ]
