@@ -1,17 +1,15 @@
 {
- "post_id": 497351496,
+ "post_id": 497388260,
  "uuid": "1625003707352697708",
  "scheduled_for": "2027-01-01T18:00:00+03:30",
  "format": "explain",
- "voice": "silent",
- "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/8231e589cc1cd94442cc9765e79272d8d821c19b/posts/2027-01-01-tozih-navar-ghalb/reel-silent.mp4",
+ "voice": "owner",
+ "media_url": "https://raw.githubusercontent.com/ebixs/rss-media/9e49deee203e7bbdc436e6f11620633da490dceb/posts/2027-01-01-tozih-navar-ghalb/reel.mp4",
  "thumb_url": "https://raw.githubusercontent.com/ebixs/rss-media/8231e589cc1cd94442cc9765e79272d8d821c19b/posts/2027-01-01-tozih-navar-ghalb/cover.jpg",
  "music": {
-  "file": "calm-piano-5dc042e4.mp3",
-  "title": "Dream keeper (dreamy version)",
-  "creator": "zero-project",
-  "license": "CC BY 3.0",
-  "landing_url": "https://www.jamendo.com/track/2193530"
+  "engine": "music.py",
+  "style": "marimba",
+  "note": "owner-voice render; jamendo credit removed from caption"
  },
  "review": {
   "stage1_mean": 7.67,
@@ -25,5 +23,7 @@
   "true_peak_dbtp": -8.2,
   "dnsmos": null
  },
- "result": "pending"
+ "result": "pending",
+ "previous_post_id": 497351496,
+ "replaced": "silent -> owner voice, same 18:00 slot"
 }
