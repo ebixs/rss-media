@@ -44,7 +44,7 @@ def popg(inner, t, x, y, d=.45):
 
 
 def title(text, t=0.0, until=None):
-    inner = (f'<div style="position:absolute; left:0; right:0; top:120px; text-align:center;">'
+    inner = (f'<div style="position:absolute; left:0; right:0; top:170px; text-align:center;">'
              f'<p style="display:inline-block; background:#0F2D4A; color:#fff; font-weight:900; font-size:56px; padding:14px 44px; '
              f'border-radius:40px; {an("up", .5, t)}">{text}</p></div>')
     return inner if until is None else f'<div style="{an("fadeout", .3, until)}">{inner}</div>'
@@ -95,8 +95,11 @@ CHEST = [(-24, -205), (24, -205), (50, -178), (74, -152), (112, -150), (146, -14
 def patient(cx, cy, s=1.0, blanket=False, arm_style="", inner=""):
     leg = f'<path d="M-120 60 L-40 60 L-50 520 L-110 520 Z M40 60 L120 60 L110 520 L50 520 Z" fill="{SKIN}" stroke="{SKIN_D}" stroke-width="3"/>'
     arms = (f'<g style="transform-box: fill-box; transform-origin: 50% 0%; {arm_style}">'
-            f'<path d="M-170 -300 Q-215 -120 -212 70 L-186 82 Q-180 -100 -138 -270 Z" fill="{SKIN}" stroke="{SKIN_D}" stroke-width="3"/></g>'
+            f'<path d="M-170 -300 Q-215 -120 -212 70 L-186 82 Q-180 -100 -138 -270 Z" fill="{SKIN}" stroke="{SKIN_D}" stroke-width="3"/><ellipse cx="-199" cy="112" rx="21" ry="36" fill="{SKIN}" stroke="{SKIN_D}" stroke-width="3"/></g>'
             f'<path d="M170 -300 Q215 -120 212 70 L186 82 Q180 -100 138 -270 Z" fill="{SKIN}" stroke="{SKIN_D}" stroke-width="3"/>')
+    ext = (f'<ellipse cx="199" cy="112" rx="21" ry="36" fill="{SKIN}" stroke="{SKIN_D}" stroke-width="3"/>'
+           f'<ellipse cx="-80" cy="540" rx="34" ry="30" fill="{SKIN}" stroke="{SKIN_D}" stroke-width="3"/>'
+           f'<ellipse cx="80" cy="540" rx="34" ry="30" fill="{SKIN}" stroke="{SKIN_D}" stroke-width="3"/>')
     torso = (f'<path d="M-160 -320 Q0 -360 160 -320 L150 80 Q0 110 -150 80 Z" fill="{SKIN}" stroke="{SKIN_D}" stroke-width="3"/>'
              f'<path d="M-150 -60 Q0 -40 150 -60 L150 80 Q0 110 -150 80 Z" fill="{GOWN}" stroke="{GOWN_D}" stroke-width="3"/>'
              f'<path d="M-60 -290 Q0 -250 60 -290" fill="none" stroke="{SKIN_D}" stroke-width="3" opacity=".6"/>')
@@ -107,7 +110,7 @@ def patient(cx, cy, s=1.0, blanket=False, arm_style="", inner=""):
             f'<path d="M-18 -398 q18 10 36 0" stroke="{SKIN_D}" stroke-width="4" fill="none" stroke-linecap="round"/>')
     cover = (f'<path d="M-235 -60 L235 -60 L225 560 L-225 560 Z" fill="#E9A25B" stroke="#C47F3E" stroke-width="4"/>'
              f'<path d="M-235 -60 L235 -60 L235 -20 L-235 -20 Z" fill="#F3C08A"/>' if blanket else "")
-    return f'<g transform="translate({cx} {cy}) scale({s})">{leg}{torso}{arms}{head}{cover}{inner}</g>'
+    return f'<g transform="translate({cx} {cy}) scale({s})">{ext}{leg}{torso}{arms}{head}{cover}{inner}</g>'
 
 
 def bed(cx, cy, s=1.0):
@@ -256,7 +259,7 @@ def html(T):
   {trace(832, 345, 216, 2, 70, k0 + 1.0, 1.6, "#4ADE80", 4, loop=True)}
 </svg>
 {lab("برق قلب تا پوست می‌رسه", 380, 400, k0 + .4, "dark")}
-{lab("پوست", 770, 1360, k0 + 1.2)}
+{lab("پوست", 770, 1320, k0 + 1.2)}
 {lab("چسب فقط گوش می‌ده", 640, 1100, k0 + 2.0, "ok")}
 </section>""")
 
@@ -314,9 +317,9 @@ def html(T):
     <ellipse cx="0" cy="0" rx="120" ry="95" fill="{MUS}" stroke="{MUS_D}" stroke-width="6" transform="rotate(-25)"/></g></g>
   {"".join(arc)}
 </svg>
-{lab("برش افقی سینه، از بالا", 540, 260, q0 + .3, "dark")}
+{lab("برش افقی سینه", 540, 260, q0 + .3, "dark")}
 {lab("جلوی سینه", 230, 560, q0 + .6)}
-{lab("پهلوی چپ", 940, 1080, q0 + 2.9)}
+{lab("پهلوی چپ", 900, 910, q0 + 2.9)}
 </section>""")
 
     # ---------- 7. twelve: 6 + 6 = 12 views of one heart ----------
@@ -385,7 +388,7 @@ def html(T):
               f'<path d="M640 700 L700 640 L840 640 Q900 640 900 590 L900 520 Q900 470 840 470 L680 470 Q620 470 620 520 L620 590 Q620 640 660 640 Z" fill="#fff" stroke="{INK}" stroke-width="6"/>'
               f'<circle cx="700" cy="555" r="14" fill="{INK}"/><circle cx="760" cy="555" r="14" fill="{INK}"/><circle cx="820" cy="555" r="14" fill="{INK}"/></g>')
     out.append(f"""<section data-scene="noise"><svg viewBox="0 0 1080 1920">
-  <g transform="translate(0 280)">{bed(540, 920, .62)}{patient(540, 900, .62, arm_style=an("shake", .25, z0 + .2, "6", "ease-in-out"))}</g>
+  <g transform="translate(0 240)">{bed(540, 920, .62)}{patient(540, 900, .62, arm_style=an("shake", .25, z0 + .2, "6", "ease-in-out"))}</g>
   {shiver}
   {"".join(tr)}
   <g transform="translate(60 640)">{bubble}</g>
@@ -431,6 +434,8 @@ def html(T):
 
 
 STYLE = """<style>
+.sub { top: 1430px !important; }
+.sub.hook { top: 1405px !important; }
 @keyframes draw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
 @keyframes dash { to { stroke-dashoffset: -48; } }
 @keyframes beat { 0% { transform: scale(1); } 14% { transform: scale(.93); } 40%, 100% { transform: scale(1); } }

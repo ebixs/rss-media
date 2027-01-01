@@ -1,0 +1,15 @@
+{"stage": 2, "date": "2027-01-01", "media": "reel-silent.mp4", "voice": "silent (no owner recording by Thursday 23:00)",
+ "rounds": [
+  {"round": 1, "scores": {"Audio engineer": 8, "Music supervisor": 9, "Director": 8, "Motion": 8, "Typographer": 8, "Animation": 7, "SEO": 8}, "mean": 8.0,
+   "fail": ["Animation FIX: chest cross-section label «از بالا» contradicted the from-feet orientation (also Director, Motion); patient had no hands/feet"],
+   "applied": ["label -> «برش افقی سینه»; «پهلوی چپ» chip next to eyes 11-12", "hands and feet added (viewer-left hand inside shaking arm group)", "explicit line breaks at lines 4, 6, 8", "subtitles raised 40 px", "title pill moved down 50 px (IG top bar)"]},
+  {"round": 2, "scores": {"Animation": 8, "Motion": 9, "Typographer": 8}, "verdicts": {"Animation": "PASS", "Motion": "PASS", "Typographer": "FIX"},
+   "fail": ["Typographer: raised subtitles clipped the «پوست» label; hook box only 4 px above the 250 px bottom zone"],
+   "applied": ["«پوست» label up 40 px", "hook subtitle box up 25 px", "noise-scene patient up 40 px"]},
+  {"round": 3, "scores": {"Typographer": 9}, "verdicts": {"Typographer": "PASS"}}
+ ],
+ "final": {"Audio engineer": [8, "PASS"], "Music supervisor": [9, "PASS"], "Director": [8, "PASS"], "Motion": [9, "PASS"], "Typographer": [9, "PASS"], "Animation": [8, "PASS"], "SEO": [8, "PASS"]},
+ "mean": 8.43,
+ "qc": {"verdict": "PASS", "integrated_lufs": -23.9, "true_peak_dbtp": -8.2, "lra_lu": 2.4, "duration_s": 79.9, "dnsmos": "n/a (silent reel, no voice)"},
+ "decision": "schedule",
+ "next_time": ["fade-in 0.3 s on music bed; target -23 LUFS for headroom", "12-lead tiles: R-wave progression V1-V6, labels clear of R spikes", "title/hook at full opacity on frame 0", "electrodes on the small patient in noise/still scenes", "caption credit could add licence URL"]}
